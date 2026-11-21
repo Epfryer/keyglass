@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
-import type { Binding } from "./keys";
+import { renderParts } from "./chips";
+import { triggerParts, type Binding } from "./keys";
 
 export function setupPalette(input: HTMLInputElement, list: HTMLElement, getApp: () => string | null) {
   let seq = 0;
@@ -17,14 +18,15 @@ export function setupPalette(input: HTMLInputElement, list: HTMLElement, getApp:
     list.replaceChildren(
       ...results.map((b) => {
         const li = document.createElement("li");
-        const k = document.createElement("kbd");
-        k.textContent = b.kind === "alias" ? `${b.trigger} ⏎` : b.trigger;
-        const c = document.createElement("span");
-        c.textContent = b.command;
-        const d = document.createElement("span");
-        d.className = "desc";
-        d.textContent = b.description ?? "";
-        li.append(k, c, d);
+        const how = document.createElement("span");
+        how.className = "how";
+        how.append(renderParts(triggerParts(b)));
+        const what = document.createElement("span");
+        what.textContent = b.description ?? b.command;
+        const cmd = document.createElement("span");
+        cmd.className = "desc";
+        cmd.textContent = b.description && b.description !== b.command ? b.command : "";
+        li.append(how, what, cmd);
         return li;
       }),
     );

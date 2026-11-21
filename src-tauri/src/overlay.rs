@@ -1,88 +1,113 @@
-use crate::{foreground, AppState};
-use std::sync::atomic::{AtomicIsize, AtomicU64, AtomicU8, Ordering::SeqCst};
+//! One overlay window per app window. Each overlay is *owned* by the app window it was
+//! opened over: it sits above that app only, follows it when moved, goes behind other apps
+//! when you click away, and is closed when that app window closes.
+use crate::{foreground, log};
+use keyglass_core::apps::AppId;
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
 use std::time::Duration;
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewWindow};
-use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Shortcut};
+use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindow,
-    SetForegroundWindow, ShowWindow, SW_SHOW, SW_SHOWNOACTIVATE,
+    SetForegroundWindow, SetWindowLongPtrW, ShowWindow, GWLP_HWNDPARENT, SW_SHOW, SW_SHOWNOACTIVATE,
 };
 
-#[derive(Clone, Copy, PartialEq, serde::Serialize)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
+    Hidden,
     Peek,
     Palette,
 }
 
-const HIDDEN: u8 = 0;
-const PEEK: u8 = 1;
-const PALETTE: u8 = 2;
-static VISIBLE: AtomicU8 = AtomicU8::new(HIDDEN);
-static PREV_HWND: AtomicIsize = AtomicIsize::new(0);
-/// Bumped on every show/hide so an old follower thread knows to stop.
-static GENERATION: AtomicU64 = AtomicU64::new(0);
-
-pub fn esc_shortcut() -> Shortcut {
-    Shortcut::new(None, Code::Escape)
+#[derive(Clone, Copy)]
+struct Overlay {
+    target: isize,
+    app: Option<AppId>,
+    mode: Mode,
+    /// Bumped on every show/hide so stale work (window creation, followers) can bail out.
+    generation: u64,
 }
 
-fn window(app: &AppHandle) -> WebviewWindow {
-    app.get_webview_window("overlay").expect("overlay window missing from tauri.conf.json")
+static OVERLAYS: LazyLock<Mutex<HashMap<String, Overlay>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+
+fn label_for(target: isize) -> String {
+    format!("overlay-{target}")
+}
+
+fn hwnd(v: isize) -> HWND {
+    HWND(v as _)
+}
+
+fn current(label: &str) -> Option<Overlay> {
+    OVERLAYS.lock().unwrap().get(label).copied()
+}
+
+fn target_alive(t: isize) -> bool {
+    unsafe { IsWindow(hwnd(t)).as_bool() }
+}
+
+fn target_rect(t: isize) -> Option<RECT> {
+    unsafe {
+        if !IsWindow(hwnd(t)).as_bool() || IsIconic(hwnd(t)).as_bool() {
+            return None;
+        }
+        let mut r = RECT::default();
+        GetWindowRect(hwnd(t), &mut r).ok()?;
+        Some(r)
+    }
 }
 
 fn own_hwnd(w: &WebviewWindow) -> Option<HWND> {
     w.hwnd().ok().map(|h| HWND(h.0 as _))
 }
 
-/// Rect of the app KeyGlass is helping (last foreground window that isn't ours).
-fn target_rect() -> Option<RECT> {
-    let t = foreground::target_hwnd()?;
-    unsafe {
-        if !IsWindow(t).as_bool() || IsIconic(t).as_bool() {
-            return None;
-        }
-        let mut r = RECT::default();
-        GetWindowRect(t, &mut r).ok()?;
-        Some(r)
-    }
-}
-
-/// Center the overlay on the target app window. Returns false if the target is gone/minimized.
-fn place_over_target(w: &WebviewWindow) -> bool {
-    let Some(r) = target_rect() else { return false };
-    let size = w.outer_size().unwrap_or(tauri::PhysicalSize::new(1100, 520));
+fn place(w: &WebviewWindow, r: &RECT) {
+    let size = w.outer_size().unwrap_or(tauri::PhysicalSize::new(1100, 560));
     let x = r.left + ((r.right - r.left) - size.width as i32) / 2;
     let y = r.top + ((r.bottom - r.top) - size.height as i32) / 2;
     let _ = w.set_position(PhysicalPosition::new(x, y));
-    true
 }
 
-/// While visible, keep the overlay glued to the target app (moved, resized or swapped).
-/// Only runs while the overlay is on screen, so idle cost stays zero.
-fn spawn_follower(app: AppHandle, my_gen: u64) {
-    std::thread::spawn(move || {
-        let w = window(&app);
-        let mut last: Option<(i32, i32, i32, i32)> = None;
-        while GENERATION.load(SeqCst) == my_gen && VISIBLE.load(SeqCst) != HIDDEN {
-            match target_rect() {
-                None => {
-                    hide(&app); // target minimized or closed
-                    return;
-                }
-                Some(r) => {
-                    let key = (r.left, r.top, r.right, r.bottom);
-                    if last != Some(key) {
-                        place_over_target(&w);
-                        last = Some(key);
-                    }
-                }
-            }
-            std::thread::sleep(Duration::from_millis(16));
+fn ensure_window(app: &AppHandle, label: &str, target: isize) -> Option<WebviewWindow> {
+    if let Some(w) = app.get_webview_window(label) {
+        return Some(w);
+    }
+    let built = WebviewWindowBuilder::new(app, label, WebviewUrl::App("index.html".into()))
+        .title("KeyGlass")
+        .inner_size(1100.0, 560.0)
+        .transparent(true)
+        .decorations(false)
+        .skip_taskbar(true)
+        .visible(false)
+        .focused(false)
+        .resizable(false)
+        .shadow(false)
+        .build();
+    let w = match built {
+        Ok(w) => w,
+        Err(e) => {
+            log(&format!("could not create overlay window: {e}"));
+            return None;
         }
-    });
+    };
+    // Owned by the target app window: above that app only, behind any other app you switch to.
+    if let Some(h) = own_hwnd(&w) {
+        unsafe {
+            SetWindowLongPtrW(h, GWLP_HWNDPARENT, target);
+        }
+    }
+    Some(w)
+}
+
+/// Remove the overlay for a target that no longer exists and close its window.
+fn forget(app: &AppHandle, label: &str) {
+    OVERLAYS.lock().unwrap().remove(label);
+    if let Some(w) = app.get_webview_window(label) {
+        let _ = w.close();
+    }
 }
 
 /// Windows refuses SetForegroundWindow from background apps; attaching to the
@@ -102,92 +127,152 @@ fn force_focus(h: HWND) {
     }
 }
 
-/// Esc is grabbed globally only while the overlay is visible, so it always closes it,
-/// even if focus never reached the overlay. Off-thread: the plugin blocks on the main thread.
-fn set_esc(app: &AppHandle, on: bool) {
+/// Show an overlay over the app window currently in front. Each app window gets its own overlay.
+pub fn show(app: &AppHandle, mode: Mode) {
+    let Some(target) = foreground::target_hwnd() else { return };
+    let t = target.0 as isize;
+    let label = label_for(t);
+    let my_gen;
+    {
+        let mut map = OVERLAYS.lock().unwrap();
+        let dead: Vec<String> = map.iter().filter(|(_, o)| !target_alive(o.target)).map(|(l, _)| l.clone()).collect();
+        for l in dead {
+            map.remove(&l);
+            if let Some(w) = app.get_webview_window(&l) {
+                let _ = w.close();
+            }
+        }
+        let o = map.entry(label.clone()).or_insert(Overlay {
+            target: t,
+            app: foreground::app_for_hwnd(target),
+            mode: Mode::Hidden,
+            generation: 0,
+        });
+        if o.mode == Mode::Palette && mode == Mode::Peek {
+            return; // don't downgrade an open search to peek
+        }
+        o.mode = mode;
+        o.generation += 1;
+        my_gen = o.generation;
+    }
+    // Window creation blocks on the main thread, so do it off the hotkey handler.
     let app = app.clone();
-    std::thread::spawn(move || {
-        let gs = app.global_shortcut();
-        let esc = esc_shortcut();
-        if on {
-            if !gs.is_registered(esc) {
-                if let Err(e) = gs.register(esc) {
-                    crate::log(&format!("could not register Esc: {e}"));
+    std::thread::spawn(move || present(&app, &label, t, mode, my_gen));
+}
+
+fn present(app: &AppHandle, label: &str, t: isize, mode: Mode, my_gen: u64) {
+    let Some(w) = ensure_window(app, label, t) else { return };
+    let (app2, label2, w2) = (app.clone(), label.to_string(), w.clone());
+    // Show on the main thread, re-checking the generation there so a key release that
+    // arrived while the window was being created can't leave a peek stuck on screen.
+    let _ = app.run_on_main_thread(move || {
+        let Some(o) = current(&label2) else { return };
+        if o.generation != my_gen {
+            return;
+        }
+        let _ = app2.emit_to(label2.as_str(), "overlay-show", serde_json::json!({ "mode": mode, "app": o.app }));
+        if let Some(r) = target_rect(t) {
+            place(&w2, &r);
+        }
+        match mode {
+            Mode::Peek => {
+                let _ = w2.set_ignore_cursor_events(true);
+                if let Some(h) = own_hwnd(&w2) {
+                    unsafe {
+                        let _ = ShowWindow(h, SW_SHOWNOACTIVATE);
+                    }
                 }
             }
-        } else if gs.is_registered(esc) {
-            let _ = gs.unregister(esc);
+            Mode::Palette => {
+                let _ = w2.set_ignore_cursor_events(false);
+                if let Some(h) = own_hwnd(&w2) {
+                    force_focus(h);
+                    let _ = w2.set_focus(); // focus the webview so the search box receives keys
+                    if unsafe { GetForegroundWindow() } != h {
+                        log("search opened but Windows did not give it keyboard focus");
+                    }
+                }
+            }
+            Mode::Hidden => {}
         }
     });
+    follow(app, label, t, my_gen, &w);
 }
 
-pub fn show(app: &AppHandle, mode: Mode) {
-    if VISIBLE.load(SeqCst) == PALETTE {
-        return; // don't downgrade an open palette to peek
-    }
-    let w = window(app);
-    let active = *app.state::<AppState>().active.lock().unwrap();
-    let _ = w.emit("overlay-show", serde_json::json!({ "mode": mode, "app": active }));
-    place_over_target(&w);
-    match mode {
-        Mode::Peek => {
-            let _ = w.set_ignore_cursor_events(true);
-            if let Some(h) = own_hwnd(&w) {
-                unsafe {
-                    let _ = ShowWindow(h, SW_SHOWNOACTIVATE);
-                }
-            }
-            VISIBLE.store(PEEK, SeqCst);
+/// While visible, keep the overlay centered on ITS app window (pinned; it never jumps to
+/// another app). Only runs while that overlay is on screen, so idle cost stays zero.
+fn follow(app: &AppHandle, label: &str, t: isize, my_gen: u64, w: &WebviewWindow) {
+    let mut last: Option<(i32, i32, i32, i32)> = None;
+    loop {
+        std::thread::sleep(Duration::from_millis(33));
+        match current(label) {
+            Some(o) if o.generation == my_gen && o.mode != Mode::Hidden => {}
+            _ => return,
         }
-        Mode::Palette => {
-            PREV_HWND.store(unsafe { GetForegroundWindow() }.0 as isize, SeqCst);
-            let _ = w.set_ignore_cursor_events(false);
-            if let Some(h) = own_hwnd(&w) {
-                force_focus(h);
+        if !target_alive(t) {
+            forget(app, label);
+            return;
+        }
+        // Minimized: the owned overlay hides with its app automatically; just wait.
+        if let Some(r) = target_rect(t) {
+            let key = (r.left, r.top, r.right, r.bottom);
+            if last != Some(key) {
+                place(w, &r);
+                last = Some(key);
             }
-            let _ = w.set_focus(); // focus the webview so the search box receives keys
-            if let Some(h) = own_hwnd(&w) {
-                let ok = unsafe { GetForegroundWindow() } == h;
-                if !ok {
-                    crate::log("search opened but Windows did not give it keyboard focus");
-                }
-            }
-            VISIBLE.store(PALETTE, SeqCst);
         }
     }
-    set_esc(app, true);
-    let my_gen = GENERATION.fetch_add(1, SeqCst) + 1;
-    spawn_follower(app.clone(), my_gen);
 }
 
-pub fn hide(app: &AppHandle) {
-    let was = VISIBLE.swap(HIDDEN, SeqCst);
-    if was == HIDDEN {
+pub fn hide_label(app: &AppHandle, label: &str) {
+    let (was, target) = {
+        let mut map = OVERLAYS.lock().unwrap();
+        let Some(o) = map.get_mut(label) else { return };
+        let was = o.mode;
+        o.mode = Mode::Hidden;
+        o.generation += 1;
+        (was, o.target)
+    };
+    if was == Mode::Hidden {
         return;
     }
-    GENERATION.fetch_add(1, SeqCst);
-    set_esc(app, false);
-    let w = window(app);
-    let _ = w.hide();
-    let _ = w.emit("overlay-hide", ());
-    if was == PALETTE {
-        let prev = PREV_HWND.swap(0, SeqCst);
-        if prev != 0 {
-            unsafe {
-                let _ = SetForegroundWindow(HWND(prev as _));
-            }
+    if let Some(w) = app.get_webview_window(label) {
+        let _ = w.hide();
+    }
+    let _ = app.emit_to(label, "overlay-hide", ());
+    if was == Mode::Palette {
+        unsafe {
+            let _ = SetForegroundWindow(hwnd(target)); // give the keyboard back to that app
         }
     }
 }
 
+/// Peek key released: hide every peek (search overlays stay open).
+pub fn hide_peeks(app: &AppHandle) {
+    let labels: Vec<String> = OVERLAYS
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|(_, o)| o.mode == Mode::Peek)
+        .map(|(l, _)| l.clone())
+        .collect();
+    for l in labels {
+        hide_label(app, &l);
+    }
+}
+
+/// Double-tap: open search over the app in front, or close it if it's already open there.
 pub fn toggle_palette(app: &AppHandle) {
-    if VISIBLE.load(SeqCst) == PALETTE {
-        hide(app);
+    let Some(t) = foreground::target_hwnd() else { return };
+    let label = label_for(t.0 as isize);
+    if current(&label).is_some_and(|o| o.mode == Mode::Palette) {
+        hide_label(app, &label);
     } else {
         show(app, Mode::Palette);
     }
 }
 
-pub fn is_peek() -> bool {
-    VISIBLE.load(SeqCst) == PEEK
+/// What a freshly loaded overlay page should display.
+pub fn state_for(label: &str) -> Option<serde_json::Value> {
+    current(label).map(|o| serde_json::json!({ "mode": o.mode, "app": o.app }))
 }

@@ -135,3 +135,73 @@ export function keyMap(bindings: Binding[], layer: Layer): Map<string, Binding> 
   }
   return m;
 }
+
+// ---- Teaching helpers: one color per modifier, used on keys, tabs, chips and sentences. ----
+
+export const MOD_COLOR: Record<Mod, string> = { Ctrl: "#4ea1ff", Shift: "#3ccf7a", Alt: "#ffb547", Win: "#b98cff" };
+export const PLAIN_COLOR = "#e6e6e6";
+export const MOD_KEYS: Record<Mod, string[]> = {
+  Ctrl: ["CTRL", "RCTRL"],
+  Shift: ["SHIFT", "RSHIFT"],
+  Alt: ["ALT", "RALT"],
+  Win: ["WIN", "RWIN"],
+};
+/** Tab order, simplest first. "Other" (3+ modifiers) is not shown as a tab. */
+export const LAYER_ORDER: Layer[] = ["none", "Ctrl", "Shift", "Alt", "Ctrl+Shift", "Ctrl+Alt"];
+
+export function layerMods(layer: Layer): Mod[] {
+  return layer === "none" || layer === "Other" ? [] : (layer.split("+") as Mod[]);
+}
+
+/** Colors for a layer's lit keys: one per modifier, or neutral for single keys. */
+export function layerColors(layer: Layer): string[] {
+  const mods = layerMods(layer);
+  return mods.length ? mods.map((m) => MOD_COLOR[m]) : [PLAIN_COLOR];
+}
+
+/** How many shortcuts live on each layer; layers with 0 are hidden. */
+export function layerCounts(bindings: Binding[]): Map<Layer, number> {
+  const counts = new Map<Layer, number>();
+  for (const layer of LAYER_ORDER) {
+    const n = keyMap(bindings, layer).size;
+    if (n > 0) counts.set(layer, n);
+  }
+  return counts;
+}
+
+export type Part = { text: string } | { mod: Mod } | { key: string };
+
+/** Plain-English instruction for a layer, as text + keycap parts. */
+export function instructionParts(layer: Layer): Part[] {
+  const mods = layerMods(layer);
+  if (!mods.length) return [{ text: "Just tap a lit key." }];
+  const parts: Part[] = [{ text: "Hold " }];
+  mods.forEach((m, i) => {
+    if (i) parts.push({ text: " + " });
+    parts.push({ mod: m });
+  });
+  parts.push({ text: ", then tap a lit key." });
+  return parts;
+}
+
+/** How to perform a binding, as keycap parts: Ctrl+S -> [Ctrl] + [S]; alias ZE -> Type [ZE], then [Enter]. */
+export function triggerParts(b: Binding): Part[] {
+  if (b.kind === "alias") return [{ text: "Type " }, { key: b.trigger }, { text: ", then " }, { key: "Enter" }];
+  const p = parseTrigger(b.trigger);
+  if (!p) return [{ key: b.trigger }];
+  const label = LAYOUT.find((k) => k.id === p.key)?.label ?? p.key;
+  const parts: Part[] = [];
+  for (const m of p.mods) parts.push({ mod: m }, { text: " + " });
+  parts.push({ key: label });
+  return parts;
+}
+
+/** Full sentence for a key, e.g. "Hold Ctrl, tap S → Save". */
+export function sentence(b: Binding): string {
+  const what = b.description ?? b.command;
+  if (b.kind === "alias") return `Type ${b.trigger}, then press Enter → ${what}`;
+  const p = parseTrigger(b.trigger);
+  if (!p) return `${b.trigger} → ${what}`;
+  const label = LAYOUT.find((k) => k.id === p.key)?.label ?? p.key;
+  return p.mods.length ? `Hold ${p.mods.join(" + ")}, tap ${label} → ${what}` : `Tap ${label} → ${what}`;
+}

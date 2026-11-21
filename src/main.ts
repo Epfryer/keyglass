@@ -1,58 +1,124 @@
 import "./styles.css";
 import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
-import type { Binding, Layer } from "./keys";
+import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
+import { renderParts } from "./chips";
+import {
+  instructionParts, layerColors, layerCounts, layerMods, sentence, type Binding, type Layer, type Part,
+} from "./keys";
 import { renderKeyboard } from "./keyboard";
 import { setupPalette } from "./palette";
 
+type Mode = "hidden" | "peek" | "palette";
+interface OverlayState {
+  mode: Mode;
+  app: string | null;
+}
+
 const APP_NAMES: Record<string, string> = { autocad: "AutoCAD", rhino: "Rhino", photoshop: "Photoshop" };
 const DEFAULT_LAYER: Record<string, Layer> = { autocad: "Ctrl", rhino: "Ctrl", photoshop: "none" };
+const DETAIL_HINT = "Point at a lit key to see exactly what it does.";
+const HINTS: Record<Mode, string> = {
+  hidden: "",
+  peek: "Tap Ctrl+Shift+/ twice to search or switch keys",
+  palette: "Press Esc or × to close",
+};
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const kb = $("keyboard");
 const title = $("app-name");
+const hint = $("hint");
+const instruction = $("instruction");
+const layersEl = $("layers");
+const detail = $("detail");
 const search = $<HTMLInputElement>("search");
-const layerButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-layer]")];
+const me = getCurrentWebviewWindow();
 
-let activeApp: string | null = null;
+let activeApp: string | null | undefined = undefined; // undefined = nothing loaded yet
 let bindings: Binding[] = [];
+let counts = new Map<Layer, number>();
 let layer: Layer = "Ctrl";
 
+function pickLayer(app: string): Layer {
+  const saved = localStorage.getItem(`layer:${app}`) as Layer | null;
+  if (saved && counts.has(saved)) return saved;
+  const def = DEFAULT_LAYER[app];
+  if (def && counts.has(def)) return def;
+  return counts.keys().next().value ?? "none";
+}
+
+function tabLabel(l: Layer): Part[] {
+  const mods = layerMods(l);
+  if (!mods.length) return [{ text: "Single keys" }];
+  const parts: Part[] = [];
+  mods.forEach((m, i) => {
+    if (i) parts.push({ text: "+" });
+    parts.push({ mod: m });
+  });
+  parts.push({ text: " +" });
+  return parts;
+}
+
+function renderTabs(): void {
+  layersEl.replaceChildren(
+    ...[...counts].map(([l, n]) => {
+      const btn = document.createElement("button");
+      btn.className = "tab" + (l === layer ? " active" : "");
+      btn.style.setProperty("--c1", layerColors(l)[0]);
+      btn.append(renderParts(tabLabel(l)));
+      const c = document.createElement("span");
+      c.className = "count";
+      c.textContent = String(n);
+      btn.append(c);
+      btn.addEventListener("click", () => {
+        layer = l;
+        if (activeApp) localStorage.setItem(`layer:${activeApp}`, l);
+        render();
+      });
+      return btn;
+    }),
+  );
+}
+
 function render(): void {
-  renderKeyboard(kb, bindings, layer);
-  for (const b of layerButtons) b.classList.toggle("active", b.dataset.layer === layer);
+  if (!activeApp) {
+    instruction.replaceChildren("Open AutoCAD, Rhino or Photoshop, click into it, then try again.");
+    layersEl.replaceChildren();
+  } else {
+    instruction.replaceChildren(renderParts(instructionParts(layer)));
+    renderTabs();
+  }
+  detail.textContent = DETAIL_HINT;
+  renderKeyboard(kb, bindings, layer, (b) => (detail.textContent = b ? sentence(b) : DETAIL_HINT));
 }
 
 async function loadApp(app: string | null): Promise<void> {
   activeApp = app;
   bindings = app ? await invoke<Binding[]>("get_bindings", { app }) : [];
-  layer = app ? ((localStorage.getItem(`layer:${app}`) as Layer | null) ?? DEFAULT_LAYER[app] ?? "Ctrl") : "Ctrl";
-  title.textContent = app ? APP_NAMES[app] ?? app : "No supported app in focus";
+  counts = layerCounts(bindings);
+  layer = app ? pickLayer(app) : "none";
+  title.textContent = app ? `${APP_NAMES[app] ?? app} shortcuts` : "No supported app here";
   render();
 }
 
-for (const btn of layerButtons) {
-  btn.addEventListener("click", () => {
-    layer = btn.dataset.layer as Layer;
-    if (activeApp) localStorage.setItem(`layer:${activeApp}`, layer);
-    render();
-  });
-}
+const palette = setupPalette(search, $("results"), () => activeApp ?? null);
 
-const palette = setupPalette(search, $("results"), () => activeApp);
-
-void listen<string | null>("active-app", (e) => void loadApp(e.payload));
-void listen<{ mode: "peek" | "palette"; app: string | null }>("overlay-show", async (e) => {
-  if (e.payload.app !== activeApp) await loadApp(e.payload.app);
-  document.body.dataset.mode = e.payload.mode;
-  if (e.payload.mode === "palette") {
+async function apply(s: OverlayState): Promise<void> {
+  if (s.app !== activeApp) await loadApp(s.app);
+  document.body.dataset.mode = s.mode;
+  hint.textContent = HINTS[s.mode];
+  if (s.mode === "palette") {
     search.value = "";
     search.focus();
     await palette.refresh();
   }
-});
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") void invoke("hide_overlay");
-});
+}
 
-void invoke<string | null>("get_active").then(loadApp);
+// Each overlay window belongs to one app window; Rust targets events at this window only.
+void me.listen<OverlayState>("overlay-show", (e) => void apply(e.payload));
+void invoke<OverlayState | null>("overlay_state").then((s) => s && apply(s));
+
+const close = () => void invoke("hide_overlay");
+$("close").addEventListener("click", close);
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") close();
+});

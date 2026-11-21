@@ -10,19 +10,15 @@
     <div id="panel">
       <header>
         <h1 id="app-name">Loading…</h1>
-        <span id="hint">Tap Ctrl+Shift+/ twice to search · Esc close</span>
+        <span id="hint"></span>
+        <button id="close" title="Close (Esc)" aria-label="Close">×</button>
       </header>
-      <nav id="layers">
-        <button data-layer="none">Keys</button>
-        <button data-layer="Ctrl">Ctrl</button>
-        <button data-layer="Shift">Shift</button>
-        <button data-layer="Alt">Alt</button>
-        <button data-layer="Ctrl+Shift">Ctrl+Shift</button>
-        <button data-layer="Ctrl+Alt">Ctrl+Alt</button>
-      </nav>
+      <p id="instruction"></p>
+      <nav id="layers"></nav>
       <div id="keyboard"></div>
+      <p id="detail"></p>
       <section id="palette">
-        <input id="search" placeholder="Search commands, aliases, shortcuts…" autocomplete="off" spellcheck="false" />
+        <input id="search" placeholder="What do you want to do? Try “save”, “zoom”, “copy”…" autocomplete="off" spellcheck="false" />
         <ul id="results"></ul>
       </section>
     </div>

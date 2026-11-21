@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { parseTrigger, layerOf, keyMap, ROWS, LAYOUT, type Binding } from "./keys";
+import {
+  parseTrigger, layerOf, keyMap, ROWS, LAYOUT, layerCounts, layerColors, instructionParts, triggerParts, sentence,
+  MOD_COLOR, PLAIN_COLOR, type Binding,
+} from "./keys";
 import autocad from "../packs/autocad-default.json";
 import rhino from "../packs/rhino-default.json";
 import photoshop from "../packs/photoshop-default.json";
@@ -63,6 +66,35 @@ describe("full-size QWERTY layout", () => {
     expect(parseTrigger("Ctrl+Esc")?.key).toBe("ESC");
     expect(parseTrigger("Del")?.key).toBe("DELETE");
     expect(parseTrigger("Shift+PgUp")?.key).toBe("PAGEUP");
+  });
+});
+
+describe("teaching helpers", () => {
+  const b: Binding[] = [
+    { kind: "shortcut", trigger: "Ctrl+S", command: "QSAVE", description: "Save", source: "bundled" },
+    { kind: "shortcut", trigger: "Ctrl+Shift+S", command: "SAVEAS", description: "Save as", source: "bundled" },
+    { kind: "shortcut", trigger: "F8", command: "ORTHO", source: "bundled" },
+    { kind: "alias", trigger: "ZE", command: "'_Zoom _Extents", description: "Zoom Extents", source: "user" },
+  ];
+  it("counts shortcuts per layer and hides empty layers", () => {
+    expect([...layerCounts(b)]).toEqual([["none", 1], ["Ctrl", 1], ["Ctrl+Shift", 1]]);
+  });
+  it("colors a layer by its modifiers", () => {
+    expect(layerColors("Ctrl+Shift")).toEqual([MOD_COLOR.Ctrl, MOD_COLOR.Shift]);
+    expect(layerColors("none")).toEqual([PLAIN_COLOR]);
+  });
+  it("writes plain-English instructions", () => {
+    expect(instructionParts("none")).toEqual([{ text: "Just tap a lit key." }]);
+    expect(instructionParts("Ctrl+Shift")).toEqual([
+      { text: "Hold " }, { mod: "Ctrl" }, { text: " + " }, { mod: "Shift" }, { text: ", then tap a lit key." },
+    ]);
+  });
+  it("explains how to perform shortcuts and aliases", () => {
+    expect(triggerParts(b[0])).toEqual([{ mod: "Ctrl" }, { text: " + " }, { key: "S" }]);
+    expect(triggerParts(b[3])).toEqual([{ text: "Type " }, { key: "ZE" }, { text: ", then " }, { key: "Enter" }]);
+    expect(sentence(b[0])).toBe("Hold Ctrl, tap S → Save");
+    expect(sentence(b[2])).toBe("Tap F8 → ORTHO");
+    expect(sentence(b[3])).toBe("Type ZE, then press Enter → Zoom Extents");
   });
 });
 

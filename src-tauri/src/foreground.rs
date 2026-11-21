@@ -26,6 +26,13 @@ pub fn target_hwnd() -> Option<HWND> {
     }
 }
 
+/// Which supported app (if any) owns this window.
+pub fn app_for_hwnd(h: HWND) -> Option<AppId> {
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(h, Some(&mut pid)) };
+    exe_path(pid).as_deref().and_then(app_from_exe)
+}
+
 unsafe extern "system" fn on_foreground(
     _hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, _obj: i32, _child: i32, _thread: u32, _time: u32,
 ) {

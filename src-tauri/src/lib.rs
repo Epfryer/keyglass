@@ -9,7 +9,7 @@ use keyglass_core::{
     store::{self, Library},
 };
 use std::sync::Mutex;
-use tauri::State;
+use tauri::{Manager, State};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
 const BUNDLED: [&str; 3] = [
@@ -54,8 +54,13 @@ fn search_bindings(app: AppId, query: String, state: State<'_, AppState>) -> Vec
 }
 
 #[tauri::command]
-fn hide_overlay(app: tauri::AppHandle) {
-    overlay::hide(&app);
+fn hide_overlay(window: tauri::WebviewWindow) {
+    overlay::hide_label(window.app_handle(), window.label());
+}
+
+#[tauri::command]
+fn overlay_state(window: tauri::WebviewWindow) -> Option<serde_json::Value> {
+    overlay::state_for(window.label())
 }
 
 /// Release builds have no console, so problems go to %TEMP%\keyglass.log.
@@ -75,9 +80,6 @@ pub fn log(msg: &str) {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let peek = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Slash);
-    // Ctrl+Shift+Space is taken by another app on Ethan's PC (it opened a "connect to Hermes" box).
-    let palette = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::Space);
-    let esc = overlay::esc_shortcut();
 
     tauri::Builder::default()
         // Must be the first plugin: a second launch just exits instead of stacking copies.
@@ -101,16 +103,8 @@ pub fn run() {
                                     overlay::show(app, overlay::Mode::Peek);
                                 }
                             }
-                            ShortcutState::Released => {
-                                if overlay::is_peek() {
-                                    overlay::hide(app) // never close an open palette on peek release
-                                }
-                            }
+                            ShortcutState::Released => overlay::hide_peeks(app), // search stays open
                         }
-                    } else if sc == &palette && ev.state() == ShortcutState::Pressed {
-                        overlay::toggle_palette(app);
-                    } else if sc == &esc && ev.state() == ShortcutState::Pressed {
-                        overlay::hide(app);
                     }
                 })
                 .build(),
@@ -120,16 +114,16 @@ pub fn run() {
             active: Mutex::new(None),
         })
         .setup(move |app| {
-            for (name, sc) in [("Ctrl+Shift+/", peek), ("Ctrl+Alt+Space", palette)] {
-                if let Err(e) = app.global_shortcut().register(sc) {
-                    log(&format!("could not register hotkey {name}: {e} (another app owns it)"));
-                }
+            // Only one global hotkey. Double-tap opens search (Ctrl+Shift+Space and
+            // Ctrl+Alt+Space are owned by other apps on Ethan's PC).
+            if let Err(e) = app.global_shortcut().register(peek) {
+                log(&format!("could not register hotkey Ctrl+Shift+/: {e} (another app owns it)"));
             }
             foreground::spawn(app.handle().clone());
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay])
+        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }
