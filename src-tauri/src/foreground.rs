@@ -1,0 +1,76 @@
+use crate::AppState;
+use keyglass_core::apps::{app_from_exe, AppId};
+use std::sync::{mpsc, OnceLock};
+use tauri::{AppHandle, Emitter, Manager};
+use windows::core::PWSTR;
+use windows::Win32::Foundation::{CloseHandle, HMODULE, HWND};
+use windows::Win32::System::Threading::{
+    OpenProcess, QueryFullProcessImageNameW, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
+};
+use windows::Win32::UI::Accessibility::{SetWinEventHook, HWINEVENTHOOK};
+use windows::Win32::UI::WindowsAndMessaging::{
+    DispatchMessageW, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId, TranslateMessage,
+    EVENT_SYSTEM_FOREGROUND, MSG, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+};
+
+// The hook callback is a bare fn pointer, so it reaches the worker through a global channel.
+static TX: OnceLock<mpsc::Sender<u32>> = OnceLock::new();
+
+unsafe extern "system" fn on_foreground(
+    _hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, _obj: i32, _child: i32, _thread: u32, _time: u32,
+) {
+    let mut pid = 0u32;
+    GetWindowThreadProcessId(hwnd, Some(&mut pid));
+    if let Some(tx) = TX.get() {
+        let _ = tx.send(pid);
+    }
+}
+
+fn exe_path(pid: u32) -> Option<String> {
+    unsafe {
+        let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
+        let mut buf = [0u16; 1024];
+        let mut len = buf.len() as u32;
+        let r = QueryFullProcessImageNameW(h, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut len);
+        let _ = CloseHandle(h);
+        r.ok()?;
+        Some(String::from_utf16_lossy(&buf[..len as usize]))
+    }
+}
+
+pub fn spawn(app: AppHandle) {
+    let (tx, rx) = mpsc::channel::<u32>();
+    TX.set(tx).expect("foreground watcher started twice");
+
+    // Thread 1: owns the WinEvent hook + message loop (required for out-of-context hooks).
+    std::thread::spawn(|| unsafe {
+        SetWinEventHook(
+            EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, HMODULE::default(), Some(on_foreground),
+            0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
+        );
+        let mut msg = MSG::default();
+        while GetMessageW(&mut msg, HWND::default(), 0, 0).as_bool() {
+            let _ = TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+    });
+
+    // Seed with whatever is focused at startup.
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid)) };
+    let _ = TX.get().unwrap().send(pid);
+
+    // Thread 2: resolve pid -> app, update state, notify the UI only on change.
+    std::thread::spawn(move || {
+        let mut last: Option<Option<AppId>> = None;
+        for pid in rx {
+            let current = exe_path(pid).as_deref().and_then(app_from_exe);
+            if last == Some(current) {
+                continue;
+            }
+            last = Some(current);
+            *app.state::<AppState>().active.lock().unwrap() = current;
+            let _ = app.emit("active-app", current);
+        }
+    });
+}
