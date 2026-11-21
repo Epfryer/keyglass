@@ -1,0 +1,812 @@
+{
+  "schema": 1,
+  "app": "rhino",
+  "generated": "rules",
+  "entries": {
+    "arrowhead": {
+      "title": "Arrowhead",
+      "plain": "Adds an arrowhead to the end of a curve.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "boundingbox": {
+      "title": "Bounding box",
+      "plain": "Draws the smallest box that fits around what you picked.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "circle": {
+      "title": "Circle",
+      "plain": "Draws a circle: click the center, then drag out the size.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "circle tangent": {
+      "title": "Circle",
+      "plain": "Draws a circle: click the center, then drag out the size.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "commandhistory": {
+      "title": "Cmd history",
+      "plain": "Shows a list of the commands you've used.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "copy": {
+      "title": "Copy (duplicate)",
+      "plain": "Makes a duplicate of the things you pick, placed where you click.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "copytoclipboard": {
+      "title": "Copy",
+      "plain": "Copies what you picked so you can paste it somewhere else.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "copytoclipboard paste invert hide": {
+      "title": "Your combo",
+      "plain": "Your own shortcut that does several steps in a row: copy to clipboard → paste → invert → hide.",
+      "topic": "Other",
+      "steps": [],
+      "status": "rules"
+    },
+    "cplane object": {
+      "title": "Drawing plane",
+      "plain": "Moves or tilts the flat surface you draw on.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "curvaturegraph": {
+      "title": "Smoothness check",
+      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "curvaturegraphoff": {
+      "title": "Smoothness check",
+      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "curve": {
+      "title": "Curve",
+      "plain": "Draws a smooth, flowing curve through the points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "curveboolean": {
+      "title": "Combine shapes",
+      "plain": "Combines shapes, or cuts one out of another.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "cut": {
+      "title": "Cut",
+      "plain": "Removes what you picked and keeps it ready to paste somewhere else.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "delete": {
+      "title": "Delete",
+      "plain": "Removes what you picked.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "deletesubcrv": {
+      "title": "Curve",
+      "plain": "Draws a smooth, flowing curve through the points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "dupborder": {
+      "title": "Copy edges as curves",
+      "plain": "Copies the edges of a surface or solid as curves.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "dupedge": {
+      "title": "Copy edges as curves",
+      "plain": "Copies the edges of a surface or solid as curves.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "explode": {
+      "title": "Explode",
+      "plain": "Breaks one combined object back into its separate pieces.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "extend": {
+      "title": "Extend",
+      "plain": "Stretches a line until it touches another one.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "extractsrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "extractwireframe": {
+      "title": "Copy edges as curves",
+      "plain": "Copies the edges of a surface or solid as curves.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "extrude crv": {
+      "title": "Curve",
+      "plain": "Draws a smooth, flowing curve through the points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "extrudecrvalongcrv": {
+      "title": "Extrude",
+      "plain": "Pulls a flat shape into 3D, like pushing dough through a cookie cutter.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "extrudesrf": {
+      "title": "Extrude",
+      "plain": "Pulls a flat shape into 3D, like pushing dough through a cookie cutter.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "fillet": {
+      "title": "Fillet (round a corner)",
+      "plain": "Rounds off a sharp corner.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "filletsrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "grid showgrid toggle": {
+      "title": "Grid",
+      "plain": "Brings back everything you hid.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "group": {
+      "title": "Group",
+      "plain": "Bundles things together so they move as one.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "group explode join dupborder planarsrf delete": {
+      "title": "Your combo",
+      "plain": "Your own shortcut that does several steps in a row: group → explode → join → dupborder → planarsrf → delete.",
+      "topic": "Other",
+      "steps": [],
+      "status": "rules"
+    },
+    "help": {
+      "title": "Help",
+      "plain": "Opens help for whatever you're doing.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "hide": {
+      "title": "Hide",
+      "plain": "Makes what you picked invisible. It's still there, just out of the way.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "intersect": {
+      "title": "Combine solids",
+      "plain": "Combines solid shapes, or cuts one out of another.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "invert": {
+      "title": "Invert colors",
+      "plain": "Flips every color to its opposite, like a photo negative.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "invert hide": {
+      "title": "Hide everything else",
+      "plain": "Hides everything except what you picked.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "invert lock": {
+      "title": "Lock everything else",
+      "plain": "Locks everything except what you picked.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "join": {
+      "title": "Join",
+      "plain": "Connects separate pieces into one.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "lock": {
+      "title": "Lock",
+      "plain": "Freezes things so you can't pick or change them by accident.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "loft": {
+      "title": "Loft",
+      "plain": "Stretches a skin between several curves, like a tent over poles.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "maximize front viewport": {
+      "title": "Front view",
+      "plain": "Looks at your model straight from the front.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "maximize perspective viewport": {
+      "title": "Persp view",
+      "plain": "Shows your model in 3D, the way your eye sees it.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "maximize right viewport": {
+      "title": "Right view",
+      "plain": "Looks at your model straight from the right side.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "maximize top viewport": {
+      "title": "Top view",
+      "plain": "Looks straight down at your model from above, like a floor plan.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "mirror": {
+      "title": "Mirror",
+      "plain": "Makes a flipped copy, like a reflection in a mirror.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "move": {
+      "title": "Move",
+      "plain": "Picks things up and puts them somewhere else.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "movehole": {
+      "title": "Move hole",
+      "plain": "Moves a hole in a surface.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "networksrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "new": {
+      "title": "New",
+      "plain": "Starts a new, empty file.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "offset": {
+      "title": "Offset",
+      "plain": "Makes a parallel copy at a set distance, like an outline around a shape.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "offsetcrvonsrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "offsetsrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "open": {
+      "title": "Open",
+      "plain": "Opens a file you saved before.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "optionspage advancedsettings": {
+      "title": "Options",
+      "plain": "Opens the program's settings.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "optionspage displaymodes": {
+      "title": "Options",
+      "plain": "Opens the program's settings.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "optionspage plugins": {
+      "title": "Options",
+      "plain": "Opens the program's settings.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "orient3pt": {
+      "title": "Orient",
+      "plain": "Moves and turns something to match a new position.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "ortho toggle": {
+      "title": "Ortho",
+      "plain": "Keeps lines perfectly straight: only left-right or up-down.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "paste": {
+      "title": "Paste",
+      "plain": "Puts what you copied or cut into the file.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "planar": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "planarsrf": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "point": {
+      "title": "Point",
+      "plain": "Places a single dot at a spot.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "pointsoff": {
+      "title": "Points off",
+      "plain": "Hides the control points again.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "pointson": {
+      "title": "Points on",
+      "plain": "Shows the control points that shape a curve or surface, so you can drag them.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "polyline": {
+      "title": "Polyline",
+      "plain": "Draws connected straight lines as one piece.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "print": {
+      "title": "Print",
+      "plain": "Sends your work to a printer or saves it as a PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "project": {
+      "title": "Project",
+      "plain": "Presses curves onto a surface or the drawing plane.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "projecttocplane": {
+      "title": "Project",
+      "plain": "Presses curves onto a surface or the drawing plane.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "properties": {
+      "title": "Properties",
+      "plain": "Shows details like color, size and layer for what you picked.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "rebuild": {
+      "title": "Smooth",
+      "plain": "Cleans up a curve or surface so it's smoother.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "rectangle": {
+      "title": "Rectangle",
+      "plain": "Draws a rectangle from two corners.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "redo": {
+      "title": "Redo",
+      "plain": "Brings back what you just undid.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "removefromgroup": {
+      "title": "Group",
+      "plain": "Bundles things together so they move as one.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "render": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "rotate": {
+      "title": "Rotate",
+      "plain": "Turns things around a point you choose.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "rotate3d": {
+      "title": "Rotate",
+      "plain": "Turns things around a point you choose.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "runscript": {
+      "title": "Run script",
+      "plain": "Runs a script or add-on.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "save": {
+      "title": "Save",
+      "plain": "Saves your work so you don't lose it.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "scale": {
+      "title": "Scale",
+      "plain": "Makes things bigger or smaller.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "scale1d": {
+      "title": "Scale",
+      "plain": "Makes things bigger or smaller.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "selall": {
+      "title": "Select all",
+      "plain": "Picks everything in the file at once.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selclosedcrv": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selcolor": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selcrv": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selpolysrf": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selpt": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selsrf": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "selwindow": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "setobjectdisplaymode mode": {
+      "title": "Display style",
+      "plain": "Changes how things look: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "setobjectdisplaymode mode trans shaded": {
+      "title": "Your combo",
+      "plain": "Your own shortcut that does several steps in a row: setobjectdisplaymode → mode → trans → shaded.",
+      "topic": "Other",
+      "steps": [],
+      "status": "rules"
+    },
+    "setobjectdisplaymode mode useview": {
+      "title": "Display style",
+      "plain": "Changes how things look: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "show": {
+      "title": "Show",
+      "plain": "Brings back everything you hid.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "showselected": {
+      "title": "Show selected",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "snap toggle": {
+      "title": "Snap",
+      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "split": {
+      "title": "Break / split",
+      "plain": "Splits one object into two.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "srfpts": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "sweep1": {
+      "title": "Sweep",
+      "plain": "Slides a cross-section along a path, like piping icing.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "sweep2": {
+      "title": "Sweep",
+      "plain": "Slides a cross-section along a path, like piping icing.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "trim": {
+      "title": "Trim",
+      "plain": "Cuts off the part of a line that sticks past another line.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "tsinsertedgeexact": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "tssmoothtoggle": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "tsweld": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "tweencurves sample points": {
+      "title": "In-between curves",
+      "plain": "Draws in-between curves that blend from one curve to another.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "undo": {
+      "title": "Undo",
+      "plain": "Takes back your last action. Press again to go further back.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "undoview": {
+      "title": "Undo",
+      "plain": "Takes back your last action. Press again to go further back.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "ungroup": {
+      "title": "Ungroup",
+      "plain": "Splits a group back into separate pieces.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "units": {
+      "title": "Units",
+      "plain": "Sets the units you work in: inches, feet, millimeters.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "unlock": {
+      "title": "Unlock",
+      "plain": "Lets you pick and change locked things again.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "viewportproperties": {
+      "title": "Viewports",
+      "plain": "Switches to (or sets up) the view windows on screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "plain": "Moves closer to or farther from your work.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom all extents": {
+      "title": "Zoom to everything",
+      "plain": "Zooms out so you can see everything at once.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom all selected": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom extents": {
+      "title": "Zoom to everything",
+      "plain": "Zooms out so you can see everything at once.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom selected": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom target": {
+      "title": "Zoom",
+      "plain": "Moves closer to or farther from your work.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom window": {
+      "title": "Zoom window",
+      "plain": "Drag a box around an area to zoom into just that part.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    }
+  }
+}

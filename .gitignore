@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 /target
+__pycache__/
+*.pyc

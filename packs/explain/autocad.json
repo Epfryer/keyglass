@@ -1,0 +1,2548 @@
+{
+  "schema": 1,
+  "app": "autocad",
+  "generated": "rules",
+  "entries": {
+    "3dalign": {
+      "title": "Align",
+      "plain": "Lines things up with each other.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "3darray": {
+      "title": "Array",
+      "plain": "Makes many evenly spaced copies in a row, grid or circle.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dface": {
+      "title": "3D face",
+      "plain": "Makes a flat 3D face from three or four corners.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dmove": {
+      "title": "Move",
+      "plain": "Picks things up and puts them somewhere else.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dorbit": {
+      "title": "Orbit",
+      "plain": "Turns the view around your model, like walking around it.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dosmode toggle": {
+      "title": "3D object snap",
+      "plain": "Makes your cursor jump to exact spots on 3D objects.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dpoly": {
+      "title": "Polyline",
+      "plain": "Draws connected straight lines as one piece.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dprint": {
+      "title": "Print",
+      "plain": "Sends your work to a printer or saves it as a PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "3drotate": {
+      "title": "Rotate",
+      "plain": "Turns things around a point you choose.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dscale": {
+      "title": "Scale",
+      "plain": "Makes things bigger or smaller.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "3dwalk": {
+      "title": "Walk",
+      "plain": "Walks through your model like a first-person game.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "activityinsightsclose": {
+      "title": "Activityinsightsclose",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "activityinsightsopen": {
+      "title": "Activityinsightsopen",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "activityinsightsstate": {
+      "title": "Activityinsightsstate",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "activityinsightssupport": {
+      "title": "Activityinsightssupport",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "actrecord": {
+      "title": "Actrecord",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "actstop": {
+      "title": "Actstop",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "actuserinput": {
+      "title": "Actuserinput",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "actusermessage": {
+      "title": "Actusermessage",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "adcenter": {
+      "title": "DesignCenter",
+      "plain": "Opens a browser for blocks and styles from other files.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "ai_selall": {
+      "title": "Select all",
+      "plain": "Picks everything in the file at once.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "align": {
+      "title": "Align",
+      "plain": "Lines things up with each other.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "allplay": {
+      "title": "Allplay",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "analysiscurvature": {
+      "title": "Smoothness check",
+      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "analysisdraftangle": {
+      "title": "Smoothness check",
+      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "analysiszebra": {
+      "title": "Smoothness check",
+      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "appload": {
+      "title": "Load add-ons",
+      "plain": "Loads add-on programs or scripts.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "appstore": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "arc": {
+      "title": "Arc",
+      "plain": "Draws a curve that's part of a circle.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "area": {
+      "title": "Measure area",
+      "plain": "Measures the area of a shape.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "array": {
+      "title": "Array",
+      "plain": "Makes many evenly spaced copies in a row, grid or circle.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "assistantclose": {
+      "title": "Assistantclose",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "assistantopen": {
+      "title": "Assistantopen",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "attdef": {
+      "title": "Attributes",
+      "plain": "Adds or edits labeled info (like a part number) inside a block.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "attdisp": {
+      "title": "Attributes",
+      "plain": "Adds or edits labeled info (like a part number) inside a block.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "attedit": {
+      "title": "Attributes",
+      "plain": "Adds or edits labeled info (like a part number) inside a block.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "attext": {
+      "title": "Attributes",
+      "plain": "Adds or edits labeled info (like a part number) inside a block.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "attipedit": {
+      "title": "Attributes",
+      "plain": "Adds or edits labeled info (like a part number) inside a block.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "aunits": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "baction": {
+      "title": "Edit block",
+      "plain": "Edits a saved symbol (block); every copy updates.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "base": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "bclose": {
+      "title": "Edit block",
+      "plain": "Edits a saved symbol (block); every copy updates.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "bcparameter": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "bdetect": {
+      "title": "Bdetect",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "bedit": {
+      "title": "Edit block",
+      "plain": "Edits a saved symbol (block); every copy updates.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "blipmode": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "block": {
+      "title": "Make block",
+      "plain": "Saves things as one reusable symbol (a block), like a door or a chair.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "blockicon": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "boundary": {
+      "title": "Boundary",
+      "plain": "Turns a closed outline into one solid area.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "bparameter": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "break": {
+      "title": "Break / split",
+      "plain": "Splits one object into two.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "bsave": {
+      "title": "Save",
+      "plain": "Saves your work so you don't lose it.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "bsearch": {
+      "title": "Bsearch",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "bvstate": {
+      "title": "Bvstate",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "camera": {
+      "title": "Camera / snapshot",
+      "plain": "Sets up camera views or flat snapshots of your 3D model.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "cancel": {
+      "title": "Cancel",
+      "plain": "Stops whatever command you're in.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "centerline": {
+      "title": "Center marks",
+      "plain": "Adds center lines or center marks to show the middle of shapes.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "centermark": {
+      "title": "Center marks",
+      "plain": "Adds center lines or center marks to show the middle of shapes.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "chamfer": {
+      "title": "Chamfer (cut a corner)",
+      "plain": "Cuts a sharp corner off at an angle.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "change": {
+      "title": "Edit shape",
+      "plain": "Edits the shape or settings of a line, curve or hatch.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "checkstandards": {
+      "title": "Check",
+      "plain": "Checks your model for clashes or rule problems.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "circle": {
+      "title": "Circle",
+      "plain": "Draws a circle: click the center, then drag out the size.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "classicinsert": {
+      "title": "Insert",
+      "plain": "Brings in a block or another object.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "cleanscreenon/off": {
+      "title": "Clean screen",
+      "plain": "Hides the toolbars so your work fills the screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "color": {
+      "title": "Color",
+      "plain": "Sets the color of what you picked or are about to draw.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "commandline": {
+      "title": "Command line",
+      "plain": "Shows or hides the box where you type commands.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "commandline toggle": {
+      "title": "Command line",
+      "plain": "Shows or hides the box where you type commands.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "constraintbar": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "constraintsettings": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "coordinationmodelattach": {
+      "title": "Coordinationmodelattach",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "copy": {
+      "title": "Copy (duplicate)",
+      "plain": "Makes a duplicate of the things you pick, placed where you click.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "copybase": {
+      "title": "Copy w/ base pt",
+      "plain": "Copies with a grab point you choose, so it pastes exactly where you want.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "copyclip": {
+      "title": "Copy",
+      "plain": "Copies what you picked so you can paste it somewhere else.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "count": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "ctablestyle": {
+      "title": "Text style",
+      "plain": "Sets up how text looks: font and size.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "cuiload": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "cuiunload": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "cutclip": {
+      "title": "Cut",
+      "plain": "Removes what you picked and keeps it ready to paste somewhere else.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "cvadd": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "cvhide": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "cvrebuild": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "cvremove": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "cvshow": {
+      "title": "Control points",
+      "plain": "Shows or edits the control points that shape a curve or surface.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "cycle isoplane": {
+      "title": "Isoplane",
+      "plain": "Switches which side of an isometric (fake 3D) drawing you're drawing on.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "cycle viewports": {
+      "title": "Next viewport",
+      "plain": "Switches to (or sets up) the view windows on screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "cylinder": {
+      "title": "3D shape",
+      "plain": "Makes a basic 3D solid shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "dataextraction": {
+      "title": "Dataextraction",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "datalink": {
+      "title": "Datalink",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "datalinkupdate": {
+      "title": "Datalinkupdate",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "dbconnect": {
+      "title": "Dbconnect",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "ddgrips": {
+      "title": "Drafting settings",
+      "plain": "Opens drafting settings for snaps, grid and grips.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "delconstraint": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "dim": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dim1": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimaligned": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimangular": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimarc": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimbaseline": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimcenter": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimconstraint": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimcontinue": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimdiameter": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimdisassociate": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimedit": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimjogged": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimjogline": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimlinear": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimordinate": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimoverride": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimradius": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimreassociate": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimstyle": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dimtedit": {
+      "title": "Dimension",
+      "plain": "Adds a measurement line that shows a length or angle.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "dist": {
+      "title": "Measure distance",
+      "plain": "Measures the distance between two points.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "divide": {
+      "title": "Divide / measure along",
+      "plain": "Places evenly spaced points (or blocks) along a line.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "donut": {
+      "title": "Donut",
+      "plain": "Draws a filled ring.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "drawingrecovery": {
+      "title": "Recover drawings",
+      "plain": "Brings back drawings after a crash.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "draworder": {
+      "title": "Bring forward / send back",
+      "plain": "Puts things in front of or behind each other.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "dsettings": {
+      "title": "Drafting settings",
+      "plain": "Opens drafting settings for snaps, grid and grips.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "dsviewer": {
+      "title": "Show / hide panels",
+      "plain": "Shows or hides all the side panels at once.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "dview": {
+      "title": "View direction",
+      "plain": "Sets the 3D direction you look from.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "dynmode toggle": {
+      "title": "Dynamic input",
+      "plain": "Shows typing boxes right next to your cursor.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "editshot": {
+      "title": "Camera / snapshot",
+      "plain": "Sets up camera views or flat snapshots of your 3D model.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "ellipse": {
+      "title": "Ellipse",
+      "plain": "Draws an oval.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "erase": {
+      "title": "Delete",
+      "plain": "Removes what you picked.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "etransmit": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "explode": {
+      "title": "Explode",
+      "plain": "Breaks one combined object back into its separate pieces.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "export": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "exportdwf": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open, like PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "exportdwfx": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open, like PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "exportpdf": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open, like PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "exporttoautocad": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "extend": {
+      "title": "Extend",
+      "plain": "Stretches a line until it touches another one.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "externalreferences": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "extrude": {
+      "title": "Extrude",
+      "plain": "Pulls a flat shape into 3D, like pushing dough through a cookie cutter.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "facetres": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "fillet": {
+      "title": "Fillet (round a corner)",
+      "plain": "Rounds off a sharp corner.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "filter": {
+      "title": "Filter selection",
+      "plain": "Picks only things that match rules you set.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "flatshot": {
+      "title": "Camera / snapshot",
+      "plain": "Sets up camera views or flat snapshots of your 3D model.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "geographiclocation": {
+      "title": "Location",
+      "plain": "Sets where on Earth your project is, and which way is north.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "geomconstraint": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "geometrycleanupclose": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "geometrycleanupopen": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "geometryerrorreviewclose": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "gradient": {
+      "title": "Gradient",
+      "plain": "Fills with a smooth blend from one color to another.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "graphicsconfig": {
+      "title": "Graphicsconfig",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "gridmode toggle": {
+      "title": "Grid",
+      "plain": "Shows a background grid to help you line things up.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "group": {
+      "title": "Group",
+      "plain": "Bundles things together so they move as one.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "hatch": {
+      "title": "Hatch",
+      "plain": "Fills an area with a pattern or a solid color.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "hatchedit": {
+      "title": "Edit shape",
+      "plain": "Edits the shape or settings of a line, curve or hatch.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "hatchtoback": {
+      "title": "Bring forward / send back",
+      "plain": "Puts things in front of or behind each other.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "helix": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "help": {
+      "title": "Help",
+      "plain": "Opens help for whatever you're doing.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "hide": {
+      "title": "Hide",
+      "plain": "Makes what you picked invisible. It's still there, just out of the way.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "hidepalettes": {
+      "title": "Show / hide panels",
+      "plain": "Shows or hides all the side panels at once.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "hyperlink": {
+      "title": "Hyperlink",
+      "plain": "Attaches a web link to an object.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "id": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "image": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "imageadjust": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "imageattach": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "imageclip": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "import": {
+      "title": "Insert",
+      "plain": "Brings another file or saved symbol into this one.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "inputsearchdelay": {
+      "title": "Inputsearchdelay",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "inputsearchoptions": {
+      "title": "Inputsearchoptions",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "insert": {
+      "title": "Insert",
+      "plain": "Brings another file or saved symbol into this one.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "insertobj": {
+      "title": "Insert",
+      "plain": "Brings in a block or another object.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "interfere": {
+      "title": "Check",
+      "plain": "Checks your model for clashes or rule problems.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "intersect": {
+      "title": "Combine solids",
+      "plain": "Combines solid shapes, or cuts one out of another.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "isolateobjects": {
+      "title": "Isolate",
+      "plain": "Hides everything except what you picked.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "isolines": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "isoplane": {
+      "title": "Isoplane",
+      "plain": "Switches which side of an isometric (fake 3D) drawing you're drawing on.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "join": {
+      "title": "Join",
+      "plain": "Connects separate pieces into one.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "layer": {
+      "title": "Layers",
+      "plain": "Opens your layers: sheets you can show, hide or lock separately.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "layerstate": {
+      "title": "Layers",
+      "plain": "Opens your layers: sheets you can show, hide or lock separately.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "layout": {
+      "title": "Model / layout",
+      "plain": "Switches between your model and the printable sheet layouts.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "leader": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "lengthen": {
+      "title": "Lengthen",
+      "plain": "Makes a line or arc longer or shorter by an amount.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "limits": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "line": {
+      "title": "Line",
+      "plain": "Draws a straight line between two points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "linetype": {
+      "title": "Line style",
+      "plain": "Sets the line style: solid, dashed, dotted.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "list": {
+      "title": "List info",
+      "plain": "Shows all the details about what you picked.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "ltscale": {
+      "title": "Dash size",
+      "plain": "Sets how big the dashes in dashed lines look.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "lweight": {
+      "title": "Line thickness",
+      "plain": "Sets how thick lines print and display.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "markup": {
+      "title": "Markup",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "massprop": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "matbrowseropen": {
+      "title": "Lights & materials",
+      "plain": "Sets up lights, materials and rendering.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "matchprop": {
+      "title": "Match properties",
+      "plain": "Copies the look (color, layer, line style) from one thing onto others.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "materialmap": {
+      "title": "Lights & materials",
+      "plain": "Sets up lights, materials and rendering.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "materials": {
+      "title": "Lights & materials",
+      "plain": "Sets up lights, materials and rendering.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "measure": {
+      "title": "Divide / measure along",
+      "plain": "Places evenly spaced points (or blocks) along a line.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "measuregeom": {
+      "title": "Measure",
+      "plain": "Measures distance, angle, area or radius by clicking.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "measurement": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "meshcrease": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshrefine": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshsmooth": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshsmoothless": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshsmoothmore": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshsplit": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "meshuncrease": {
+      "title": "Smooth shapes (mesh/SubD)",
+      "plain": "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mirror": {
+      "title": "Mirror",
+      "plain": "Makes a flipped copy, like a reflection in a mirror.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "mirror3d": {
+      "title": "Mirror",
+      "plain": "Makes a flipped copy, like a reflection in a mirror.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "mleader": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mleaderalign": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mleadercollect": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mleaderedit": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mleaderstyle": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mline": {
+      "title": "Multiline",
+      "plain": "Draws several parallel lines at once, like a wall.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "move": {
+      "title": "Move",
+      "plain": "Picks things up and puts them somewhere else.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "mredo": {
+      "title": "Redo",
+      "plain": "Brings back what you just undid.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "mspace": {
+      "title": "Model / layout",
+      "plain": "Switches between your model and the printable sheet layouts.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "mtext": {
+      "title": "Text",
+      "plain": "Adds words to your work.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "mtprop": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "mview": {
+      "title": "Model / layout",
+      "plain": "Switches between your model and the printable sheet layouts.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "navsmotion": {
+      "title": "View navigation",
+      "plain": "Shows navigation controls for turning and moving your view.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "navsmotionclose": {
+      "title": "View navigation",
+      "plain": "Shows navigation controls for turning and moving your view.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "navswheel": {
+      "title": "View navigation",
+      "plain": "Shows navigation controls for turning and moving your view.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "navvcube": {
+      "title": "View navigation",
+      "plain": "Shows navigation controls for turning and moving your view.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "new": {
+      "title": "New",
+      "plain": "Starts a new, empty file.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "newshot": {
+      "title": "Camera / snapshot",
+      "plain": "Sets up camera views or flat snapshots of your 3D model.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "newview": {
+      "title": "Saved views",
+      "plain": "Saves views and jumps back to them.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "next drawing": {
+      "title": "Next drawing",
+      "plain": "Switches to the next file you have open.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "object snap tracking toggle": {
+      "title": "Snap tracking",
+      "plain": "Shows guide lines from snap points so you can line things up.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "offset": {
+      "title": "Offset",
+      "plain": "Makes a parallel copy at a set distance, like an outline around a shape.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "oops": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "open": {
+      "title": "Open",
+      "plain": "Opens a file you saved before.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "options": {
+      "title": "Options",
+      "plain": "Opens the program's settings.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "ortho": {
+      "title": "Ortho (straight lines)",
+      "plain": "Keeps lines perfectly straight: only left-right or up-down.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "orthomode toggle": {
+      "title": "Ortho",
+      "plain": "Keeps lines perfectly straight: only left-right or up-down.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "osmode toggle": {
+      "title": "Object snap",
+      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "osnap": {
+      "title": "Snap",
+      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "pan": {
+      "title": "Pan",
+      "plain": "Slides your view around without changing anything.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "parameters": {
+      "title": "Constraints",
+      "plain": "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "partialopen": {
+      "title": "Partial open",
+      "plain": "Opens only part of a big drawing, to keep things fast.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "pasteblock": {
+      "title": "Paste as block",
+      "plain": "Pastes what you copied as one single symbol (a block).",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "pasteclip": {
+      "title": "Paste",
+      "plain": "Puts what you copied or cut into the file.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "pastespec": {
+      "title": "Paste special",
+      "plain": "Pastes in a special format you choose.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "pdfshx": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open, like PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "pedit": {
+      "title": "Edit shape",
+      "plain": "Edits the shape or settings of a line, curve or hatch.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "pickadd": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "pkfstgroup": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "pline": {
+      "title": "Polyline",
+      "plain": "Draws connected straight lines as one piece.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "plot": {
+      "title": "Plot",
+      "plain": "Sends your work to a printer or saves it as a PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "plotstamp": {
+      "title": "Print preview",
+      "plain": "Shows what your printout will look like.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "point": {
+      "title": "Point",
+      "plain": "Places a single dot at a spot.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "pointcloudattach": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "pointlight": {
+      "title": "Lights & materials",
+      "plain": "Sets up lights, materials and rendering.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "polar tracking toggle": {
+      "title": "Polar",
+      "plain": "Guides your lines along set angles, like 45°.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "polygon": {
+      "title": "Polygon",
+      "plain": "Draws a shape with equal sides, like a hexagon.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "polysolid": {
+      "title": "Solid",
+      "plain": "Makes a solid 3D shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "preview": {
+      "title": "Print preview",
+      "plain": "Shows what your printout will look like.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "properties": {
+      "title": "Properties",
+      "plain": "Shows details like color, size and layer for what you picked.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "propertiesclose": {
+      "title": "Properties",
+      "plain": "Shows details like color, size and layer for what you picked.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "pspace": {
+      "title": "Model / layout",
+      "plain": "Switches between your model and the printable sheet layouts.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "ptype": {
+      "title": "Point style",
+      "plain": "Sets how points look on screen.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "publish": {
+      "title": "Print",
+      "plain": "Sends your work to a printer or saves it as a PDF.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "purge": {
+      "title": "Purge (clean up file)",
+      "plain": "Cleans out unused stuff (layers, blocks, styles) to make the file smaller.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "pushtodocsclose": {
+      "title": "Pushtodocsclose",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "pushtodocsopen": {
+      "title": "Pushtodocsopen",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "pushtoformaclose": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "pushtoformaopen": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "pyramid": {
+      "title": "3D shape",
+      "plain": "Makes a basic 3D solid shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "qleader": {
+      "title": "Leader note",
+      "plain": "Adds a note with an arrow pointing at something.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "qsave": {
+      "title": "Save",
+      "plain": "Saves your work so you don't lose it.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "qtext": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "quickcalc": {
+      "title": "QuickCalc",
+      "plain": "Opens a calculator.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "quickcui": {
+      "title": "Customize toolbars",
+      "plain": "Customizes toolbars and menus.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "quickproperties": {
+      "title": "Quick properties",
+      "plain": "Shows a small box with key details of what you picked.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "quickproperties toggle": {
+      "title": "Quick props",
+      "plain": "Shows a small box with key details of what you picked.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "quit": {
+      "title": "Quit",
+      "plain": "Closes the program.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "qvdrawing": {
+      "title": "Qvdrawing",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "qvdrawingclose": {
+      "title": "Qvdrawingclose",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "qvlayout": {
+      "title": "Qvlayout",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "qvlayoutclose": {
+      "title": "Qvlayoutclose",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "ray": {
+      "title": "Line",
+      "plain": "Draws a straight line between two points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "rectang": {
+      "title": "Rectangle",
+      "plain": "Draws a rectangle from two corners.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "redraw": {
+      "title": "Refresh screen",
+      "plain": "Refreshes the screen if things look wrong.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "redrawall": {
+      "title": "Refresh screen",
+      "plain": "Refreshes the screen if things look wrong.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "regen": {
+      "title": "Refresh screen",
+      "plain": "Refreshes the screen if things look wrong.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "regenall": {
+      "title": "Refresh screen",
+      "plain": "Refreshes the screen if things look wrong.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "region": {
+      "title": "Boundary",
+      "plain": "Turns a closed outline into one solid area.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "reinit": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "rename": {
+      "title": "Rename",
+      "plain": "Renames layers, blocks, styles and other named things.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "render": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "rendercrop": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "renderenvironment": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "renderpresets": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "renderwindow": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "revcloud": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "revdate": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "revolve": {
+      "title": "Revolve",
+      "plain": "Spins a side outline around an axis to make a round 3D shape, like a vase.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "rotate": {
+      "title": "Rotate",
+      "plain": "Turns things around a point you choose.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "rpref": {
+      "title": "Lights & materials",
+      "plain": "Sets up lights, materials and rendering.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "save": {
+      "title": "Save",
+      "plain": "Saves your work so you don't lose it.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "saveas": {
+      "title": "Save as",
+      "plain": "Saves a copy under a new name or in a new place.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "scale": {
+      "title": "Scale",
+      "plain": "Makes things bigger or smaller.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "script": {
+      "title": "Load add-ons",
+      "plain": "Loads add-on programs or scripts.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "section": {
+      "title": "Cut / section",
+      "plain": "Cuts a 3D model with a plane, to see or split it.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "sectionplane": {
+      "title": "Cut / section",
+      "plain": "Cuts a 3D model with a plane, to see or split it.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "sectionplanejog": {
+      "title": "Cut / section",
+      "plain": "Cuts a 3D model with a plane, to see or split it.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "sectionplanetoblock": {
+      "title": "Cut / section",
+      "plain": "Cuts a 3D model with a plane, to see or split it.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "sequenceplay": {
+      "title": "Sequenceplay",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "setvar": {
+      "title": "Settings variable",
+      "plain": "Changes an advanced setting by name.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "shademode": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "sheetset": {
+      "title": "Sheet set",
+      "plain": "Organizes your drawing sheets for a whole project.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "showpalettes": {
+      "title": "Show / hide panels",
+      "plain": "Shows or hides all the side panels at once.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "slice": {
+      "title": "Cut / section",
+      "plain": "Cuts a 3D model with a plane, to see or split it.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "snap": {
+      "title": "Snap",
+      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "snapmode toggle": {
+      "title": "Snap",
+      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "solid": {
+      "title": "Solid",
+      "plain": "Makes a solid 3D shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "spell": {
+      "title": "Spell check",
+      "plain": "Checks the spelling of your text.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "spline": {
+      "title": "Curve",
+      "plain": "Draws a smooth, flowing curve through the points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "splinedit": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "standards": {
+      "title": "Check",
+      "plain": "Checks your model for clashes or rule problems.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "stretch": {
+      "title": "Stretch",
+      "plain": "Pulls part of a shape to make it longer or shorter.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "style": {
+      "title": "Text style",
+      "plain": "Sets up how text looks: font and size.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "subtract": {
+      "title": "Combine solids",
+      "plain": "Combines solid shapes, or cuts one out of another.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfblend": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfextend": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surffillet": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfnetwork": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfoffset": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfpatch": {
+      "title": "Surface",
+      "plain": "Makes a surface: a thin 3D skin.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "surfsculpt": {
+      "title": "Solid",
+      "plain": "Makes a solid 3D shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "table": {
+      "title": "Table",
+      "plain": "Adds or edits a table, like a spreadsheet in your drawing.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "tablestyle": {
+      "title": "Table",
+      "plain": "Adds or edits a table, like a spreadsheet in your drawing.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "text": {
+      "title": "Text",
+      "plain": "Adds words to your work.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "textalign": {
+      "title": "Text style",
+      "plain": "Sets up how text looks: font and size.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "textedit": {
+      "title": "Edit text",
+      "plain": "Edits text that's already in your drawing.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "textscr": {
+      "title": "Command history",
+      "plain": "Shows a list of the commands you've used.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "thickness": {
+      "title": "Edit shape",
+      "plain": "Edits the shape or settings of a line, curve or hatch.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "thumbsave": {
+      "title": "Thumbsave",
+      "plain": "An advanced AutoCAD tool or panel.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "tilemode": {
+      "title": "Model / layout",
+      "plain": "Switches between your model and the printable sheet layouts.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "tolerance": {
+      "title": "Tolerance",
+      "plain": "Adds engineering tolerance symbols.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "toolbar": {
+      "title": "Customize toolbars",
+      "plain": "Customizes toolbars and menus.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "toolpalettes": {
+      "title": "Tool palettes",
+      "plain": "Opens ready-made tools and symbols you can drag in.",
+      "topic": "Panels & help",
+      "steps": [],
+      "status": "rules"
+    },
+    "torus": {
+      "title": "3D shape",
+      "plain": "Makes a basic 3D solid shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "trim": {
+      "title": "Trim",
+      "plain": "Cuts off the part of a line that sticks past another line.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "u": {
+      "title": "Undo",
+      "plain": "Takes back your last action. Press again to go further back.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "ucs": {
+      "title": "Drawing plane",
+      "plain": "Moves or tilts the flat surface you draw on.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "ucsdetect toggle": {
+      "title": "Dynamic UCS",
+      "plain": "Lets you draw right on the face of a 3D object.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "ucsman": {
+      "title": "Drawing planes",
+      "plain": "Manages saved drawing planes.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "union": {
+      "title": "Combine solids",
+      "plain": "Combines solid shapes, or cuts one out of another.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "unisolateobjects": {
+      "title": "Show all",
+      "plain": "Brings back everything you hid.",
+      "topic": "Show, hide & lock",
+      "steps": [],
+      "status": "rules"
+    },
+    "units": {
+      "title": "Units",
+      "plain": "Sets the units you work in: inches, feet, millimeters.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "status": "rules"
+    },
+    "view": {
+      "title": "Saved views",
+      "plain": "Saves views and jumps back to them.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "viewgo": {
+      "title": "Saved views",
+      "plain": "Saves views and jumps back to them.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "viewplay": {
+      "title": "Saved views",
+      "plain": "Saves views and jumps back to them.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "visualstyles": {
+      "title": "Display style",
+      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "vplayer": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "vpoint": {
+      "title": "View direction",
+      "plain": "Sets the 3D direction you look from.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "vports": {
+      "title": "Viewports",
+      "plain": "Switches to (or sets up) the view windows on screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "vscurrent": {
+      "title": "Display style",
+      "plain": "Changes how things look: wireframe, shaded or realistic.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "wblock": {
+      "title": "Export",
+      "plain": "Saves your work in a format other programs can open.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "wedge": {
+      "title": "3D shape",
+      "plain": "Makes a basic 3D solid shape.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "wmfin": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "wmfout": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "workspace": {
+      "title": null,
+      "plain": null,
+      "topic": null,
+      "steps": [],
+      "status": "unknown"
+    },
+    "xattach": {
+      "title": "Insert",
+      "plain": "Brings another file or saved symbol into this one.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "xbind": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "xclip": {
+      "title": "Images & linked files",
+      "plain": "Brings in or manages images, PDFs and linked drawings.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "xline": {
+      "title": "Line",
+      "plain": "Draws a straight line between two points you click.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "xref": {
+      "title": "Insert",
+      "plain": "Brings another file or saved symbol into this one.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom": {
+      "title": "Zoom",
+      "plain": "Moves closer to or farther from your work.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    }
+  }
+}
