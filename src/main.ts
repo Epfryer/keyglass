@@ -205,11 +205,11 @@ const firstRun = $("first-run");
 async function maybeShowFirstRun(): Promise<void> {
   const s = await invoke<Settings>("get_settings");
   firstRun.hidden = s.first_run_done;
-  $("track-usage").checked = s.track_usage === true;
+  ($("track-usage") as HTMLInputElement).checked = s.track_usage === true;
 }
 $("first-run-ok").addEventListener("click", () => {
   void invoke<Settings>("get_settings")
-    .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true, track_usage: $("track-usage").checked } }))
+    .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true, track_usage: ($("track-usage") as HTMLInputElement).checked } }))
     .then(() => {
       firstRun.hidden = true;
     });
@@ -217,8 +217,8 @@ $("first-run-ok").addEventListener("click", () => {
 
 const widgetSlot = $("widgets");
 const widgetHost = new WidgetHost({
-  activeApp: async () => activeApp ? { key: activeApp, name: appName(activeApp, activeName) } : null,
-  shortcuts: async () => toRows(bindings, explainData(activeApp)).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
+  activeApp: async () => activeApp ? { key: activeApp, name: appName(activeApp, activeName ?? null) } : null,
+  shortcuts: async () => toRows(bindings, explainData(activeApp ?? null)).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
   progress: async () => progress,
   showTip: (text) => { detail.textContent = text; },
 }, (_id, permission) => ["active-app", "read-shortcuts", "read-progress", "show-tip"].includes(permission));
