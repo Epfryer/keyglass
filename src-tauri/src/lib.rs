@@ -1,3 +1,4 @@
+mod discovery;
 mod foreground;
 mod input;
 pub(crate) mod overlay;
@@ -52,6 +53,17 @@ fn get_bindings(app: AppId, state: State<'_, AppState>) -> Vec<Binding> {
 #[tauri::command]
 fn search_bindings(app: AppId, query: String, state: State<'_, AppState>) -> Vec<Binding> {
     search::search(state.library.lock().unwrap().bindings(app), &query, 50)
+}
+
+/// Shortcuts Windows exposes for a window (menus + UI Automation), cached per exe.
+#[tauri::command]
+async fn discover_app(hwnd: isize) -> discovery::Report {
+    tauri::async_runtime::spawn_blocking(move || {
+        let exe = discovery::exe_of_hwnd(hwnd);
+        discovery::scan_cached(hwnd, &exe)
+    })
+    .await
+    .unwrap_or_default()
 }
 
 #[tauri::command]
@@ -150,7 +162,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log])
+        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }
