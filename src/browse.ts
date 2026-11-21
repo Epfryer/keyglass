@@ -1,7 +1,7 @@
 // Browsing and searching the shortcut list: filters by "how you do it" and by topic, and a
 // forgiving search over plain-English text (so "make a copy" or "round corner" works).
 import { layerOf, parseTrigger, type Binding, type Layer } from "./keys";
-import { explain, TOPICS, type Explained, type Topic } from "./plain";
+import { explainFromData, TOPICS, type ExplainData, type Explained, type Topic } from "./plain";
 
 /** How you perform it: a keyboard layer, or typing a command alias. */
 export type How = Layer | "typed";
@@ -19,8 +19,8 @@ export function howOf(b: Binding): How {
   return p ? layerOf(p.mods) : "Other";
 }
 
-export function toRows(bindings: Binding[]): Row[] {
-  return bindings.map((b) => ({ b, how: howOf(b), ex: explain(b) }));
+export function toRows(bindings: Binding[], data?: ExplainData | null): Row[] {
+  return bindings.map((b) => ({ b, how: howOf(b), ex: explainFromData(b, data) }));
 }
 
 /** Counts per filter value, in display order, empty ones left out. */

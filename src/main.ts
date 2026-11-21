@@ -8,13 +8,21 @@ import {
 } from "./keys";
 import { renderKeyboard } from "./keyboard";
 import { setupPalette } from "./palette";
+import { appName, appTitle, goldTriggerSet, widgetVisible } from "./ui";
+import { WidgetHost } from "./widgets/host";
+import { validateManifest } from "./widgets/manifest";
+import type { ExplainData } from "./plain";
+import autocadExplain from "../packs/explain/autocad.json";
+import rhinoExplain from "../packs/explain/rhino.json";
+import photoshopExplain from "../packs/explain/photoshop.json";
 import { layerOf, parseTrigger } from "./keys";
-import type { Row } from "./browse";
+import { toRows, type Row } from "./browse";
 
 type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
   mode: Mode;
   app: string | null;
+  name?: string | null;
   hwnd?: number;
 }
 interface Settings {
@@ -24,7 +32,6 @@ interface Settings {
   track_usage: boolean;
 }
 
-const APP_NAMES: Record<string, string> = { autocad: "AutoCAD", rhino: "Rhino", photoshop: "Photoshop" };
 const DEFAULT_LAYER: Record<string, Layer> = { autocad: "Ctrl", rhino: "Ctrl", photoshop: "none" };
 const DETAIL_HINT = "Point at a lit key to see exactly what it does.";
 const HINTS: Record<Mode, string> = {
@@ -48,9 +55,16 @@ const search = $<HTMLInputElement>("search");
 const me = getCurrentWebviewWindow();
 
 let activeApp: string | null | undefined = undefined; // undefined = nothing loaded yet
+let activeName: string | null = null;
 let bindings: Binding[] = [];
 let counts = new Map<Layer, number>();
 let layer: Layer = "Ctrl";
+let gold = new Set<string>();
+let progress: { today: string[]; gold: string[]; queue: string[]; streakWeeks: number } = { today: [], gold: [], queue: [], streakWeeks: 0 };
+
+function explainData(app: string | null): ExplainData | null {
+  return (app === "autocad" ? autocadExplain : app === "rhino" ? rhinoExplain : app === "photoshop" ? photoshopExplain : null) as ExplainData | null;
+}
 
 function pickLayer(app: string): Layer {
   const saved = localStorage.getItem(`layer:${app}`) as Layer | null;
@@ -102,21 +116,36 @@ function render(): void {
     renderTabs();
   }
   detail.textContent = DETAIL_HINT;
-  renderKeyboard(kb, bindings, layer, (b) => (detail.textContent = b ? sentence(b) : DETAIL_HINT));
+  const legend = document.getElementById("gold-legend");
+  if (gold.size && activeApp) {
+    const chip = legend ?? document.createElement("span");
+    chip.id = "gold-legend";
+    chip.textContent = "Gold = you know it";
+    instruction.append(chip);
+  } else if (legend) legend.remove();
+  if (activeApp && !bindings.length) {
+    kb.replaceChildren(`KeyGlass hasn't found shortcuts for ${appName(activeApp, activeName)} yet. It looks in the app's menus the first time you open it.`);
+    kb.style.width = "auto";
+    kb.style.height = "auto";
+  } else {
+    renderKeyboard(kb, bindings, layer, (b) => { hoverBinding(b); detail.textContent = b ? sentence(b) : DETAIL_HINT; }, gold);
+  }
 }
 
-async function loadApp(app: string | null): Promise<void> {
+async function loadApp(app: string | null, name?: string | null): Promise<void> {
   activeApp = app;
+  activeName = name ?? (app ? appName(app) : null);
   bindings = app ? await invoke<Binding[]>("get_bindings", { app }) : [];
   counts = layerCounts(bindings);
   layer = app ? pickLayer(app) : "none";
-  title.textContent = app ? `${APP_NAMES[app] ?? app} shortcuts ▾` : "No supported app here";
-  palette.setBindings(bindings);
+  palette.setBindings(bindings, explainData(app));
+  title.textContent = app ? appTitle(app, activeName) : "No supported app here";
   render();
 }
 
 /** Picked from the list: show it on the keyboard (switch to its key group and flash the key). */
 function showOnKeyboard(r: Row): void {
+  if (activeApp) void invoke("record_lookup", { app: activeApp, keys: r.b.trigger });
   const how = sentence(r.b).split(" → ")[0];
   const say = () => (detail.textContent = `${how} → ${r.ex.title}. ${r.ex.plain}`);
   say();
@@ -137,6 +166,12 @@ function showOnKeyboard(r: Row): void {
   }
 }
 
+let hoverTimer: number | undefined;
+function hoverBinding(b: Binding | null): void {
+  if (hoverTimer !== undefined) window.clearTimeout(hoverTimer);
+  if (b && activeApp) hoverTimer = window.setTimeout(() => void invoke("record_lookup", { app: activeApp, keys: b.trigger }), 1000);
+}
+
 const palette = setupPalette(search, $("dropdown"), showOnKeyboard);
 title.addEventListener("mousedown", (e) => {
   e.preventDefault();
@@ -146,12 +181,16 @@ title.addEventListener("mousedown", (e) => {
 });
 
 async function apply(s: OverlayState): Promise<void> {
-  if (s.app !== activeApp) await loadApp(s.app);
+  if (s.app !== activeApp || s.name !== activeName) await loadApp(s.app, s.name);
   document.body.dataset.mode = s.mode;
   hint.textContent = HINTS[s.mode];
   palette.reset();
   if (s.mode === "palette") search.focus();
-  if (s.mode !== "hidden") await maybeShowFirstRun();
+  if (s.mode !== "hidden") {
+    await maybeShowFirstRun();
+    await refreshProgress();
+  }
+  widgetSlot.hidden = !widgetVisible(palette.isOpen());
   requestAnimationFrame(checkLayout);
 }
 
@@ -166,16 +205,42 @@ const firstRun = $("first-run");
 async function maybeShowFirstRun(): Promise<void> {
   const s = await invoke<Settings>("get_settings");
   firstRun.hidden = s.first_run_done;
+  $("track-usage").checked = s.track_usage === true;
 }
 $("first-run-ok").addEventListener("click", () => {
   void invoke<Settings>("get_settings")
-    .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true } }))
+    .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true, track_usage: $("track-usage").checked } }))
     .then(() => {
       firstRun.hidden = true;
     });
 });
 
-// Self-check: the keyboard must fit in the window whenever it is meant to be shown.
+const widgetSlot = $("widgets");
+const widgetHost = new WidgetHost({
+  activeApp: async () => activeApp ? { key: activeApp, name: appName(activeApp, activeName) } : null,
+  shortcuts: async () => toRows(bindings, explainData(activeApp)).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
+  progress: async () => progress,
+  showTip: (text) => { detail.textContent = text; },
+}, (_id, permission) => ["active-app", "read-shortcuts", "read-progress", "show-tip"].includes(permission));
+
+void fetch("/widgets/today3/widget.json")
+  .then((response) => response.json() as Promise<unknown>)
+  .then((raw) => {
+    const checked = validateManifest(raw);
+    if (!checked.ok) throw new Error(checked.errors.join(", "));
+    widgetHost.mount(widgetSlot, checked.manifest, "/widgets/today3");
+  })
+  .catch((err) => void invoke("js_log", { msg: `widget mount failed: ${String(err)}` }));
+
+async function refreshProgress(): Promise<void> {
+  if (!activeApp) return;
+  progress = await invoke<typeof progress>("get_progress", { app: activeApp });
+  gold = goldTriggerSet(progress.gold);
+  render();
+  widgetHost.broadcast("progress-changed");
+}
+
+
 // Problems are logged (tests/rhino_check.py fails on them).
 function checkLayout(): void {
   const check = (name: string, el: HTMLElement) => {
@@ -189,6 +254,7 @@ function checkLayout(): void {
 }
 // Trace for tests/rhino_check.py: when the list opens, report what it shows and check it fits.
 new MutationObserver(() => {
+  widgetSlot.hidden = !widgetVisible(palette.isOpen());
   if (palette.isOpen()) {
     requestAnimationFrame(() => {
       checkLayout();
@@ -199,8 +265,18 @@ new MutationObserver(() => {
 
 // One shared overlay window: Rust re-targets it to a different app window on every show and
 // tells us which app, so the bindings are reloaded for that app before it is drawn.
-void me.listen<{ app: string | null; hwnd: number }>("target-changed", (e) => enqueue(() => loadApp(e.payload.app)));
+void me.listen<{ app: string | null; name?: string | null; hwnd: number }>("target-changed", (e) => enqueue(async () => {
+  await loadApp(e.payload.app, e.payload.name);
+  widgetHost.broadcast("app-changed");
+  await refreshProgress();
+}));
 void me.listen<OverlayState>("overlay-show", (e) => enqueue(() => apply(e.payload)));
+void me.listen<{ app: string }>("bindings-changed", (e) => enqueue(async () => {
+  if (e.payload.app === activeApp) await loadApp(activeApp, activeName);
+}));
+void me.listen<{ app: string }>("progress-changed", (e) => enqueue(async () => {
+  if (e.payload.app === activeApp) await refreshProgress();
+}));
 void invoke<OverlayState | null>("overlay_state").then((s) => s && enqueue(() => apply(s)));
 
 const close = () =>

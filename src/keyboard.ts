@@ -18,6 +18,7 @@ export function renderKeyboard(
   bindings: Binding[],
   layer: Layer,
   onHover?: (b: Binding | null) => void,
+  gold: ReadonlySet<string> = new Set(),
 ): void {
   const map = keyMap(bindings, layer);
   const colors = layerColors(layer);
@@ -32,7 +33,7 @@ export function renderKeyboard(
       const b = map.get(spec.id);
       const heldColor = held.get(spec.id);
       const k = document.createElement("div");
-      k.className = "key" + (b ? " bound" : heldColor ? " held" : " dim");
+      k.className = "key" + (b ? " bound" : heldColor ? " held" : " dim") + (b && gold.has(b.trigger) ? " gold" : "");
       k.dataset.key = spec.id;
       k.style.left = `${spec.x * U}px`;
       k.style.top = `${spec.y * U}px`;
