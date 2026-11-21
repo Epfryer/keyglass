@@ -4,6 +4,8 @@ import type { Binding } from "./keys";
 export function setupPalette(input: HTMLInputElement, list: HTMLElement, getApp: () => string | null) {
   let seq = 0;
   async function refresh(): Promise<void> {
+    // Typing swaps the keyboard out for a full-height results list (see styles.css).
+    document.body.dataset.searching = input.value.trim() ? "1" : "";
     const app = getApp();
     const mine = ++seq;
     if (!app) {
