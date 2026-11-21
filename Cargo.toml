@@ -8,3 +8,6 @@ lto = true
 opt-level = "s"
 panic = "abort"
 strip = true
+# Gesture/search tests do real number crunching; keep `cargo test` fast in debug builds.
+[profile.dev.package.keyglass-core]
+opt-level = 2

@@ -72,6 +72,33 @@ def star_pts(cx, cy, r):
     return [(cx + r * math.cos(math.radians(-90 + 144 * k)), cy + r * math.sin(math.radians(-90 + 144 * k))) for k in range(6)]
 
 
+def messy_star_pts(cx, cy, r, seed=5):
+    """Lopsided, wobbly, not-quite-closed pentagram, like a quick hand-drawn one."""
+    import math, random
+    g = random.Random(seed)
+    corners = []
+    for k in range(5):
+        a = math.radians(-90 + 144 * k + g.uniform(-12, 12))
+        rr = r * g.uniform(0.8, 1.2)
+        corners.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    corners.append((corners[0][0] + r * 0.15, corners[0][1] + r * 0.1))  # misses the start a bit
+    out = []
+    for (ax, ay), (bx, by) in zip(corners, corners[1:]):
+        bow = g.uniform(-0.07, 0.07)
+        for i in range(12):
+            f = i / 12
+            out.append((ax + (bx - ax) * f - (by - ay) * bow * math.sin(math.pi * f) + g.uniform(-2, 2),
+                        ay + (by - ay) * f + (bx - ax) * bow * math.sin(math.pi * f) + g.uniform(-2, 2)))
+    out.append(corners[-1])
+    return out
+
+
+def outline_star_pts(cx, cy, r):
+    import math
+    return [(cx + (r if k % 2 == 0 else r * 0.42) * math.cos(math.radians(-90 + 36 * k)),
+             cy + (r if k % 2 == 0 else r * 0.42) * math.sin(math.radians(-90 + 36 * k))) for k in range(11)]
+
+
 def pids_of(name):
     out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
     return [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"')]
@@ -304,6 +331,15 @@ def main():
     tap(VK_ESC)
     check("star: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
     move_to(cx, cy)
+    for label, pts, speed in (("messy hand-drawn star", messy_star_pts(cx, cy, 170), 1.0),
+                              ("outline star", outline_star_pts(cx, cy, 170), 0.9)):
+        focus(A); time.sleep(0.6)
+        draw(pts, speed)
+        oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+        check(f"star: {label} opens the guide", bool(oa))
+        tap(VK_ESC)
+        wait_for(lambda: not visible_overlays(), 2)
+        move_to(cx, cy); time.sleep(1.1)  # past the 1 s cooldown
 
     # 8. Minimize: overlay hides with its app.
     focus(A); time.sleep(0.5); double_tap()

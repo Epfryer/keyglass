@@ -1,16 +1,22 @@
 //! Input gestures, pure and unit-tested (the Windows hooks just feed events in).
-//! - `StarDetector`: drawing a 5-point star with the mouse (no button needed).
+//! - `StarDetector`: drawing a 5-point star with the mouse (no button needed). Forgiving on
+//!   purpose: wobbly, lopsided, not-quite-closed stars count, drawn either as one crossing
+//!   line (pentagram) or as an outline. Recognition and false-alarm rates are measured by the
+//!   tests below (`hand_drawn_stars_are_recognised`, `worst_case_nonstop_scribbling_rate`).
 //! - `DoubleTap`: tapping Ctrl twice quickly on its own.
 
 use std::collections::VecDeque;
 
-const WINDOW_MS: u64 = 2000; // the whole star must be drawn within this time
-const SPACING: f64 = 8.0; // resample distance in px
-const CORNER_DEG: f64 = 100.0; // heading change that counts as a corner
-const MIN_TURN_DEG: f64 = 110.0; // pentagram turns are ~144 deg
-const MAX_TURN_DEG: f64 = 175.0; // ~180 is a back-and-forth scribble, not a star
+const WINDOW_MS: u64 = 3000; // the whole star must be drawn within this time
+const SPACING: f64 = 6.0; // resample distance in px
 const MIN_SIZE: f64 = 80.0; // px, bounding-box diagonal
+const MAX_SIZE: f64 = 800.0; // bigger than a hand-drawn star: that's cursor travel across the screen
 const COOLDOWN_MS: u64 = 1000;
+const PAUSE_RESET_MS: u64 = 400; // the cursor stopped (on a button, a point...): start over
+const CHECK_EVERY_PX: f64 = 10.0; // re-check the shape after this much movement
+const MAX_CANDIDATES: usize = 10; // start points tried per mouse move (keeps CPU tiny)
+const MIN_DRAW_MS: u64 = 350; // nobody draws a real star faster than this; faster = flailing
+const MIN_OUTLINE_SIZE: f64 = 120.0; // a 10-stroke outline needs some room
 
 #[derive(Clone, Copy, Debug)]
 struct P {
@@ -19,10 +25,13 @@ struct P {
     t: u64,
 }
 
+type V = (f64, f64);
+
 #[derive(Default)]
 pub struct StarDetector {
     raw: VecDeque<P>,
     cooldown_until: u64,
+    since_check: f64, // px moved since the last shape check
 }
 
 impl StarDetector {
@@ -41,14 +50,20 @@ impl StarDetector {
             if (last.x - x).hypot(last.y - y) < 3.0 {
                 return false; // ignore jitter
             }
+            if t.saturating_sub(last.t) > PAUSE_RESET_MS {
+                self.raw.clear(); // a star is drawn in one go; stopping means normal work
+            } else {
+                self.since_check += (last.x - x).hypot(last.y - y);
+            }
         }
         self.raw.push_back(P { x, y, t });
         while self.raw.front().is_some_and(|p| t.saturating_sub(p.t) > WINDOW_MS) {
             self.raw.pop_front();
         }
-        if t < self.cooldown_until || self.raw.len() < 10 {
+        if t < self.cooldown_until || self.raw.len() < 10 || self.since_check < CHECK_EVERY_PX {
             return false;
         }
+        self.since_check = 0.0;
         if detect(&self.raw) {
             self.raw.clear();
             self.cooldown_until = t + COOLDOWN_MS;
@@ -96,63 +111,277 @@ fn wrap_deg(a: f64) -> f64 {
     a
 }
 
-fn detect(raw: &VecDeque<P>) -> bool {
-    let r = resample(raw);
-    if r.len() < 12 {
-        return false;
+fn dist(a: V, b: V) -> f64 {
+    (a.0 - b.0).hypot(a.1 - b.1)
+}
+
+fn heading(a: V, b: V) -> f64 {
+    (b.1 - a.1).atan2(b.0 - a.0).to_degrees()
+}
+
+/// Signed direction change at b when going a -> b -> c.
+fn turn(a: V, b: V, c: V) -> f64 {
+    wrap_deg(heading(b, c) - heading(a, b))
+}
+
+fn diag(pts: &[V]) -> f64 {
+    let (mut x0, mut x1, mut y0, mut y1) = (f64::MAX, f64::MIN, f64::MAX, f64::MIN);
+    for p in pts {
+        x0 = x0.min(p.0);
+        x1 = x1.max(p.0);
+        y0 = y0.min(p.1);
+        y1 = y1.max(p.1);
     }
-    let h: Vec<f64> = r.windows(2).map(|w| (w[1].y - w[0].y).atan2(w[1].x - w[0].x).to_degrees()).collect();
-    // turn at segment i = heading change across a 3-segment span (scale independent, tolerant of rounded corners)
-    let mut corners: Vec<(usize, f64)> = Vec::new(); // (point index, signed turn)
-    let mut i = 2;
-    while i + 1 < h.len() {
-        let turn = wrap_deg(h[i + 1] - h[i - 2]);
-        if turn.abs() > CORNER_DEG {
-            // non-max suppression over this run of candidates
-            let mut best = (i, turn);
-            let mut j = i + 1;
-            while j + 1 < h.len() {
-                let tj = wrap_deg(h[j + 1] - h[j - 2]);
-                if tj.abs() <= CORNER_DEG {
-                    break;
-                }
-                if tj.abs() > best.1.abs() {
-                    best = (j, tj);
-                }
-                j += 1;
+    (x1 - x0).hypot(y1 - y0)
+}
+
+/// Douglas-Peucker: the few corner points that describe the hand-drawn path.
+fn corners(pts: &[V], eps: f64) -> Vec<V> {
+    let n = pts.len();
+    let mut keep = vec![false; n];
+    keep[0] = true;
+    keep[n - 1] = true;
+    let mut stack = vec![(0usize, n - 1)];
+    while let Some((a, b)) = stack.pop() {
+        if b <= a + 1 {
+            continue;
+        }
+        let (pa, pb) = (pts[a], pts[b]);
+        let len = dist(pa, pb);
+        let (mut best, mut bi) = (0.0, a);
+        for (i, p) in pts.iter().enumerate().take(b).skip(a + 1) {
+            // a closed shape starts and ends on the same spot: measure from that spot instead
+            let d = if len < 1e-6 { dist(pa, *p) } else { ((pb.0 - pa.0) * (pa.1 - p.1) - (pa.0 - p.0) * (pb.1 - pa.1)).abs() / len };
+            if d > best {
+                best = d;
+                bi = i;
             }
-            corners.push((best.0, best.1));
-            i = j + 1;
-        } else {
-            i += 1;
+        }
+        if best > eps {
+            keep[bi] = true;
+            stack.push((a, bi));
+            stack.push((bi, b));
         }
     }
-    if corners.len() < 4 {
-        return false;
-    }
-    // A star = the last 4 corners, plus where it started (previous corner, or buffer start) and now.
-    let last4 = &corners[corners.len() - 4..];
-    let start_idx = if corners.len() > 4 { corners[corners.len() - 5].0 } else { 0 };
-    let mut v: Vec<P> = vec![r[start_idx]];
-    v.extend(last4.iter().map(|(i, _)| r[*i]));
-    v.push(*r.last().unwrap());
+    pts.iter().zip(keep).filter(|(_, k)| *k).map(|(p, _)| *p).collect()
+}
 
-    let (minx, maxx) = v.iter().fold((f64::MAX, f64::MIN), |a, p| (a.0.min(p.x), a.1.max(p.x)));
-    let (miny, maxy) = v.iter().fold((f64::MAX, f64::MIN), |a, p| (a.0.min(p.y), a.1.max(p.y)));
-    let diag = (maxx - minx).hypot(maxy - miny);
-    if diag < MIN_SIZE {
+/// Clean up a wobbly polygon: merge tiny strokes, drop near-straight "corners".
+fn tidy(v: &mut Vec<V>, d: f64) {
+    loop {
+        let n = v.len();
+        if n < 3 {
+            return;
+        }
+        let (bi, bl) = (0..n - 1).map(|i| (i, dist(v[i], v[i + 1]))).fold((0, f64::MAX), |a, b| if b.1 < a.1 { b } else { a });
+        if bl < 0.12 * d {
+            if bi == 0 {
+                v.remove(1);
+            } else if bi == n - 2 {
+                v.remove(n - 2);
+            } else {
+                v[bi] = ((v[bi].0 + v[bi + 1].0) / 2.0, (v[bi].1 + v[bi + 1].1) / 2.0);
+                v.remove(bi + 1);
+            }
+            continue;
+        }
+        if let Some(i) = (1..n - 1).find(|&i| turn(v[i - 1], v[i], v[i + 1]).abs() < 30.0) {
+            v.remove(i);
+            continue;
+        }
+        return;
+    }
+}
+
+fn crosses(a: V, b: V, c: V, d: V) -> bool {
+    let o = |p: V, q: V, r: V| (q.0 - p.0) * (r.1 - p.1) - (q.1 - p.1) * (r.0 - p.0);
+    let (d1, d2, d3, d4) = (o(c, d, a), o(c, d, b), o(a, b, c), o(a, b, d));
+    d1 * d2 < 0.0 && d3 * d4 < 0.0
+}
+
+/// Number of times the drawn strokes cross each other (a drawn pentagram crosses itself 5 times).
+fn crossings(v: &[V], closed: bool) -> usize {
+    let s = v.len() - 1;
+    let mut n = 0;
+    for i in 0..s {
+        for j in i + 2..s {
+            if closed && i == 0 && j == s - 1 {
+                continue;
+            }
+            if crosses(v[i], v[i + 1], v[j], v[j + 1]) {
+                n += 1;
+            }
+        }
+    }
+    n
+}
+
+/// The star's points should sit all the way around its middle, roughly evenly.
+fn spread_around(points: &[V], center: V) -> bool {
+    let mut a: Vec<f64> = points.iter().map(|p| heading(center, *p).rem_euclid(360.0)).collect();
+    a.sort_by(|x, y| x.partial_cmp(y).unwrap());
+    let gaps: Vec<f64> = (0..a.len()).map(|i| if i + 1 < a.len() { a[i + 1] - a[i] } else { a[0] + 360.0 - a[i] }).collect();
+    gaps.iter().all(|&g| (28.0..=165.0).contains(&g))
+}
+
+fn centroid(v: &[V]) -> V {
+    let n = v.len() as f64;
+    (v.iter().map(|p| p.0).sum::<f64>() / n, v.iter().map(|p| p.1).sum::<f64>() / n)
+}
+
+/// Pentagram drawn in one go: 5 long strokes, sharp turns all the same way, crossing itself.
+fn is_pentagram(v: &[V], d: f64) -> bool {
+    let s = v.len() - 1;
+    if !(5..=6).contains(&s) || dist(v[0], v[5]) > 0.45 * d {
         return false;
     }
-    let lens: Vec<f64> = v.windows(2).map(|w| (w[1].x - w[0].x).hypot(w[1].y - w[0].y)).collect();
-    let (lmin, lmax) = lens.iter().fold((f64::MAX, 0.0f64), |a, &l| (a.0.min(l), a.1.max(l)));
-    if lmin < 0.45 * diag || lmin < 0.5 * lmax {
-        return false; // star strokes are long and similar
+    let turns: Vec<f64> = (1..s).map(|i| turn(v[i - 1], v[i], v[i + 1])).collect();
+    let sign = turns[0].signum();
+    if !turns[..4].iter().all(|t| t.signum() == sign && (108.0..=170.0).contains(&t.abs())) {
+        return false;
     }
-    let closed = (v[0].x - v[5].x).hypot(v[0].y - v[5].y) <= 0.3 * diag;
-    let turns_ok = last4.iter().all(|(_, t)| (MIN_TURN_DEG..=MAX_TURN_DEG).contains(&t.abs()));
-    let same_dir = last4.iter().all(|(_, t)| t.signum() == last4[0].1.signum());
-    let fast = v[5].t.saturating_sub(v[0].t) <= WINDOW_MS;
-    closed && turns_ok && same_dir && fast
+    // a star turns ~144 deg at every point; random zig-zags are all over the place
+    let mean = turns[..4].iter().map(|t| t.abs()).sum::<f64>() / 4.0;
+    let spread = turns[..4].iter().map(|t| (t.abs() - mean).abs()).fold(0.0, f64::max);
+    if !(122.0..=162.0).contains(&mean) || spread > 30.0 {
+        return false;
+    }
+    // the three middle strokes are complete and about equally long (first/last may be partial)
+    let lens: Vec<f64> = (1..4).map(|i| dist(v[i], v[i + 1])).collect();
+    let (lmin, lmax) = lens.iter().fold((f64::MAX, 0.0f64), |a, &l| (a.0.min(l), a.1.max(l)));
+    if lmin < 0.6 * lmax || lmin < 0.45 * d {
+        return false;
+    }
+    if crossings(&v[..6], true) < 3 {
+        return false;
+    }
+    let tips = &v[..5];
+    let c = centroid(tips);
+    let r: Vec<f64> = tips.iter().map(|p| dist(*p, c)).collect();
+    let (rmin, rmax) = r.iter().fold((f64::MAX, 0.0f64), |a, &x| (a.0.min(x), a.1.max(x)));
+    rmin >= 0.4 * rmax && spread_around(tips, c)
+}
+
+/// Star outline (the zig-zag way kids draw it): ~10 strokes alternating sharp tips and inner dents, no crossings.
+fn is_outline(v: &[V], d: f64) -> bool {
+    let s = v.len() - 1;
+    if d < MIN_OUTLINE_SIZE || !(8..=12).contains(&s) || dist(v[0], v[s]) > 0.35 * d {
+        return false;
+    }
+    let turns: Vec<(usize, f64)> = (1..s).map(|i| (i, turn(v[i - 1], v[i], v[i + 1]))).collect();
+    let dom = turns.iter().map(|t| t.1).sum::<f64>().signum();
+    let mut tips = vec![];
+    let mut inner = vec![];
+    for &(i, t) in &turns {
+        if t.signum() == dom && (95.0..=170.0).contains(&t.abs()) {
+            tips.push(i);
+        } else if t.signum() != dom && (25.0..=125.0).contains(&t.abs()) {
+            inner.push(i);
+        } else {
+            return false;
+        }
+    }
+    // tips and dents must take turns: tip, dent, tip, dent...
+    let alternates = (1..s - 1).all(|i| tips.contains(&i) != tips.contains(&(i + 1)));
+    if !alternates || !(4..=5).contains(&tips.len()) || !(3..=6).contains(&inner.len()) {
+        return false;
+    }
+    // the inner strokes of a star outline are all about the same length (first/last may be partial)
+    let lens: Vec<f64> = v.windows(2).map(|w| dist(w[0], w[1])).collect();
+    let mid = &lens[1..lens.len() - 1];
+    let (lmin, lmax) = mid.iter().fold((f64::MAX, 0.0f64), |a, &l| (a.0.min(l), a.1.max(l)));
+    if lmin < 0.4 * lmax {
+        return false;
+    }
+    if crossings(v, true) > 1 {
+        return false;
+    }
+    let mut tip_pts: Vec<V> = tips.iter().map(|&i| v[i]).collect();
+    let c = centroid(&v[..s]);
+    if tip_pts.len() == 4 {
+        // the start/end point is the fifth tip (or the drawing started on a dent)
+        let start_r = dist(v[0], c);
+        let tip_r = tip_pts.iter().map(|p| dist(*p, c)).sum::<f64>() / 4.0;
+        if start_r > 0.75 * tip_r {
+            tip_pts.push(v[0]);
+        }
+    }
+    let tr: Vec<f64> = tip_pts.iter().map(|p| dist(*p, c)).collect();
+    if tr.iter().cloned().fold(f64::MAX, f64::min) < 0.6 * tr.iter().cloned().fold(0.0, f64::max) {
+        return false; // the points of a star stick out about equally
+    }
+    let tip_r = tr.iter().sum::<f64>() / tr.len() as f64;
+    let in_r = inner.iter().map(|&i| dist(v[i], c)).sum::<f64>() / inner.len() as f64;
+    tip_pts.len() >= 4 && tip_r >= 1.35 * in_r && spread_around(&tip_pts, c)
+}
+
+fn looks_like_star(sub: &[V]) -> bool {
+    let d = diag(sub);
+    if !(MIN_SIZE..=MAX_SIZE).contains(&d) {
+        return false;
+    }
+    let mut v = corners(sub, 0.07 * d);
+    tidy(&mut v, d);
+    v.len() >= 6 && (is_pentagram(&v, d) || is_outline(&v, d))
+}
+
+/// Does the path end with a star? Tries start points that come back near the current point
+/// (a star ends where it began), at most MAX_CANDIDATES of them.
+fn detect(raw: &VecDeque<P>) -> bool {
+    let r = resample(raw);
+    if r.len() < 15 {
+        return false;
+    }
+    // light smoothing against hand tremor
+    let mut pts: Vec<V> = Vec::with_capacity(r.len());
+    for i in 0..r.len() {
+        if i == 0 || i + 1 == r.len() {
+            pts.push((r[i].x, r[i].y));
+        } else {
+            pts.push(((r[i - 1].x + r[i].x + r[i + 1].x) / 3.0, (r[i - 1].y + r[i].y + r[i + 1].y) / 3.0));
+        }
+    }
+    let end = pts.len() - 1;
+    let e = pts[end];
+    let (mut x0, mut x1, mut y0, mut y1) = (e.0, e.0, e.1, e.1);
+    let mut len = 0.0;
+    // (how close the start is to the current point, relative to size; start index)
+    let mut cands: Vec<(f64, usize)> = Vec::new();
+    for s in (0..end).rev() {
+        len += dist(pts[s], pts[s + 1]);
+        let p = pts[s];
+        x0 = x0.min(p.0);
+        x1 = x1.max(p.0);
+        y0 = y0.min(p.1);
+        y1 = y1.max(p.1);
+        let d = (x1 - x0).hypot(y1 - y0);
+        if d < MIN_SIZE {
+            continue;
+        }
+        let ratio = len / d;
+        if ratio > 8.0 || d > MAX_SIZE {
+            break;
+        }
+        let gap = dist(p, e) / d;
+        if ratio >= 2.0 && gap <= 0.45 && r[end].t.saturating_sub(r[s].t) >= MIN_DRAW_MS {
+            cands.push((gap, s));
+        }
+    }
+    cands.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    let mut tried: Vec<usize> = Vec::new();
+    for &(_, s) in &cands {
+        if tried.iter().any(|&t| t.abs_diff(s) < 4) {
+            continue;
+        }
+        tried.push(s);
+        if looks_like_star(&pts[s..]) {
+            return true;
+        }
+        if tried.len() >= MAX_CANDIDATES {
+            break;
+        }
+    }
+    false
 }
 
 /// Tap Ctrl twice quickly, with nothing else pressed in between (so Ctrl+C, Ctrl+click,
@@ -308,6 +537,243 @@ mod tests {
         let (fired, t) = feed(&mut d, &star(500.0, 400.0, 150.0, true), 0, 0.8);
         assert!(fired);
         assert!(!feed(&mut d, &star(500.0, 400.0, 150.0, true), t, 0.3).0);
+    }
+
+    /// Small deterministic RNG for the hand-drawn-star tests.
+    struct Rng(u64);
+    impl Rng {
+        fn f(&mut self) -> f64 {
+            self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (self.0 >> 33) as f64 / (1u64 << 31) as f64
+        }
+        fn pm(&mut self, a: f64) -> f64 {
+            (self.f() * 2.0 - 1.0) * a
+        }
+    }
+
+    /// Turn corner points into a wobbly hand-drawn path: bowed strokes, rounded corners, tremor.
+    fn handdrawn(rng: &mut Rng, corners: &[(f64, f64)], bow: f64, round: bool, tremor: f64) -> Vec<(f64, f64)> {
+        let mut ctrl = vec![corners[0]];
+        for w in corners.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let k = rng.pm(bow);
+            ctrl.push(((a.0 + b.0) / 2.0 - dy * k, (a.1 + b.1) / 2.0 + dx * k));
+            ctrl.push(b);
+        }
+        if round {
+            // one Chaikin pass: cuts every corner
+            let mut c = vec![ctrl[0]];
+            for w in ctrl.windows(2) {
+                let (a, b) = (w[0], w[1]);
+                c.push((0.75 * a.0 + 0.25 * b.0, 0.75 * a.1 + 0.25 * b.1));
+                c.push((0.25 * a.0 + 0.75 * b.0, 0.25 * a.1 + 0.75 * b.1));
+            }
+            c.push(*ctrl.last().unwrap());
+            ctrl = c;
+        }
+        let mut out = vec![];
+        for w in ctrl.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            let n = ((b.0 - a.0).hypot(b.1 - a.1) / 6.0).ceil().max(1.0) as usize;
+            for i in 0..n {
+                let f = i as f64 / n as f64;
+                out.push((a.0 + (b.0 - a.0) * f + rng.pm(tremor), a.1 + (b.1 - a.1) * f + rng.pm(tremor)));
+            }
+        }
+        out.push(*ctrl.last().unwrap());
+        out
+    }
+
+    fn sloppy_pentagram(rng: &mut Rng, r: f64, mess: f64) -> Vec<(f64, f64)> {
+        let base = rng.f() * 360.0;
+        let dir = if rng.f() < 0.5 { 1.0 } else { -1.0 };
+        let mut c: Vec<(f64, f64)> = (0..5)
+            .map(|k| {
+                let a = (base + dir * 144.0 * k as f64 + rng.pm(14.0 * mess)).to_radians();
+                let rr = r * (1.0 + rng.pm(0.2 * mess));
+                (600.0 + rr * a.cos(), 500.0 + rr * a.sin())
+            })
+            .collect();
+        let gap = r * 0.2 * mess;
+        c.push((c[0].0 + rng.pm(gap), c[0].1 + rng.pm(gap))); // doesn't quite close
+        handdrawn(rng, &c, 0.07 * mess, true, 2.5)
+    }
+
+    fn sloppy_outline(rng: &mut Rng, r: f64, mess: f64) -> Vec<(f64, f64)> {
+        let base = rng.f() * 360.0;
+        let dir = if rng.f() < 0.5 { 1.0 } else { -1.0 };
+        let mut c: Vec<(f64, f64)> = (0..10)
+            .map(|k| {
+                let a = (base + dir * 36.0 * k as f64 + rng.pm(6.0 * mess)).to_radians();
+                let rr = if k % 2 == 0 { r } else { r * 0.42 } * (1.0 + rng.pm(0.15 * mess));
+                (600.0 + rr * a.cos(), 500.0 + rr * a.sin())
+            })
+            .collect();
+        let gap = r * 0.12 * mess;
+        c.push((c[0].0 + rng.pm(gap), c[0].1 + rng.pm(gap)));
+        handdrawn(rng, &c, 0.05 * mess, true, 2.0)
+    }
+
+    fn rate(make: impl Fn(&mut Rng, f64) -> Vec<(f64, f64)>, seed: u64) -> f64 {
+        let mut rng = Rng(seed);
+        let n = 300;
+        let mut hits = 0;
+        for _ in 0..n {
+            let r = 50.0 + rng.f() * 200.0; // stars ~130 px to ~650 px across
+            let pts = make(&mut rng, r);
+            let path: f64 = pts.windows(2).map(|w| (w[1].0 - w[0].0).hypot(w[1].1 - w[0].1)).sum();
+            let speed = (500.0 + rng.f() * 2000.0) / path; // 0.5 s to 2.5 s per star
+            let mut d = StarDetector::new();
+            if feed(&mut d, &pts, 0, speed).0 {
+                hits += 1;
+            }
+        }
+        hits as f64 / n as f64
+    }
+
+    #[test]
+    fn hand_drawn_stars_are_recognised() {
+        let neat = rate(|g, r| sloppy_pentagram(g, r, 0.5), 1);
+        let messy = rate(|g, r| sloppy_pentagram(g, r, 1.0), 2);
+        let very = rate(|g, r| sloppy_pentagram(g, r, 1.4), 3);
+        let outline = rate(|g, r| sloppy_outline(g, r, 1.0), 4);
+        eprintln!("star recognition: neat {neat:.3} messy {messy:.3} very messy {very:.3} outline {outline:.3}");
+        assert!(neat >= 0.99, "neat {neat}");
+        assert!(messy >= 0.97, "messy {messy}");
+        assert!(very >= 0.85, "very messy {very}");
+        assert!(outline >= 0.95, "outline {outline}");
+    }
+
+    /// Random straight moves inside a 600x600 area. `stop_chance` = how often the cursor
+    /// rests on its target (0.4-1.5 s) before the next move. No clicks (they'd reset it anyway).
+    fn area_moves_false_alarms(moves: usize, stop_chance: f64, seed: u64) -> usize {
+        let mut g = Rng(seed);
+        let mut d = StarDetector::new();
+        let (mut x, mut y, mut t) = (800.0f64, 500.0f64, 0.0f64);
+        let mut alarms = 0;
+        for _ in 0..moves {
+            let (nx, ny) = (500.0 + g.f() * 600.0, 200.0 + g.f() * 600.0);
+            let len = (nx - x).hypot(ny - y);
+            let steps = (len / 5.0).ceil().max(1.0) as usize;
+            for s in 1..=steps {
+                let f = s as f64 / steps as f64;
+                t += len / steps as f64 * 0.6;
+                if d.push(x + (nx - x) * f, y + (ny - y) * f, t as u64) {
+                    alarms += 1;
+                }
+            }
+            x = nx;
+            y = ny;
+            if g.f() < stop_chance {
+                t += 400.0 + g.f() * 1100.0;
+            }
+        }
+        alarms
+    }
+
+    #[test]
+    fn worst_case_nonstop_scribbling_rate() {
+        // Never stopping, never clicking, random straight strokes: the hardest case.
+        // Measured ~33 per 10,000 moves (1 per ~300 strokes); this guards against it getting worse.
+        let alarms = area_moves_false_alarms(10_000, 0.0, 13);
+        eprintln!("non-stop random strokes: {alarms} false stars per 10,000 moves");
+        assert!(alarms <= 40, "{alarms}");
+    }
+
+    #[test]
+    fn slow_careful_star_with_short_hesitations_still_counts() {
+        // 2.5 s star, hesitating 0.3 s at two corners
+        let pts = star(500.0, 400.0, 150.0, true);
+        let mut d = StarDetector::new();
+        let mut t = 0.0;
+        let mut fired = false;
+        for (k, w) in pts.windows(2).enumerate() {
+            if k == 1 || k == 3 {
+                t += 300.0;
+            }
+            let (a, b) = (w[0], w[1]);
+            for s in 1..=60 {
+                let f = s as f64 / 60.0;
+                t += 6.0;
+                fired |= d.push(a.0 + (b.0 - a.0) * f, a.1 + (b.1 - a.1) * f, t as u64);
+            }
+        }
+        assert!(fired);
+    }
+
+    #[test]
+    fn everyday_mouse_movement_never_triggers() {
+        // random wandering at different speeds/step sizes
+        for (seed, step) in [(7u64, 20.0), (8, 40.0), (9, 90.0)] {
+            let mut g = Rng(seed);
+            let mut d = StarDetector::new();
+            let (mut x, mut y, mut t) = (800.0, 500.0, 0u64);
+            for _ in 0..20000 {
+                x = (x + g.pm(step)).clamp(0.0, 1900.0);
+                y = (y + g.pm(step)).clamp(0.0, 1000.0);
+                t += 8;
+                assert!(!d.push(x, y, t), "wander seed {seed} false positive at t={t}");
+            }
+        }
+        // CAD-style: quick straight moves between random spots on screen (toolbar, canvas, panels)
+        let mut g = Rng(11);
+        let mut d = StarDetector::new();
+        let mut pts = vec![(800.0, 500.0)];
+        for _ in 0..3000 {
+            pts.push((g.f() * 1900.0, g.f() * 1000.0));
+        }
+        let (fired, _) = feed(&mut d, &pts, 0, 0.4);
+        assert!(!fired, "random straight moves triggered a star");
+        // working inside one area of the canvas: move, stop on something (sometimes), move on.
+        // 10,000 moves ~ a long working session without a single mouse click.
+        assert_eq!(area_moves_false_alarms(10_000, 0.6, 12), 0, "normal canvas work triggered a star");
+        // circling / orbiting / figure-eights / rectangles over and over
+        let mut d = StarDetector::new();
+        let mut loops = vec![];
+        for i in 0..400 {
+            let a = (i as f64 * 15.0).to_radians();
+            loops.push((700.0 + 200.0 * a.cos(), 500.0 + 120.0 * (2.0 * a).sin()));
+        }
+        assert!(!feed(&mut d, &loops, 0, 0.8).0, "figure eight");
+        let mut d = StarDetector::new();
+        let rect: Vec<(f64, f64)> = (0..12).flat_map(|_| [(100.0, 100.0), (500.0, 100.0), (500.0, 400.0), (100.0, 400.0)]).collect();
+        assert!(!feed(&mut d, &rect, 0, 0.8).0, "rectangles");
+        let mut d = StarDetector::new();
+        let tri: Vec<(f64, f64)> = (0..4).flat_map(|_| [(100.0, 400.0), (300.0, 60.0), (500.0, 400.0)]).collect();
+        assert!(!feed(&mut d, &tri, 0, 0.8).0, "triangles");
+    }
+
+
+
+
+    #[test]
+    #[ignore]
+    fn bench_cost_per_mouse_move() {
+        // canvas-style random strokes, non-stop: the most expensive input for the detector
+        let mut g = Rng(21);
+        let mut d = StarDetector::new();
+        let (mut x, mut y, mut t) = (800.0f64, 500.0f64, 0.0f64);
+        let mut n = 0u64;
+        let mut worst = std::time::Duration::ZERO;
+        let start = std::time::Instant::now();
+        for _ in 0..3000 {
+            let (nx, ny) = (500.0 + g.f() * 600.0, 200.0 + g.f() * 600.0);
+            let len = (nx - x).hypot(ny - y);
+            let steps = (len / 5.0).ceil().max(1.0) as usize;
+            for s in 1..=steps {
+                let f = s as f64 / steps as f64;
+                t += len / steps as f64 * 0.6;
+                let t0 = std::time::Instant::now();
+                d.push(x + (nx - x) * f, y + (ny - y) * f, t as u64);
+                worst = worst.max(t0.elapsed());
+                n += 1;
+            }
+            x = nx;
+            y = ny;
+        }
+        let avg = start.elapsed().as_secs_f64() / n as f64 * 1e6;
+        eprintln!("BENCH {n} moves: avg {avg:.1} us/move, worst {:.0} us", worst.as_secs_f64() * 1e6);
     }
 
     #[test]
