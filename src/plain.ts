@@ -291,6 +291,8 @@ export interface Explained {
   plain: string;
   topic: Topic;
   known: boolean; // false = generic fallback text
+  steps?: string[]; // what the app asks next, in order
+  tip?: string; // one "good to know" line
 }
 
 /** One reviewed explanation as stored in packs/explain/<app>.json. */
@@ -299,8 +301,12 @@ export interface ExplainDataEntry {
   plain: string | null;
   topic: string | null;
   steps: string[];
-  status: "rules" | "ai-unreviewed" | "reviewed" | "unknown";
+  status: "rules" | "ai-unreviewed" | "ai-checked" | "reviewed" | "unknown";
   unsure?: boolean;
+  tip?: string;
+  kind?: string;
+  source?: string | null;
+  issue?: string;
 }
 
 /** A pack's explanation file: maps canonical command ids to explanations. */
@@ -391,7 +397,17 @@ export function explainFromData(b: Binding, data?: ExplainData | null): Explaine
     const base = explain(b);
     const topic = (TOPICS as readonly string[]).includes(entry.topic ?? "") ? (entry.topic as Topic) : base.topic;
     const title = entry.title?.trim() || base.title;
-    return { title, plain, topic, known: true };
+    const steps = (entry.steps ?? []).map((s) => s.trim()).filter(Boolean);
+    const tip = entry.tip?.trim() || undefined;
+    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}) };
   }
   return explain(b);
+}
+
+/** The extra lines shown under an explanation: "Then: a → b → c" and "Tip: ...". Empty when there are none. */
+export function moreLines(ex: Explained): string[] {
+  const out: string[] = [];
+  if (ex.steps?.length) out.push(`Then: ${ex.steps.map((x) => x.replace(/\.$/, "")).join(" → ")}`);
+  if (ex.tip) out.push(`Tip: ${ex.tip}`);
+  return out;
 }

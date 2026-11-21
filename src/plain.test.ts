@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Binding } from "./keys";
-import { explain, explainFromData, explainId, type ExplainData } from "./plain";
+import { explain, explainFromData, explainId, moreLines, type ExplainData } from "./plain";
+import autocadData from "../packs/explain/autocad.json";
 
 const al = (command: string, description?: string | null): Binding => ({ kind: "alias", trigger: "X", command, description, source: "user" });
 const sc = (trigger: string, description: string, command = description): Binding => ({ kind: "shortcut", trigger, command, description, source: "bundled" });
@@ -56,5 +57,28 @@ describe("explainFromData", () => {
   it("keeps shortcut descriptions the rules would show", () => {
     expect(explainFromData(sc("Ctrl+S", "Save"), null).title).toBe("Save");
     expect(explain(sc("Ctrl+S", "Save")).title).toBe("Save");
+  });
+});
+
+describe("steps and tips from data", () => {
+  const data: ExplainData = { schema: 1, app: "autocad", generated: "t", entries: {
+    oops: { title: "Bring back erased objects", plain: "Restores what you last erased.", topic: "Undo, copy & paste",
+      steps: ["Type OOPS and press Enter."], tip: "Works after BLOCK too.", status: "ai-checked" } } };
+  it("carries steps and tip through", () => {
+    const ex = explainFromData(al("OOPS"), data);
+    expect(ex.steps).toEqual(["Type OOPS and press Enter."]);
+    expect(moreLines(ex)).toEqual(["Then: Type OOPS and press Enter", "Tip: Works after BLOCK too."]);
+  });
+  it("no extra lines when the entry has none", () => {
+    expect(moreLines(explain(al("LINE")))).toEqual([]);
+  });
+  it("every documented AutoCAD entry is beginner-sized", () => {
+    const entries = Object.entries((autocadData as unknown as ExplainData).entries).filter(([, e]) => e.status === "ai-checked" || e.status === "ai-unreviewed");
+    expect(entries.length).toBe(34);
+    for (const [id, e] of entries) {
+      expect(e.title && e.title.length <= 40, id).toBe(true);
+      expect((e.plain ?? "").split(/\s+/).length <= 30, id).toBe(true);
+      expect(e.steps.length <= 4, id).toBe(true);
+    }
   });
 });

@@ -193,13 +193,19 @@
       "status": "rules"
     },
     "appstore": {
-      "title": "Open app store",
-      "plain": "Opens the Autodesk App Store so you can find add-on tools.",
+      "title": "Open the Autodesk App Store",
+      "plain": "Opens the Autodesk App Store website, where you can browse and download free or paid add-ons that extend the program.",
       "topic": "Panels & help",
       "steps": [
-        "Browse or search for an app.",
-        "Follow the download instructions."
+        "Your web browser opens the App Store site.",
+        "Browse or search for an add-on.",
+        "Download it from the website."
       ],
+      "tip": "This command used to be called EXCHANGE.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-51D7FD80-6761-44CA-99B1-61EC5F5F8218.htm",
+      "issue": "doc is the general AutoCAD 2026 page, not an LT page; confirm it works in LT 2027",
       "status": "ai-unreviewed"
     },
     "arc": {
@@ -273,14 +279,20 @@
       "status": "rules"
     },
     "aunits": {
-      "title": "Set angle units",
-      "plain": "Chooses how angles are shown, such as degrees or radians.",
+      "title": "Choose how angles are shown",
+      "plain": "Sets the style used to display angles, such as plain degrees or radians, in the current drawing.",
       "topic": "Measuring & notes",
       "steps": [
-        "Type a number for the angle format.",
-        "Press Enter."
+        "Type 0 for decimal degrees (normal)",
+        "Type 1 for degrees/minutes/seconds, 2 for gradians",
+        "Type 3 for radians, 4 for surveyor's units"
       ],
-      "status": "ai-unreviewed"
+      "tip": "Default is 0 (decimal degrees). The setting is saved with the drawing.",
+      "kind": "setting",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C7C0F6A5-7982-43DB-97F9-5B9B0044E9FA.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "baction": {
       "title": "Edit block",
@@ -290,13 +302,17 @@
       "status": "rules"
     },
     "base": {
-      "title": "Set drawing base point",
-      "plain": "Sets the reference point used when inserting this drawing into another.",
-      "topic": "Moving & arranging",
+      "title": "Set the drawing's insertion point",
+      "plain": "Sets the point that is used to anchor this drawing when you insert it into another drawing or attach it as a reference.",
+      "topic": "Files & saving",
       "steps": [
-        "Click a point in the drawing.",
-        "Press Enter."
+        "Click a point in the drawing, or type its coordinates."
       ],
+      "tip": "The point is saved as coordinates in the current UCS (your current drawing grid).",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C44D8156-1A45-43A4-B0DC-65DB48371381.htm",
+      "issue": "doc does not list the prompt text; the step is inferred from the description",
       "status": "ai-unreviewed"
     },
     "bclose": {
@@ -328,13 +344,15 @@
       "status": "rules"
     },
     "blipmode": {
-      "title": "Turn pick markers on or off",
-      "plain": "Shows or hides tiny crosses that appear when you click points.",
-      "topic": "Show, hide & lock",
-      "steps": [
-        "Type 1 to show or 0 to hide.",
-        "Press Enter."
-      ],
+      "title": "Click marks (not in AutoCAD LT)",
+      "plain": "Used to show tiny + marks where you click. AutoCAD LT no longer has this command, so typing it does nothing.",
+      "topic": "Drawing helpers",
+      "steps": [],
+      "tip": "Seeing stray + marks anyway? Zoom in or out once and they disappear.",
+      "kind": "obsolete",
+      "basis": "docs",
+      "source": "https://help.autodesk.com.s3.amazonaws.com/sfdcarticles/Unable-to-use-the-blipmode-command-in-AutoCAD-LT",
+      "issue": "Autodesk support: LT answers 'Unknown command BLIPMODE'. Your acadlt.pgp alias BM points to it; consider removing the alias.",
       "status": "ai-unreviewed"
     },
     "block": {
@@ -345,14 +363,20 @@
       "status": "rules"
     },
     "blockicon": {
-      "title": "Refresh block previews",
-      "plain": "Updates the small preview pictures shown for blocks in your drawing.",
-      "topic": "Show, hide & lock",
+      "title": "Refresh block preview pictures",
+      "plain": "Creates the small preview images that DesignCenter shows for blocks made in an older version of the program.",
+      "topic": "Other",
       "steps": [
-        "Enter block names or press Enter for all.",
-        "Press Enter."
+        "Type block names separated by commas; wildcards like ? work.",
+        "Press Enter and wait for the status message.",
+        "Press Esc to stop early."
       ],
-      "status": "ai-unreviewed"
+      "tip": "Example: typing b1,?2 updates block B1 and every two-letter block name ending in 2.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-144172C9-FCC6-4326-B69B-39E269DF1F25.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "boundary": {
       "title": "Boundary",
@@ -530,14 +554,20 @@
       "status": "rules"
     },
     "count": {
-      "title": "Count objects",
-      "plain": "Counts how many copies of selected objects or blocks are in the drawing.",
+      "title": "Count matching objects",
+      "plain": "Counts how many copies of an object or block are in your drawing and highlights each one so you can check.",
       "topic": "Measuring & notes",
       "steps": [
-        "Select objects to count.",
-        "Press Enter."
+        "Select the object or block you want to count.",
+        "Choose the area: click two corners, or pick Entire Model Space, Object, or Polygonal.",
+        "Read the result in the Count toolbar at the top."
       ],
-      "status": "ai-unreviewed"
+      "tip": "While counting, every match is highlighted and a Count toolbar appears at the top of the drawing.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-3A0C3460-6ABC-4D13-BF1F-D2BFCD399851.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "ctablestyle": {
       "title": "Text style",
@@ -547,23 +577,33 @@
       "status": "rules"
     },
     "cuiload": {
-      "title": "Load menu file",
-      "plain": "Loads a custom interface file to add menus and toolbars.",
-      "topic": "Panels & help",
+      "title": "Load a customization file",
+      "plain": "Opens a window where you can find and load a CUIx file, which adds custom menus, toolbars and settings.",
+      "topic": "Other",
       "steps": [
-        "Browse to a customization file.",
-        "Open it."
+        "The Load/Unload Customizations window opens.",
+        "Find your CUIx file and load it."
       ],
+      "tip": "If FILEDIA is 0, you type the file's path at the command line instead of using a window.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-B5969D87-7FE8-47B4-A02F-38E7897A6CB4.htm",
+      "issue": "alias MENULOAD in pgp; doc says old MNS/MNU/CUI files were replaced by CUIx",
       "status": "ai-unreviewed"
     },
     "cuiunload": {
-      "title": "Unload menu file",
-      "plain": "Removes a custom interface file and its menus from the app.",
-      "topic": "Panels & help",
+      "title": "Unload a customization file",
+      "plain": "Opens a window where you can unload a CUIx file so its custom menus and toolbars are removed.",
+      "topic": "Other",
       "steps": [
-        "Choose the loaded file.",
-        "Confirm unload."
+        "The Load/Unload Customizations window opens.",
+        "Select the loaded file and unload it."
       ],
+      "tip": "It opens the same window as CUILOAD; only the typed prompts differ when FILEDIA is 0.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-23680536-A347-424E-A583-A9EA40EC9503.htm",
+      "issue": "alias MENUUNLOAD in pgp",
       "status": "ai-unreviewed"
     },
     "cutclip": {
@@ -903,14 +943,19 @@
       "status": "rules"
     },
     "etransmit": {
-      "title": "Package drawing files",
-      "plain": "Gathers a drawing and its related files into one package to send.",
+      "title": "Package files to send",
+      "plain": "Bundles drawings together with the files they depend on, like references and fonts, into one package ready to send by internet.",
       "topic": "Files & saving",
       "steps": [
-        "Choose a package type.",
-        "Pick files to include.",
-        "Save the package."
+        "The Create Transmittal window opens.",
+        "Choose the drawing files to include.",
+        "Create the package."
       ],
+      "tip": "Related files such as xrefs and fonts are added automatically. Type -ETRANSMIT for the command-line version.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-413A58AD-C86F-432F-A4AC-A2737237001A.htm",
+      "issue": "doc gives no step-by-step prompts for the dialog; steps are general",
       "status": "ai-unreviewed"
     },
     "explode": {
@@ -977,14 +1022,20 @@
       "status": "rules"
     },
     "facetres": {
-      "title": "Set curve smoothness",
-      "plain": "Controls how smooth curved 3D objects look when shaded or rendered.",
-      "topic": "Color & light",
+      "title": "Set smoothness of shaded curves",
+      "plain": "Sets how smooth curved 3D objects look when shaded, rendered, or drawn with hidden lines removed. Higher values look smoother.",
+      "topic": "Other",
       "steps": [
-        "Type a number from 0.01 to 10.",
-        "Press Enter."
+        "Type a number from 0.01 to 10",
+        "Higher numbers give smoother curves",
+        "Lower numbers give a rougher, faster look"
       ],
-      "status": "ai-unreviewed"
+      "tip": "Default is 0.5, saved in the drawing. In AutoCAD LT it only helps display 3D objects made in other programs.",
+      "kind": "setting",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-2DF46705-EE9E-409F-86B5-ED391CE207DC.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "fillet": {
       "title": "Fillet (round a corner)",
@@ -1022,34 +1073,40 @@
       "status": "rules"
     },
     "geometrycleanupclose": {
-      "title": "Close gaps in geometry",
-      "plain": "Runs a cleanup tool that closes small gaps in drawing geometry.",
-      "topic": "Changing shapes",
-      "steps": [
-        "Select the objects to clean.",
-        "Follow the prompts."
-      ],
-      "status": "ai-unreviewed",
-      "unsure": true
-    },
-    "geometrycleanupopen": {
-      "title": "Open gaps in geometry",
-      "plain": "Runs a cleanup tool that opens or breaks geometry at crossings.",
-      "topic": "Changing shapes",
-      "steps": [
-        "Select the objects to clean.",
-        "Follow the prompts."
-      ],
-      "status": "ai-unreviewed",
-      "unsure": true
-    },
-    "geometryerrorreviewclose": {
-      "title": "Close geometry error review",
-      "plain": "Closes the window that lists problems found in 3D shapes.",
+      "title": "Close the Geometry Cleanup panel",
+      "plain": "Closes the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps fix them.",
       "topic": "Panels & help",
       "steps": [],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "The same panel is opened by the matching open command (GCOPEN).",
+      "kind": "panel",
+      "basis": "tooltip",
+      "source": "AutoCAD LT 2027 program tooltip",
+      "issue": "old draft was wrong: this closes the palette, it does not close gaps. Alias GCCLOSE per user pgp.",
+      "status": "ai-unreviewed"
+    },
+    "geometrycleanupopen": {
+      "title": "Open the Geometry Cleanup panel",
+      "plain": "Opens the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps you fix them.",
+      "topic": "Panels & help",
+      "steps": [],
+      "tip": "Use the matching close command (GCCLOSE) to hide the panel again.",
+      "kind": "panel",
+      "basis": "tooltip",
+      "source": "AutoCAD LT 2027 program tooltip",
+      "issue": "old draft was wrong: this opens the palette, it does not break geometry. Alias GCOPEN per user pgp.",
+      "status": "ai-unreviewed"
+    },
+    "geometryerrorreviewclose": {
+      "title": "Close the geometry error review",
+      "plain": "Closes the review window that lists geometry errors found by Geometry Cleanup in your drawing.",
+      "topic": "Panels & help",
+      "steps": [],
+      "tip": "",
+      "kind": "panel",
+      "basis": "guess",
+      "source": null,
+      "issue": "no official page; inferred from the name and the Geometry Cleanup feature. Old draft said '3D shapes', which is unconfirmed. Alias GCRCLOSE.",
+      "status": "ai-unreviewed"
     },
     "gradient": {
       "title": "Gradient",
@@ -1101,14 +1158,20 @@
       "status": "rules"
     },
     "helix": {
-      "title": "Draw a spiral",
-      "plain": "Creates a 3D spiral shape like a spring.",
+      "title": "Draw a spiral or spring",
+      "plain": "Draws a flat spiral or a 3D spring shape, handy as a path for making springs, threads, or round stairs.",
       "topic": "Drawing",
       "steps": [
-        "Pick the center point.",
-        "Type the base radius and press Enter.",
-        "Type the height and press Enter."
+        "Click the center of the base",
+        "Type the base radius and press Enter",
+        "Type the top radius, or press Enter to keep the same",
+        "Type the height and press Enter"
       ],
+      "tip": "Defaults to 3 turns, with a maximum of 500. Options let you set turns, turn height, and twist direction.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C6FE985E-8978-4D11-8490-D81CFB323CDD.htm",
+      "issue": "AutoCAD LT help has no HELIX page (doc is from full AutoCAD). Type HELIX once in LT 2027 to confirm it exists.",
       "status": "ai-unreviewed"
     },
     "help": {
@@ -1140,13 +1203,19 @@
       "status": "rules"
     },
     "id": {
-      "title": "Find point coordinates",
-      "plain": "Shows the exact X, Y, Z location of a point you click.",
+      "title": "Show a point's coordinates",
+      "plain": "Shows the exact X, Y, Z position of a spot you click, so you know precisely where it is.",
       "topic": "Measuring & notes",
       "steps": [
-        "Click the point you want to check."
+        "Click the point you want to check",
+        "Read the X, Y, Z values at the command line"
       ],
-      "status": "ai-unreviewed"
+      "tip": "The point is remembered as the last point. Type @ at the next point prompt to reuse it.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-F258AC00-5E9F-4B6B-A670-33F7708E3FB6.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "image": {
       "title": "Images & linked files",
@@ -1233,13 +1302,19 @@
       "status": "rules"
     },
     "isolines": {
-      "title": "Set curve display lines",
-      "plain": "Controls how many lines appear on curved 3D shapes.",
-      "topic": "Show, hide & lock",
+      "title": "Set contour lines on curved solids",
+      "plain": "Sets how many contour lines show on the curved surfaces of 3D solids. More lines make curves easier to read.",
+      "topic": "Other",
       "steps": [
-        "Type a number and press Enter."
+        "Type a number from 0 to 2047",
+        "Press Enter"
       ],
-      "status": "ai-unreviewed"
+      "tip": "Default is 4, saved in the drawing.",
+      "kind": "setting",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-64DC6A85-C9FA-4808-83AD-7F0705296A65.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "isoplane": {
       "title": "Isoplane",
@@ -1291,13 +1366,19 @@
       "status": "rules"
     },
     "limits": {
-      "title": "Set drawing boundaries",
-      "plain": "Defines the rectangular area that your drawing covers.",
+      "title": "Set the drawing boundary",
+      "plain": "Sets an invisible rectangle that can limit where the grid shows and where you can click or type points.",
       "topic": "Drawing helpers",
       "steps": [
-        "Type the lower-left corner and press Enter.",
-        "Type the upper-right corner and press Enter."
+        "Enter the lower-left corner",
+        "Enter the upper-right corner",
+        "Or type On or Off to turn limits checking on or off"
       ],
+      "tip": "With limits checking on, you can't pick points outside the boundary, though parts of objects like circles can still extend past it.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6CF82FC7-E1BC-4A8C-A23D-4396E3D99632.htm",
+      "issue": "alias LM per user pgp",
       "status": "ai-unreviewed"
     },
     "line": {
@@ -1343,13 +1424,18 @@
       "status": "rules"
     },
     "massprop": {
-      "title": "Check mass and volume",
-      "plain": "Shows volume, area, and center of mass for a 3D object.",
+      "title": "Measure area and mass properties",
+      "plain": "Calculates measurements like area, perimeter, and center point for flat regions, or volume and mass for 3D solids.",
       "topic": "Measuring & notes",
       "steps": [
-        "Select the 3D object.",
-        "Press Enter to see the results."
+        "Select the 2D regions or 3D solids",
+        "Read the results shown in the text window"
       ],
+      "tip": "It only works on regions and 3D solids, not ordinary lines. For solids, density is always treated as 1.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-CAA51229-293E-4A0C-BFF3-93226252CF13.htm",
+      "issue": "doc text was truncated; solid properties like volume are not fully confirmed from the supplied text",
       "status": "ai-unreviewed"
     },
     "matbrowseropen": {
@@ -1395,13 +1481,18 @@
       "status": "rules"
     },
     "measurement": {
-      "title": "Choose measurement units",
-      "plain": "Sets whether the drawing uses inches or millimeters for patterns.",
-      "topic": "Drawing helpers",
+      "title": "Switch imperial or metric patterns",
+      "plain": "Chooses whether the drawing uses imperial or metric hatch patterns (fill designs) and linetype files (dashed and dotted line styles).",
+      "topic": "Other",
       "steps": [
-        "Type 0 for inches or 1 for millimeters.",
-        "Press Enter."
+        "Type 0 to use the imperial pattern and linetype files",
+        "Type 1 to use the metric pattern and linetype files"
       ],
+      "tip": "It starts at 0 or 1 depending on your template, and it is saved with the drawing. It does not change your drawing units.",
+      "kind": "setting",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-1D074C55-0B63-482E-8A37-A52AC0C7C8FE.htm",
+      "issue": "Old draft was wrong: it said inches or millimeters, but the variable only picks hatch pattern and linetype files.",
       "status": "ai-unreviewed"
     },
     "meshcrease": {
@@ -1538,15 +1629,20 @@
       "status": "rules"
     },
     "mtprop": {
-      "title": "Edit text properties",
-      "plain": "Opens a dialog to change the look of selected text.",
-      "topic": "Changing shapes",
+      "title": "Edit a text note",
+      "plain": "Lets you change the wording or formatting of an existing multiline text note (several lines of text in one block).",
+      "topic": "Measuring & notes",
       "steps": [
-        "Select the text you want to change.",
-        "Adjust the settings and close."
+        "Select the multiline text you want to change",
+        "Edit it in the ribbon tab or in-place text editor that appears",
+        "Close the editor to apply your changes"
       ],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "Depending on your setup, you get either the multiline text tab on the ribbon or the in-place text editor.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-435E2E51-D38D-4717-91F2-8229F32676B6.htm",
+      "issue": "The context is the MTEDIT page, found by searching for MTPROP. There is no official MTPROP page, so please check what MTPROP does. Old draft (a properties dialog) was unsupported.",
+      "status": "ai-unreviewed"
     },
     "mview": {
       "title": "Model / layout",
@@ -1627,12 +1723,17 @@
     },
     "oops": {
       "title": "Bring back erased objects",
-      "plain": "Restores the last set of objects you deleted.",
+      "plain": "Restores the objects you deleted with the last ERASE command, so you can undo an accidental delete.",
       "topic": "Undo, copy & paste",
       "steps": [
-        "Type OOPS and press Enter."
+        "Type OOPS and press Enter"
       ],
-      "status": "ai-unreviewed"
+      "tip": "It also works after BLOCK or WBLOCK, but it can't restore objects on a layer removed with PURGE.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-0E72CDCD-9ECA-453A-8A04-CA2921740270.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "open": {
       "title": "Open",
@@ -1733,23 +1834,36 @@
       "status": "rules"
     },
     "pickadd": {
-      "title": "Add to selection",
-      "plain": "Controls whether clicking new objects adds them to your current selection.",
+      "title": "Choose how picks add to selection",
+      "plain": "Controls whether each new click replaces what you have selected or gets added to it.",
       "topic": "Picking things",
       "steps": [
-        "Type 0 or 1 and press Enter."
+        "Type 0 or 3 so each new pick replaces the old selection",
+        "Type 1 to add each pick to the selection",
+        "Type 2 to add each pick and keep things selected after SELECT ends (default)"
       ],
-      "status": "ai-unreviewed"
+      "tip": "The default is 2. Holding Shift while you pick adds or removes objects whatever the setting.",
+      "kind": "setting",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-47C2A568-30EE-4F07-916F-884CDE25CBCA.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "pkfstgroup": {
-      "title": "Select whole groups",
-      "plain": "Sets whether clicking one object in a group selects the whole group.",
-      "topic": "Picking things",
+      "title": "Open the group manager",
+      "plain": "Opens the old Group Manager, where you combine drawing objects into groups so you can work on them as one unit.",
+      "topic": "Layers & groups",
       "steps": [
-        "Type 0 or 1 and press Enter."
+        "Click Create Group and type a name",
+        "Select the objects to put in the group",
+        "Use the Selectable light bulb to choose whether clicking one object picks the whole group"
       ],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "Group names can be up to 31 characters and can't contain spaces.",
+      "kind": "panel",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-95862325-4BC5-4984-9CF6-C6A9F030ADB5.htm",
+      "issue": "Old draft was wrong: this is a command that opens the legacy Group Manager, not a 0/1 setting.",
+      "status": "ai-unreviewed"
     },
     "pline": {
       "title": "Polyline",
@@ -1878,24 +1992,33 @@
       "status": "rules"
     },
     "pushtoformaclose": {
-      "title": "Close Forma window",
-      "plain": "Closes the window that sends your drawing to Autodesk Forma.",
+      "title": "Close the Forma upload panel",
+      "plain": "Closes the Push to Forma Data Management panel, which is used to upload your layouts as PDFs.",
       "topic": "Panels & help",
       "steps": [],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "Forma Data Management was formerly called Autodesk Docs.",
+      "kind": "panel",
+      "basis": "tooltip",
+      "source": "AutoCAD LT 2027 program tooltip",
+      "issue": "",
+      "status": "ai-checked"
     },
     "pushtoformaopen": {
-      "title": "Send drawing to Forma",
-      "plain": "Sends your drawing to Autodesk Forma, a cloud design tool.",
+      "title": "Open the Forma upload panel",
+      "plain": "Opens a panel for uploading your drawing's layouts as PDFs to Forma Data Management, a cloud storage service.",
       "topic": "Files & saving",
       "steps": [
-        "Type PUSHTOFORMAOPEN and press Enter.",
-        "Sign in to Autodesk Forma.",
-        "Choose a project or open the model."
+        "All layouts are ticked by default, so untick the ones you don't want",
+        "Edit the PDF file names if needed",
+        "Click Select Folder, then choose a project and folder",
+        "Click OK to create and upload the PDFs"
       ],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "Uploads run in the background, so the PDFs may not show up in the cloud right away.",
+      "kind": "panel",
+      "basis": "tooltip",
+      "source": "AutoCAD LT 2027 program tooltip",
+      "issue": "Steps come from the older Autodesk Docs page (PUSHTODOCSOPEN), and the Forma wording may differ. Old draft wrongly said it sends the model.",
+      "status": "ai-unreviewed"
     },
     "pyramid": {
       "title": "3D shape",
@@ -1919,15 +2042,20 @@
       "status": "rules"
     },
     "qtext": {
-      "title": "Show text as quick boxes",
-      "plain": "Shows text as simple boxes so big drawings move faster.",
-      "topic": "Show, hide & lock",
+      "title": "Show text as simple boxes",
+      "plain": "Shows text as plain boxes instead of letters, so drawings with lots of text redraw faster.",
+      "topic": "Looking around",
       "steps": [
-        "Type QTEXT and press Enter.",
-        "Choose On or Off.",
-        "Press Enter."
+        "Type QTEXT and press Enter",
+        "Choose whether to turn it on or off",
+        "Type REGEN to see the change on text already in the drawing"
       ],
-      "status": "ai-unreviewed"
+      "tip": "Existing text only changes after REGEN. It affects how text is displayed and plotted.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-DFBE6C48-893B-4CE1-9B28-0656FABFAAB7.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "quickcalc": {
       "title": "QuickCalc",
@@ -2042,14 +2170,19 @@
       "status": "rules"
     },
     "reinit": {
-      "title": "Reload device settings",
-      "plain": "Reloads settings for devices like plotters, tablets, or display.",
+      "title": "Reload device and settings files",
+      "plain": "Reloads the digitizer (a pen-and-tablet input device), its port, and the program parameters file.",
       "topic": "Other",
       "steps": [
-        "Type REINIT and press Enter.",
-        "Tick the device settings to reload.",
-        "Click OK."
+        "Type REINIT and press Enter",
+        "In the Re-initialization dialog, choose what to reload",
+        "Click OK"
       ],
+      "tip": "Mostly useful for digitizer users. The dialog is where you pick what to reload.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-F68C58E5-9C43-447B-85F0-3918CC346DA0.htm",
+      "issue": "Old draft was wrong: it mentioned plotters and display, but the doc only lists the digitizer, its port and the program parameters file.",
       "status": "ai-unreviewed"
     },
     "rename": {
@@ -2096,26 +2229,35 @@
     },
     "revcloud": {
       "title": "Draw a revision cloud",
-      "plain": "Draws a bumpy cloud shape to mark changed parts of a drawing.",
-      "topic": "Drawing",
+      "plain": "Draws a bumpy cloud outline around parts of a drawing that are being reviewed or changed, so they stand out.",
+      "topic": "Measuring & notes",
       "steps": [
-        "Pick a start point.",
-        "Drag to draw the cloud shape.",
-        "Press Enter to close it."
+        "Pick one corner, then the opposite corner, for a rectangular cloud.",
+        "Or choose Polygonal or Freehand to draw a different shape.",
+        "Or choose Object to turn a circle or closed polyline into a cloud.",
+        "Use Modify to redraw part of an existing cloud."
       ],
+      "tip": "The first cloud in a drawing sets its arc size from your current view. Use Arc Length to change it.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-7BC6D4B1-5279-4B5F-90E0-AC87DA861E78.htm",
+      "issue": "Old draft steps ('Press Enter to close it') were not in the doc and were replaced with the real options.",
       "status": "ai-unreviewed"
     },
     "revdate": {
-      "title": "Add revision date",
-      "plain": "Adds or updates the date on a revision note.",
+      "title": "Stamp the date and user",
+      "plain": "Adds a small stamp showing your user name, the current date and time, and the drawing name, or refreshes an existing stamp.",
       "topic": "Measuring & notes",
       "steps": [
         "Type REVDATE and press Enter.",
-        "Pick the revision note or title block.",
-        "Enter the new date."
+        "A stamp block is inserted, or the existing one is updated."
       ],
-      "status": "ai-unreviewed",
-      "unsure": true
+      "tip": "You can explode the stamp and move its contents elsewhere, such as into a title block.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-DFBFDA70-BCAA-45E7-BA28-26F8F6344708.htm",
+      "issue": "Old draft was wrong: the doc describes no picking or typing of a date. The stamp uses the current time and user.",
+      "status": "ai-unreviewed"
     },
     "revolve": {
       "title": "Revolve",
@@ -2273,13 +2415,19 @@
     },
     "splinedit": {
       "title": "Edit a smooth curve",
-      "plain": "Changes the shape of a smooth curve by moving its control points.",
+      "plain": "Changes an existing smooth curve (spline), for example by closing it, joining it to other curves, or adjusting its points.",
       "topic": "Changing shapes",
       "steps": [
-        "Select the spline.",
-        "Pick an edit option.",
-        "Move points and press Enter."
+        "Pick the spline you want to change.",
+        "Choose an option such as Close/Open, Join, or Fit Data.",
+        "Follow the prompts for that option.",
+        "Press Enter to finish."
       ],
+      "tip": "Switching from control vertices to fit points makes the curve degree 3, so a higher-degree curve may change shape.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-5530922C-6828-48B1-804C-EDD9053535BD.htm",
+      "issue": "Doc text was cut off, so not every sub-option is covered.",
       "status": "ai-unreviewed"
     },
     "standards": {
@@ -2536,13 +2684,18 @@
     },
     "vplayer": {
       "title": "Hide layers in one view",
-      "plain": "Turns layers on or off inside one layout viewport.",
-      "topic": "Show, hide & lock",
+      "plain": "Freezes or thaws layers in selected layout viewports, so you can hide things in one view without affecting the others.",
+      "topic": "Layers & groups",
       "steps": [
-        "Choose the viewport.",
-        "Type layer names.",
-        "Set On, Off, Freeze, or Thaw."
+        "Choose an option such as Freeze or Thaw.",
+        "Type the layer names.",
+        "Choose which viewports it applies to: All, Select, Current, or Except Current."
       ],
+      "tip": "On the Model tab only Newfrz and Vpvisdflt work. Newfrz makes new layers frozen in all viewports.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm",
+      "issue": "Old draft mentioned On/Off, which the doc does not list. Replaced with Freeze/Thaw and the other real options.",
       "status": "ai-unreviewed"
     },
     "vpoint": {
@@ -2582,36 +2735,53 @@
     },
     "wmfin": {
       "title": "Bring in a WMF picture",
-      "plain": "Inserts a Windows Metafile picture into your drawing.",
+      "plain": "Imports a Windows Metafile (WMF, a Windows picture file) into your drawing as a single block.",
       "topic": "Files & saving",
       "steps": [
         "Type WMFIN and press Enter.",
-        "Choose a WMF file.",
-        "Pick an insertion point."
+        "Choose the WMF file in the window that opens.",
+        "Pick the insertion point (where it goes).",
+        "Optionally set scale or rotation."
       ],
-      "status": "ai-unreviewed"
+      "tip": "Only the line-drawing (vector) part of a WMF is imported. It resizes and prints without losing sharpness.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EAC08DDA-5D62-4A2A-8A84-37F20779941A.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "wmfout": {
-      "title": "Save as WMF picture",
-      "plain": "Saves chosen drawing parts as a Windows Metafile picture.",
+      "title": "Save as a WMF picture",
+      "plain": "Saves objects from your drawing into a Windows Metafile (WMF, a Windows picture file) that other programs can open.",
       "topic": "Files & saving",
       "steps": [
         "Type WMFOUT and press Enter.",
-        "Select the objects to save.",
-        "Name the file and save."
+        "Name the file in the Create WMF window and save.",
+        "Select the objects to include, then press Enter."
       ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6B7ECC84-F2D5-402C-8719-E8FE2171AE96.htm",
+      "issue": "The doc is very short and does not mention choosing objects; the prompt for that is likely but unconfirmed.",
       "status": "ai-unreviewed"
     },
     "workspace": {
       "title": "Switch workspace layout",
-      "plain": "Changes which toolbars and panels are shown on screen.",
+      "plain": "Switches, saves, or manages workspaces, which are saved arrangements of toolbars and panels on your screen.",
       "topic": "Panels & help",
       "steps": [
         "Type WORKSPACE and press Enter.",
-        "Choose a workspace from the list.",
-        "Press Enter."
+        "Choose Set Current to switch to a saved workspace.",
+        "Or choose Save As, Edit, Rename, Delete, or Settings to manage them.",
+        "Type ? to list all workspaces."
       ],
-      "status": "ai-unreviewed"
+      "tip": "You can also switch workspaces with the Workspace Switching button on the status bar.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-8B5DFCAD-7CE6-4C57-9CA3-5243E54D5EB1.htm",
+      "issue": "",
+      "status": "ai-checked"
     },
     "xattach": {
       "title": "Insert",

@@ -12,6 +12,7 @@ import { appName, appTitle, goldTriggerSet, widgetVisible } from "./ui";
 import { WidgetHost } from "./widgets/host";
 import { validateManifest } from "./widgets/manifest";
 import type { ExplainData } from "./plain";
+import { moreLines } from "./plain";
 import autocadExplain from "../packs/explain/autocad.json";
 import rhinoExplain from "../packs/explain/rhino.json";
 import photoshopExplain from "../packs/explain/photoshop.json";
@@ -147,7 +148,7 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
 function showOnKeyboard(r: Row): void {
   if (activeApp) void invoke("record_lookup", { app: activeApp, keys: r.b.trigger });
   const how = sentence(r.b).split(" → ")[0];
-  const say = () => (detail.textContent = `${how} → ${r.ex.title}. ${r.ex.plain}`);
+  const say = () => (detail.textContent = [`${how} → ${r.ex.title}. ${r.ex.plain}`, ...moreLines(r.ex)].join("  ·  "));
   say();
   const p = r.b.kind === "shortcut" ? parseTrigger(r.b.trigger) : null;
   if (!p) return;

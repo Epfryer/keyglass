@@ -85,3 +85,6 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 /* Picked from the list: the key pulses on the keyboard. */
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 40% { box-shadow: 0 0 0 4px #fff, 0 0 18px 6px var(--c1); } }
 .key.flash { animation: pulse 0.8s ease-in-out 3; z-index: 2; }
+
+/* Steps and tip under the highlighted row in the list */
+#results .more { display: block; font-size: 12px; line-height: 1.35; color: rgba(255,255,255,0.62); margin-top: 2px; }

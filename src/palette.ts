@@ -2,6 +2,7 @@ import { renderParts } from "./chips";
 import { layerColors, layerMods, PLAIN_COLOR, triggerParts, type Binding, type Part } from "./keys";
 import { browse, howCounts, topicCounts, toRows, type Filter, type How, type Row } from "./browse";
 import type { Topic, ExplainData } from "./plain";
+import { moreLines } from "./plain";
 
 const MAX_ROWS = 300;
 const TYPED_COLOR = "#ff7ab6";
@@ -96,6 +97,15 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
     p.className = "plain";
     p.textContent = r.ex.plain;
     text.append(t, p);
+    const more = moreLines(r.ex);
+    if (more.length && i === cursor) {
+      for (const line of more) {
+        const m = document.createElement("span");
+        m.className = "more";
+        m.textContent = line;
+        text.append(m);
+      }
+    }
     li.append(how, text);
     li.addEventListener("mousedown", (e) => {
       e.preventDefault();

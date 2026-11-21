@@ -1,0 +1,490 @@
+{
+ "appstore": {
+  "id": "appstore",
+  "kind": "command",
+  "title": "Open the Autodesk App Store",
+  "plain": "Opens the Autodesk App Store website, where you can browse and download free or paid add-ons that extend the program.",
+  "steps": [
+   "Your web browser opens the App Store site.",
+   "Browse or search for an add-on.",
+   "Download it from the website."
+  ],
+  "tip": "This command used to be called EXCHANGE.",
+  "topic": "Panels & help",
+  "basis": "docs",
+  "issue": "doc is the general AutoCAD 2026 page, not an LT page; confirm it works in LT 2027"
+ },
+ "aunits": {
+  "id": "aunits",
+  "kind": "setting",
+  "title": "Choose how angles are shown",
+  "plain": "Sets the style used to display angles, such as plain degrees or radians, in the current drawing.",
+  "steps": [
+   "Type 0 for decimal degrees (normal)",
+   "Type 1 for degrees/minutes/seconds, 2 for gradians",
+   "Type 3 for radians, 4 for surveyor's units"
+  ],
+  "tip": "Default is 0 (decimal degrees). The setting is saved with the drawing.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": ""
+ },
+ "base": {
+  "id": "base",
+  "kind": "command",
+  "title": "Set the drawing's insertion point",
+  "plain": "Sets the point that is used to anchor this drawing when you insert it into another drawing or attach it as a reference.",
+  "steps": [
+   "Click a point in the drawing, or type its coordinates."
+  ],
+  "tip": "The point is saved as coordinates in the current UCS (your current drawing grid).",
+  "topic": "Files & saving",
+  "basis": "docs",
+  "issue": "doc does not list the prompt text; the step is inferred from the description"
+ },
+ "blipmode": {
+  "id": "blipmode",
+  "kind": "setting",
+  "title": "Show or hide click marks",
+  "plain": "Turns the tiny cross marks that appear where you click on or off.",
+  "steps": [
+   "Type 1 to show the marks",
+   "Type 0 to hide them"
+  ],
+  "tip": "",
+  "topic": "Drawing helpers",
+  "basis": "guess",
+  "issue": "supplied doc (obsolete list) is cut off and does not mention BLIPMODE; no source confirms the values or whether it was removed. Please verify."
+ },
+ "blockicon": {
+  "id": "blockicon",
+  "kind": "command",
+  "title": "Refresh block preview pictures",
+  "plain": "Creates the small preview images that DesignCenter shows for blocks made in an older version of the program.",
+  "steps": [
+   "Type block names separated by commas; wildcards like ? work.",
+   "Press Enter and wait for the status message.",
+   "Press Esc to stop early."
+  ],
+  "tip": "Example: typing b1,?2 updates block B1 and every two-letter block name ending in 2.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": ""
+ },
+ "count": {
+  "id": "count",
+  "kind": "command",
+  "title": "Count matching objects",
+  "plain": "Counts how many copies of an object or block are in your drawing and highlights each one so you can check.",
+  "steps": [
+   "Select the object or block you want to count.",
+   "Choose the area: click two corners, or pick Entire Model Space, Object, or Polygonal.",
+   "Read the result in the Count toolbar at the top."
+  ],
+  "tip": "While counting, every match is highlighted and a Count toolbar appears at the top of the drawing.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": ""
+ },
+ "cuiload": {
+  "id": "cuiload",
+  "kind": "command",
+  "title": "Load a customization file",
+  "plain": "Opens a window where you can find and load a CUIx file, which adds custom menus, toolbars and settings.",
+  "steps": [
+   "The Load/Unload Customizations window opens.",
+   "Find your CUIx file and load it."
+  ],
+  "tip": "If FILEDIA is 0, you type the file's path at the command line instead of using a window.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": "alias MENULOAD in pgp; doc says old MNS/MNU/CUI files were replaced by CUIx"
+ },
+ "cuiunload": {
+  "id": "cuiunload",
+  "kind": "command",
+  "title": "Unload a customization file",
+  "plain": "Opens a window where you can unload a CUIx file so its custom menus and toolbars are removed.",
+  "steps": [
+   "The Load/Unload Customizations window opens.",
+   "Select the loaded file and unload it."
+  ],
+  "tip": "It opens the same window as CUILOAD; only the typed prompts differ when FILEDIA is 0.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": "alias MENUUNLOAD in pgp"
+ },
+ "etransmit": {
+  "id": "etransmit",
+  "kind": "command",
+  "title": "Package files to send",
+  "plain": "Bundles drawings together with the files they depend on, like references and fonts, into one package ready to send by internet.",
+  "steps": [
+   "The Create Transmittal window opens.",
+   "Choose the drawing files to include.",
+   "Create the package."
+  ],
+  "tip": "Related files such as xrefs and fonts are added automatically. Type -ETRANSMIT for the command-line version.",
+  "topic": "Files & saving",
+  "basis": "docs",
+  "issue": "doc gives no step-by-step prompts for the dialog; steps are general"
+ },
+ "facetres": {
+  "id": "facetres",
+  "kind": "setting",
+  "title": "Set smoothness of shaded curves",
+  "plain": "Sets how smooth curved 3D objects look when shaded, rendered, or drawn with hidden lines removed. Higher values look smoother.",
+  "steps": [
+   "Type a number from 0.01 to 10",
+   "Higher numbers give smoother curves",
+   "Lower numbers give a rougher, faster look"
+  ],
+  "tip": "Default is 0.5, saved in the drawing. In AutoCAD LT it only helps display 3D objects made in other programs.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": ""
+ },
+ "geometrycleanupclose": {
+  "id": "geometrycleanupclose",
+  "kind": "panel",
+  "title": "Close the Geometry Cleanup panel",
+  "plain": "Closes the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps fix them.",
+  "steps": [],
+  "tip": "The same panel is opened by the matching open command (GCOPEN).",
+  "topic": "Panels & help",
+  "basis": "tooltip",
+  "issue": "old draft was wrong: this closes the palette, it does not close gaps. Alias GCCLOSE per user pgp."
+ },
+ "geometrycleanupopen": {
+  "id": "geometrycleanupopen",
+  "kind": "panel",
+  "title": "Open the Geometry Cleanup panel",
+  "plain": "Opens the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps you fix them.",
+  "steps": [],
+  "tip": "Use the matching close command (GCCLOSE) to hide the panel again.",
+  "topic": "Panels & help",
+  "basis": "tooltip",
+  "issue": "old draft was wrong: this opens the palette, it does not break geometry. Alias GCOPEN per user pgp."
+ },
+ "geometryerrorreviewclose": {
+  "id": "geometryerrorreviewclose",
+  "kind": "panel",
+  "title": "Close the geometry error review",
+  "plain": "Closes the review window that lists geometry errors found by Geometry Cleanup in your drawing.",
+  "steps": [],
+  "tip": "",
+  "topic": "Panels & help",
+  "basis": "guess",
+  "issue": "no official page; inferred from the name and the Geometry Cleanup feature. Old draft said '3D shapes', which is unconfirmed. Alias GCRCLOSE."
+ },
+ "helix": {
+  "id": "helix",
+  "kind": "command",
+  "title": "Draw a spiral or spring",
+  "plain": "Draws a flat spiral or a 3D spring shape, handy as a path for making springs, threads, or round stairs.",
+  "steps": [
+   "Click the center of the base",
+   "Type the base radius and press Enter",
+   "Type the top radius, or press Enter to keep the same",
+   "Type the height and press Enter"
+  ],
+  "tip": "Defaults to 3 turns, with a maximum of 500. Options let you set turns, turn height, and twist direction.",
+  "topic": "Drawing",
+  "basis": "docs",
+  "issue": "doc is from the AutoCAD core 2026 page; may differ slightly or be unavailable in LT"
+ },
+ "id": {
+  "id": "id",
+  "kind": "command",
+  "title": "Show a point's coordinates",
+  "plain": "Shows the exact X, Y, Z position of a spot you click, so you know precisely where it is.",
+  "steps": [
+   "Click the point you want to check",
+   "Read the X, Y, Z values at the command line"
+  ],
+  "tip": "The point is remembered as the last point. Type @ at the next point prompt to reuse it.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": ""
+ },
+ "isolines": {
+  "id": "isolines",
+  "kind": "setting",
+  "title": "Set contour lines on curved solids",
+  "plain": "Sets how many contour lines show on the curved surfaces of 3D solids. More lines make curves easier to read.",
+  "steps": [
+   "Type a number from 0 to 2047",
+   "Press Enter"
+  ],
+  "tip": "Default is 4, saved in the drawing.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": ""
+ },
+ "limits": {
+  "id": "limits",
+  "kind": "command",
+  "title": "Set the drawing boundary",
+  "plain": "Sets an invisible rectangle that can limit where the grid shows and where you can click or type points.",
+  "steps": [
+   "Enter the lower-left corner",
+   "Enter the upper-right corner",
+   "Or type On or Off to turn limits checking on or off"
+  ],
+  "tip": "With limits checking on, you can't pick points outside the boundary, though parts of objects like circles can still extend past it.",
+  "topic": "Drawing helpers",
+  "basis": "docs",
+  "issue": "alias LM per user pgp"
+ },
+ "massprop": {
+  "id": "massprop",
+  "kind": "command",
+  "title": "Measure area and mass properties",
+  "plain": "Calculates measurements like area, perimeter, and center point for flat regions, or volume and mass for 3D solids.",
+  "steps": [
+   "Select the 2D regions or 3D solids",
+   "Read the results shown in the text window"
+  ],
+  "tip": "It only works on regions and 3D solids, not ordinary lines. For solids, density is always treated as 1.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": "doc text was truncated; solid properties like volume are not fully confirmed from the supplied text"
+ },
+ "measurement": {
+  "id": "measurement",
+  "kind": "setting",
+  "title": "Switch imperial or metric patterns",
+  "plain": "Chooses whether the drawing uses imperial or metric hatch patterns (fill designs) and linetype files (dashed and dotted line styles).",
+  "steps": [
+   "Type 0 to use the imperial pattern and linetype files",
+   "Type 1 to use the metric pattern and linetype files"
+  ],
+  "tip": "It starts at 0 or 1 depending on your template, and it is saved with the drawing. It does not change your drawing units.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": "Old draft was wrong: it said inches or millimeters, but the variable only picks hatch pattern and linetype files."
+ },
+ "mtprop": {
+  "id": "mtprop",
+  "kind": "command",
+  "title": "Edit a text note",
+  "plain": "Lets you change the wording or formatting of an existing multiline text note (several lines of text in one block).",
+  "steps": [
+   "Select the multiline text you want to change",
+   "Edit it in the ribbon tab or in-place text editor that appears",
+   "Close the editor to apply your changes"
+  ],
+  "tip": "Depending on your setup, you get either the multiline text tab on the ribbon or the in-place text editor.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": "The context is the MTEDIT page, found by searching for MTPROP. There is no official MTPROP page, so please check what MTPROP does. Old draft (a properties dialog) was unsupported."
+ },
+ "oops": {
+  "id": "oops",
+  "kind": "command",
+  "title": "Bring back erased objects",
+  "plain": "Restores the objects you deleted with the last ERASE command, so you can undo an accidental delete.",
+  "steps": [
+   "Type OOPS and press Enter"
+  ],
+  "tip": "It also works after BLOCK or WBLOCK, but it can't restore objects on a layer removed with PURGE.",
+  "topic": "Undo, copy & paste",
+  "basis": "docs",
+  "issue": ""
+ },
+ "pickadd": {
+  "id": "pickadd",
+  "kind": "setting",
+  "title": "Choose how picks add to selection",
+  "plain": "Controls whether each new click replaces what you have selected or gets added to it.",
+  "steps": [
+   "Type 0 or 3 so each new pick replaces the old selection",
+   "Type 1 to add each pick to the selection",
+   "Type 2 to add each pick and keep things selected after SELECT ends (default)"
+  ],
+  "tip": "The default is 2. Holding Shift while you pick adds or removes objects whatever the setting.",
+  "topic": "Picking things",
+  "basis": "docs",
+  "issue": ""
+ },
+ "pkfstgroup": {
+  "id": "pkfstgroup",
+  "kind": "panel",
+  "title": "Open the group manager",
+  "plain": "Opens the old Group Manager, where you combine drawing objects into groups so you can work on them as one unit.",
+  "steps": [
+   "Click Create Group and type a name",
+   "Select the objects to put in the group",
+   "Use the Selectable light bulb to choose whether clicking one object picks the whole group"
+  ],
+  "tip": "Group names can be up to 31 characters and can't contain spaces.",
+  "topic": "Layers & groups",
+  "basis": "docs",
+  "issue": "Old draft was wrong: this is a command that opens the legacy Group Manager, not a 0/1 setting."
+ },
+ "pushtoformaclose": {
+  "id": "pushtoformaclose",
+  "kind": "panel",
+  "title": "Close the Forma upload panel",
+  "plain": "Closes the Push to Forma Data Management panel, which is used to upload your layouts as PDFs.",
+  "steps": [],
+  "tip": "Forma Data Management was formerly called Autodesk Docs.",
+  "topic": "Panels & help",
+  "basis": "tooltip",
+  "issue": ""
+ },
+ "pushtoformaopen": {
+  "id": "pushtoformaopen",
+  "kind": "panel",
+  "title": "Open the Forma upload panel",
+  "plain": "Opens a panel for uploading your drawing's layouts as PDFs to Forma Data Management, a cloud storage service.",
+  "steps": [
+   "All layouts are ticked by default, so untick the ones you don't want",
+   "Edit the PDF file names if needed",
+   "Click Select Folder, then choose a project and folder",
+   "Click OK to create and upload the PDFs"
+  ],
+  "tip": "Uploads run in the background, so the PDFs may not show up in the cloud right away.",
+  "topic": "Files & saving",
+  "basis": "tooltip",
+  "issue": "Steps come from the older Autodesk Docs page (PUSHTODOCSOPEN), and the Forma wording may differ. Old draft wrongly said it sends the model."
+ },
+ "qtext": {
+  "id": "qtext",
+  "kind": "command",
+  "title": "Show text as simple boxes",
+  "plain": "Shows text as plain boxes instead of letters, so drawings with lots of text redraw faster.",
+  "steps": [
+   "Type QTEXT and press Enter",
+   "Choose whether to turn it on or off",
+   "Type REGEN to see the change on text already in the drawing"
+  ],
+  "tip": "Existing text only changes after REGEN. It affects how text is displayed and plotted.",
+  "topic": "Looking around",
+  "basis": "docs",
+  "issue": ""
+ },
+ "reinit": {
+  "id": "reinit",
+  "kind": "command",
+  "title": "Reload device and settings files",
+  "plain": "Reloads the digitizer (a pen-and-tablet input device), its port, and the program parameters file.",
+  "steps": [
+   "Type REINIT and press Enter",
+   "In the Re-initialization dialog, choose what to reload",
+   "Click OK"
+  ],
+  "tip": "Mostly useful for digitizer users. The dialog is where you pick what to reload.",
+  "topic": "Other",
+  "basis": "docs",
+  "issue": "Old draft was wrong: it mentioned plotters and display, but the doc only lists the digitizer, its port and the program parameters file."
+ },
+ "revcloud": {
+  "id": "revcloud",
+  "kind": "command",
+  "title": "Draw a revision cloud",
+  "plain": "Draws a bumpy cloud outline around parts of a drawing that are being reviewed or changed, so they stand out.",
+  "steps": [
+   "Pick one corner, then the opposite corner, for a rectangular cloud.",
+   "Or choose Polygonal or Freehand to draw a different shape.",
+   "Or choose Object to turn a circle or closed polyline into a cloud.",
+   "Use Modify to redraw part of an existing cloud."
+  ],
+  "tip": "The first cloud in a drawing sets its arc size from your current view. Use Arc Length to change it.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": "Old draft steps ('Press Enter to close it') were not in the doc and were replaced with the real options."
+ },
+ "revdate": {
+  "id": "revdate",
+  "kind": "command",
+  "title": "Stamp the date and user",
+  "plain": "Adds a small stamp showing your user name, the current date and time, and the drawing name, or refreshes an existing stamp.",
+  "steps": [
+   "Type REVDATE and press Enter.",
+   "A stamp block is inserted, or the existing one is updated."
+  ],
+  "tip": "You can explode the stamp and move its contents elsewhere, such as into a title block.",
+  "topic": "Measuring & notes",
+  "basis": "docs",
+  "issue": "Old draft was wrong: the doc describes no picking or typing of a date. The stamp uses the current time and user."
+ },
+ "splinedit": {
+  "id": "splinedit",
+  "kind": "command",
+  "title": "Edit a smooth curve",
+  "plain": "Changes an existing smooth curve (spline), for example by closing it, joining it to other curves, or adjusting its points.",
+  "steps": [
+   "Pick the spline you want to change.",
+   "Choose an option such as Close/Open, Join, or Fit Data.",
+   "Follow the prompts for that option.",
+   "Press Enter to finish."
+  ],
+  "tip": "Switching from control vertices to fit points makes the curve degree 3, so a higher-degree curve may change shape.",
+  "topic": "Changing shapes",
+  "basis": "docs",
+  "issue": "Doc text was cut off, so not every sub-option is covered."
+ },
+ "vplayer": {
+  "id": "vplayer",
+  "kind": "command",
+  "title": "Hide layers in one view",
+  "plain": "Freezes or thaws layers in selected layout viewports, so you can hide things in one view without affecting the others.",
+  "steps": [
+   "Choose an option such as Freeze or Thaw.",
+   "Type the layer names.",
+   "Choose which viewports it applies to: All, Select, Current, or Except Current."
+  ],
+  "tip": "On the Model tab only Newfrz and Vpvisdflt work. Newfrz makes new layers frozen in all viewports.",
+  "topic": "Layers & groups",
+  "basis": "docs",
+  "issue": "Old draft mentioned On/Off, which the doc does not list. Replaced with Freeze/Thaw and the other real options."
+ },
+ "wmfin": {
+  "id": "wmfin",
+  "kind": "command",
+  "title": "Bring in a WMF picture",
+  "plain": "Imports a Windows Metafile (WMF, a Windows picture file) into your drawing as a single block.",
+  "steps": [
+   "Type WMFIN and press Enter.",
+   "Choose the WMF file in the window that opens.",
+   "Pick the insertion point (where it goes).",
+   "Optionally set scale or rotation."
+  ],
+  "tip": "Only the line-drawing (vector) part of a WMF is imported. It resizes and prints without losing sharpness.",
+  "topic": "Files & saving",
+  "basis": "docs",
+  "issue": ""
+ },
+ "wmfout": {
+  "id": "wmfout",
+  "kind": "command",
+  "title": "Save as a WMF picture",
+  "plain": "Saves objects from your drawing into a Windows Metafile (WMF, a Windows picture file) that other programs can open.",
+  "steps": [
+   "Type WMFOUT and press Enter.",
+   "In the Create WMF window, name the file.",
+   "Save it."
+  ],
+  "tip": "",
+  "topic": "Files & saving",
+  "basis": "docs",
+  "issue": "The doc is very short and does not mention choosing objects; the prompt for that is likely but unconfirmed."
+ },
+ "workspace": {
+  "id": "workspace",
+  "kind": "command",
+  "title": "Switch workspace layout",
+  "plain": "Switches, saves, or manages workspaces, which are saved arrangements of toolbars and panels on your screen.",
+  "steps": [
+   "Type WORKSPACE and press Enter.",
+   "Choose Set Current to switch to a saved workspace.",
+   "Or choose Save As, Edit, Rename, Delete, or Settings to manage them.",
+   "Type ? to list all workspaces."
+  ],
+  "tip": "You can also switch workspaces with the Workspace Switching button on the status bar.",
+  "topic": "Panels & help",
+  "basis": "docs",
+  "issue": ""
+ }
+}

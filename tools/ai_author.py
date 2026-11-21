@@ -86,7 +86,7 @@ def targets(entries, redo=False):
     for cid in sorted(entries):
         e = entries[cid]
         status = e.get("status")
-        if status in ("reviewed", "rules"):
+        if status in ("reviewed", "rules", "ai-checked"):
             continue
         if e.get("plain") is None or (redo and status == "ai-unreviewed"):
             out.append(cid)
@@ -152,7 +152,7 @@ def apply_items(entries, items, allowed):
             continue
         seen.add(good["id"])
         e = entries[good["id"]]
-        if e.get("status") in ("reviewed", "rules"):
+        if e.get("status") in ("reviewed", "rules", "ai-checked"):
             skipped += 1
             continue
         e["title"] = good["title"]
