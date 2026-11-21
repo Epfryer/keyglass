@@ -288,6 +288,11 @@ pub fn hide_peeks(app: &AppHandle) {
     }
 }
 
+/// Is a guide (search mode) open over the app in front?
+pub fn palette_open_here() -> bool {
+    foreground::target_hwnd().is_some_and(|t| current(&label_for(t.0 as isize)).is_some_and(|o| o.mode == Mode::Palette))
+}
+
 /// Double-tap: open search over the app in front, or close it if it's already open there.
 pub fn toggle_palette(app: &AppHandle) {
     let Some(t) = foreground::target_hwnd() else { return };

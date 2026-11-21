@@ -42,7 +42,34 @@ def peek_hold(seconds):
 
 
 def double_tap():
-    chord_down(); tap(VK_SLASH); time.sleep(0.08); tap(VK_SLASH); chord_up()
+    """Tap Ctrl+Shift+/ once (short): opens the guide and it stays (or closes it)."""
+    chord_down(); tap(VK_SLASH, 0.05); chord_up(); time.sleep(0.1)
+
+
+def ctrl_double_tap():
+    tap(VK_CONTROL, 0.04); time.sleep(0.1); tap(VK_CONTROL, 0.04); time.sleep(0.1)
+
+
+SW, SH = u32.GetSystemMetrics(0), u32.GetSystemMetrics(1)
+
+
+def move_to(x, y):
+    u32.mouse_event(0x8001, int(x * 65535 / (SW - 1)), int(y * 65535 / (SH - 1)), 0, 0)  # MOVE|ABSOLUTE
+
+
+def draw(points, ms_per_px=0.8):
+    import math
+    move_to(*points[0]); time.sleep(0.02)
+    for (ax, ay), (bx, by) in zip(points, points[1:]):
+        n = max(1, int(math.hypot(bx - ax, by - ay) / 6))
+        for i in range(1, n + 1):
+            move_to(ax + (bx - ax) * i / n, ay + (by - ay) * i / n)
+            time.sleep(6 * ms_per_px / 1000)
+
+
+def star_pts(cx, cy, r):
+    import math
+    return [(cx + r * math.cos(math.radians(-90 + 144 * k)), cy + r * math.sin(math.radians(-90 + 144 * k))) for k in range(6)]
 
 
 def pids_of(name):
@@ -210,6 +237,51 @@ def main():
     # focus(A) while A's overlay open: KeyGlass windows are skipped, so the target is A.
     double_tap()
     check("toggle: double-tap closes A's search", wait_for(lambda: oa and not visible(oa), 2))
+
+    # 7b. Tap = stays open (the reported bug), and a second tap closes.
+    focus(A); time.sleep(0.4); double_tap()
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    time.sleep(2.0)
+    check("tap: guide STAYS open after letting go (2 s later)", bool(oa) and visible(oa))
+    double_tap()
+    check("tap: tapping again closes it", wait_for(lambda: not visible_overlays(), 2))
+
+    # 7c. Double-tap Ctrl (one hand) opens and closes.
+    focus(A); time.sleep(0.4); ctrl_double_tap()
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    check("ctrl x2: opens the guide over A", bool(oa) and owner(oa) == A)
+    check("ctrl x2: guide has keyboard focus", wait_for(lambda: oa and fg() == oa, 2))
+    time.sleep(1.5)
+    check("ctrl x2: stays open", bool(oa) and visible(oa))
+    ctrl_double_tap()
+    check("ctrl x2 again: closes it", wait_for(lambda: not visible_overlays(), 2))
+
+    # 7d. Things that must NOT open it.
+    focus(A); time.sleep(0.4)
+    key(VK_CONTROL); tap(0x43); key(VK_CONTROL, True); time.sleep(0.1)   # Ctrl+C
+    key(VK_CONTROL); tap(0x56); key(VK_CONTROL, True); time.sleep(0.5)   # Ctrl+V
+    check("no false open: Ctrl+C then Ctrl+V", not visible_overlays())
+    tap(VK_CONTROL); time.sleep(0.8); tap(VK_CONTROL); time.sleep(0.5)  # two slow taps
+    check("no false open: two slow Ctrl taps", not visible_overlays())
+    import random
+    random.seed(7); x, y = 500, 400
+    for _ in range(300):
+        x = min(max(x + random.randint(-25, 25), 50), SW - 50); y = min(max(y + random.randint(-25, 25), 50), SH - 50)
+        move_to(x, y); time.sleep(0.008)
+    draw([(200, 300), (700, 300), (700, 700), (200, 700), (200, 300)])    # a square
+    time.sleep(0.4)
+    check("no false open: random mouse movement + square", not visible_overlays())
+
+    # 7e. Drawing a star with the mouse opens it.
+    focus(A); time.sleep(0.4)
+    r = rect(A); cx, cy = (r.left + r.right) // 2, (r.top + r.bottom) // 2
+    draw(star_pts(cx, cy, 180))
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    check("star: drawing a star opens the guide", bool(oa))
+    check("star: guide has keyboard focus", wait_for(lambda: oa and fg() == oa, 2))
+    tap(VK_ESC)
+    check("star: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
+    move_to(cx, cy)
 
     # 8. Minimize: overlay hides with its app.
     focus(A); time.sleep(0.5); double_tap()

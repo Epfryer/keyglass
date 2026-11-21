@@ -1,0 +1,136 @@
+//! System-wide input hooks for the one-handed / mouse ways to open KeyGlass:
+//! double-tap Ctrl, and drawing a star with the mouse (no button held).
+//! The hook callbacks only forward events into a channel; the gesture math runs on a
+//! worker thread so mouse input to the CAD app is never slowed down.
+use crate::{debug, log, overlay};
+use keyglass_core::gesture::{DoubleTap, StarDetector};
+use std::sync::mpsc::{channel, Sender};
+use std::sync::OnceLock;
+use tauri::AppHandle;
+use windows::Win32::Foundation::{LPARAM, LRESULT, WPARAM};
+use windows::Win32::UI::WindowsAndMessaging::{
+    CallNextHookEx, DispatchMessageW, GetMessageW, SetWindowsHookExW, TranslateMessage, KBDLLHOOKSTRUCT, MSG,
+    MSLLHOOKSTRUCT, WH_KEYBOARD_LL, WH_MOUSE_LL, WM_KEYDOWN, WM_KEYUP, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MBUTTONDOWN,
+    WM_MBUTTONUP, WM_MOUSEMOVE, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_SYSKEYDOWN, WM_SYSKEYUP, WM_XBUTTONDOWN,
+    WM_XBUTTONUP,
+};
+
+enum Ev {
+    CtrlDown(u64),
+    CtrlUp(u64),
+    OtherKey,
+    Move(i32, i32, u64),
+    ButtonDown,
+    ButtonUp,
+}
+
+static TX: OnceLock<Sender<Ev>> = OnceLock::new();
+
+const VK_CONTROL: u32 = 0x11;
+const VK_LCONTROL: u32 = 0xA2;
+const VK_RCONTROL: u32 = 0xA3;
+
+fn send(e: Ev) {
+    if let Some(tx) = TX.get() {
+        let _ = tx.send(e);
+    }
+}
+
+unsafe extern "system" fn kb_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT {
+    if code >= 0 {
+        let k = &*(lp.0 as *const KBDLLHOOKSTRUCT);
+        let is_ctrl = matches!(k.vkCode, VK_CONTROL | VK_LCONTROL | VK_RCONTROL);
+        let msg = wp.0 as u32;
+        let down = msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN;
+        let up = msg == WM_KEYUP || msg == WM_SYSKEYUP;
+        match (is_ctrl, down, up) {
+            (true, true, _) => send(Ev::CtrlDown(k.time as u64)),
+            (true, _, true) => send(Ev::CtrlUp(k.time as u64)),
+            (false, true, _) => send(Ev::OtherKey),
+            _ => {}
+        }
+    }
+    CallNextHookEx(None, code, wp, lp)
+}
+
+unsafe extern "system" fn mouse_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT {
+    if code >= 0 {
+        let m = &*(lp.0 as *const MSLLHOOKSTRUCT);
+        match wp.0 as u32 {
+            WM_MOUSEMOVE => send(Ev::Move(m.pt.x, m.pt.y, m.time as u64)),
+            WM_LBUTTONDOWN | WM_RBUTTONDOWN | WM_MBUTTONDOWN | WM_XBUTTONDOWN => send(Ev::ButtonDown),
+            WM_LBUTTONUP | WM_RBUTTONUP | WM_MBUTTONUP | WM_XBUTTONUP => send(Ev::ButtonUp),
+            _ => {}
+        }
+    }
+    CallNextHookEx(None, code, wp, lp)
+}
+
+fn keyglass_in_front() -> bool {
+    use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
+    let mut pid = 0u32;
+    unsafe { GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid)) };
+    pid == std::process::id()
+}
+
+pub fn spawn(app: AppHandle) {
+    let (tx, rx) = channel::<Ev>();
+    if TX.set(tx).is_err() {
+        return;
+    }
+    // Worker: gesture recognition.
+    std::thread::spawn(move || {
+        let mut taps = DoubleTap::new();
+        let mut star = StarDetector::new();
+        let mut buttons_down = 0i32;
+        for ev in rx {
+            match ev {
+                Ev::CtrlDown(t) => {
+                    debug(&format!("ctrl down {t}"));
+                    taps.ctrl_down(t)
+                }
+                Ev::CtrlUp(t) => {
+                    debug(&format!("ctrl up {t}"));
+                    // While a KeyGlass guide has focus the window handles the double-tap
+                    // itself (Windows doesn't reliably deliver our own keys to this hook).
+                    if taps.ctrl_up(t) && !keyglass_in_front() {
+                        debug("double-tap Ctrl");
+                        overlay::toggle_palette(&app);
+                    }
+                }
+                Ev::OtherKey => {
+                    debug("other key");
+                    taps.other_input()
+                }
+                Ev::ButtonDown => {
+                    taps.other_input(); // Ctrl+click is not a tap
+                    buttons_down += 1;
+                    star.reset(); // drawing/orbiting with a button held never counts
+                }
+                Ev::ButtonUp => buttons_down = (buttons_down - 1).max(0),
+                Ev::Move(x, y, t) => {
+                    if buttons_down == 0 && star.push(x as f64, y as f64, t) {
+                        debug("star gesture");
+                        overlay::toggle_palette(&app);
+                    }
+                }
+            }
+        }
+    });
+    // Hook thread: low-level hooks need a message loop on the thread that installs them.
+    std::thread::spawn(|| unsafe {
+        let kb = SetWindowsHookExW(WH_KEYBOARD_LL, Some(kb_proc), None, 0);
+        let ms = SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), None, 0);
+        if let Err(e) = &kb {
+            log(&format!("keyboard hook failed (double-tap Ctrl disabled): {e}"));
+        }
+        if let Err(e) = &ms {
+            log(&format!("mouse hook failed (star gesture disabled): {e}"));
+        }
+        let mut msg = MSG::default();
+        while GetMessageW(&mut msg, None, 0, 0).as_bool() {
+            let _ = TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+    });
+}

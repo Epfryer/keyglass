@@ -1,4 +1,5 @@
 import "./styles.css";
+import { CtrlDoubleTap } from "./ctrltap";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { renderParts } from "./chips";
@@ -19,8 +20,8 @@ const DEFAULT_LAYER: Record<string, Layer> = { autocad: "Ctrl", rhino: "Ctrl", p
 const DETAIL_HINT = "Point at a lit key to see exactly what it does.";
 const HINTS: Record<Mode, string> = {
   hidden: "",
-  peek: "Tap Ctrl+Shift+/ twice to search or switch keys",
-  palette: "Press Esc or × to close",
+  peek: "Let go to hide  ·  tap instead of hold to keep it open",
+  palette: "Esc, × or double-tap Ctrl to close",
 };
 
 // Report frontend errors to %TEMP%\keyglass.log (release builds have no devtools).
@@ -124,6 +125,15 @@ void invoke<OverlayState | null>("overlay_state").then((s) => s && apply(s));
 const close = () =>
   void invoke("hide_overlay").catch((err) => void invoke("js_log", { msg: `hide_overlay failed: ${String(err)}` }));
 $("close").addEventListener("click", close);
+const ctrlTap = new CtrlDoubleTap();
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();
+  if (e.key === "Control") {
+    if (!e.repeat) ctrlTap.down(e.timeStamp);
+  } else ctrlTap.other();
 });
+window.addEventListener("keyup", (e) => {
+  if (e.key === "Control" && ctrlTap.up(e.timeStamp)) close();
+});
+window.addEventListener("mousedown", () => ctrlTap.other());
+window.addEventListener("blur", () => ctrlTap.reset());
