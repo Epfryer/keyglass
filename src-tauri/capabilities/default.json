@@ -3,7 +3,7 @@
   "identifier": "default",
   "description": "Overlay window permissions",
   "windows": [
-    "overlay-*"
+    "overlay"
   ],
   "permissions": [
     "core:default"

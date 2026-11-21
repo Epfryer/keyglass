@@ -1,6 +1,7 @@
 mod foreground;
 mod input;
 pub(crate) mod overlay;
+pub(crate) mod settings;
 mod tray;
 
 use keyglass_core::{
@@ -63,6 +64,17 @@ fn hide_overlay(window: tauri::WebviewWindow) {
 #[tauri::command]
 fn js_log(msg: String) {
     log(&format!("js: {msg}"));
+}
+
+#[tauri::command]
+fn get_settings() -> settings::Settings {
+    settings::current()
+}
+
+#[tauri::command]
+fn set_settings(app: tauri::AppHandle, s: settings::Settings) {
+    settings::update(s);
+    tray::sync(&app, &s);
 }
 
 #[tauri::command]
@@ -145,12 +157,13 @@ pub fn run() {
             if let Err(e) = app.global_shortcut().register(peek) {
                 log(&format!("could not register hotkey Ctrl+Shift+/: {e} (another app owns it)"));
             }
+            settings::init();
             foreground::spawn(app.handle().clone());
             input::spawn(app.handle().clone());
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log])
+        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, get_settings, set_settings])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

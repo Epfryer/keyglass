@@ -67,6 +67,15 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 #results .empty { padding: 20px 6px; opacity: 0.75; }
 #summary { margin: 0; font-size: 11px; opacity: 0.55; }
 
+/* First-run card: sits on top of the guide until dismissed. */
+#first-run { position: fixed; inset: 10px; z-index: 20; display: flex; align-items: center; justify-content: center; border-radius: 16px; background: rgba(8, 8, 10, 0.72); }
+#first-run[hidden] { display: none; }
+#first-run .card { width: 380px; padding: 20px 24px; border-radius: 14px; background: rgba(24, 24, 30, 0.99); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 6px; }
+#first-run h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+#first-run p { margin: 0; font-size: 14px; opacity: 0.9; }
+#first-run button { align-self: flex-start; margin-top: 10px; padding: 6px 18px; border-radius: 8px; border: 1px solid var(--mc-ctrl, #5aa0ff); background: rgba(90, 160, 255, 0.25); color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+#first-run button:hover { background: rgba(90, 160, 255, 0.45); }
+
 /* Picked from the list: the key pulses on the keyboard. */
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 40% { box-shadow: 0 0 0 4px #fff, 0 0 18px 6px var(--c1); } }
 .key.flash { animation: pulse 0.8s ease-in-out 3; z-index: 2; }
