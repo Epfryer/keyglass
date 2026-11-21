@@ -10,15 +10,80 @@ export interface Binding {
   source: "bundled" | "user";
 }
 
-/** Key ids used by packs (last token of a trigger, uppercased) must appear here. */
-export const ROWS: string[][] = [
-  ["ESC", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "DELETE"],
-  ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", "BACKSPACE"],
-  ["TAB", "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", "\\"],
-  ["CAPS", "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", "ENTER"],
-  ["SHIFT", "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", "RSHIFT"],
-  ["CTRL", "WIN", "ALT", "SPACE", "RALT", "RCTRL"],
-];
+/** One physical key. x/y/w/h are in key units (1u = one letter key); y=0 is the F-row. */
+export interface KeySpec {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+type Item = string | [string, number] | number; // key (1u) | [key, width] | gap width
+
+const LABELS: Record<string, string> = {
+  ESC: "Esc", BACKSPACE: "Backspace", TAB: "Tab", CAPS: "Caps Lock", ENTER: "Enter", SHIFT: "Shift",
+  RSHIFT: "Shift", CTRL: "Ctrl", RCTRL: "Ctrl", WIN: "Win", RWIN: "Win", ALT: "Alt", RALT: "Alt",
+  MENU: "Menu", SPACE: "Space", PRINTSCREEN: "PrtSc", SCROLLLOCK: "ScrLk", PAUSE: "Pause",
+  INSERT: "Ins", HOME: "Home", PAGEUP: "PgUp", DELETE: "Del", END: "End", PAGEDOWN: "PgDn",
+  UP: "↑", DOWN: "↓", LEFT: "←", RIGHT: "→", NUMLOCK: "Num", "NUM/": "/", "NUM*": "*", "NUM-": "−",
+  "NUM+": "+", NUMENTER: "Enter", "NUM.": ".",
+};
+for (let i = 0; i <= 9; i++) LABELS[`NUM${i}`] = String(i);
+
+function row(y: number, x: number, items: Item[], out: KeySpec[]): void {
+  for (const it of items) {
+    if (typeof it === "number") {
+      x += it;
+      continue;
+    }
+    const [id, w] = typeof it === "string" ? [it, 1] : it;
+    const h = id === "NUM+" || id === "NUMENTER" ? 2 : 1;
+    out.push({ id, label: LABELS[id] ?? id, x, y, w, h });
+    x += w;
+  }
+}
+
+const NAV_X = 15.25;
+const PAD_X = 18.5;
+
+/** Standard US ANSI full-size (104-key) QWERTY layout. */
+export const LAYOUT: KeySpec[] = (() => {
+  const k: KeySpec[] = [];
+  row(0, 0, ["ESC", 1, "F1", "F2", "F3", "F4", 0.5, "F5", "F6", "F7", "F8", 0.5, "F9", "F10", "F11", "F12"], k);
+  row(0, NAV_X, ["PRINTSCREEN", "SCROLLLOCK", "PAUSE"], k);
+  row(1.5, 0, ["`", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "=", ["BACKSPACE", 2]], k);
+  row(1.5, NAV_X, ["INSERT", "HOME", "PAGEUP"], k);
+  row(1.5, PAD_X, ["NUMLOCK", "NUM/", "NUM*", "NUM-"], k);
+  row(2.5, 0, [["TAB", 1.5], "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]", ["\\", 1.5]], k);
+  row(2.5, NAV_X, ["DELETE", "END", "PAGEDOWN"], k);
+  row(2.5, PAD_X, ["NUM7", "NUM8", "NUM9", "NUM+"], k);
+  row(3.5, 0, [["CAPS", 1.75], "A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'", ["ENTER", 2.25]], k);
+  row(3.5, PAD_X, ["NUM4", "NUM5", "NUM6"], k);
+  row(4.5, 0, [["SHIFT", 2.25], "Z", "X", "C", "V", "B", "N", "M", ",", ".", "/", ["RSHIFT", 2.75]], k);
+  row(4.5, NAV_X + 1, ["UP"], k);
+  row(4.5, PAD_X, ["NUM1", "NUM2", "NUM3", "NUMENTER"], k);
+  const mod = 1.25;
+  row(5.5, 0, [["CTRL", mod], ["WIN", mod], ["ALT", mod], ["SPACE", 6.25], ["RALT", mod], ["RWIN", mod], ["MENU", mod], ["RCTRL", mod]], k);
+  row(5.5, NAV_X, ["LEFT", "DOWN", "RIGHT"], k);
+  row(5.5, PAD_X, [["NUM0", 2], "NUM."], k);
+  return k;
+})();
+
+export const LAYOUT_WIDTH = PAD_X + 4; // 22.5u
+export const LAYOUT_HEIGHT = 6.5;
+
+/** Key ids grouped by row. Key ids used by packs (last token of a trigger, uppercased) must appear here. */
+export const ROWS: string[][] = [...new Set(LAYOUT.map((k) => k.y))].map((y) =>
+  LAYOUT.filter((k) => k.y === y).map((k) => k.id),
+);
+
+/** Alternative spellings people use in triggers -> layout id. */
+const KEY_ALIASES: Record<string, string> = {
+  ESCAPE: "ESC", DEL: "DELETE", INS: "INSERT", PGUP: "PAGEUP", PGDN: "PAGEDOWN", PAGEDN: "PAGEDOWN",
+  RETURN: "ENTER", PRTSC: "PRINTSCREEN", CAPSLOCK: "CAPS", BKSP: "BACKSPACE",
+};
 
 const MOD_ORDER: Mod[] = ["Ctrl", "Alt", "Shift", "Win"];
 const NAMED_LAYERS: Layer[] = ["Ctrl", "Shift", "Alt", "Ctrl+Shift", "Ctrl+Alt"];
@@ -51,7 +116,8 @@ export function parseTrigger(t: string): { mods: Mod[]; key: string } | null {
     if (!mods.includes(m)) mods.push(m);
   }
   mods.sort((a, b) => MOD_ORDER.indexOf(a) - MOD_ORDER.indexOf(b));
-  return { mods, key: last.toUpperCase() };
+  const key = last.toUpperCase();
+  return { mods, key: KEY_ALIASES[key] ?? key };
 }
 
 export function layerOf(mods: Mod[]): Layer {

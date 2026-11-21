@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseTrigger, layerOf, keyMap, ROWS, type Binding } from "./keys";
+import { parseTrigger, layerOf, keyMap, ROWS, LAYOUT, type Binding } from "./keys";
 import autocad from "../packs/autocad-default.json";
 import rhino from "../packs/rhino-default.json";
 import photoshop from "../packs/photoshop-default.json";
@@ -36,6 +36,33 @@ describe("keyMap", () => {
   it("buckets shortcuts by layer and ignores aliases", () => {
     expect([...keyMap(b, "Ctrl").keys()]).toEqual(["S"]);
     expect([...keyMap(b, "none").keys()]).toEqual(["F8"]);
+  });
+});
+
+describe("full-size QWERTY layout", () => {
+  it("has 104 keys (US ANSI full-size)", () => {
+    expect(LAYOUT.length).toBe(104);
+  });
+  it("main block rows are each 15 units wide", () => {
+    for (const y of [1.5, 2.5, 3.5, 4.5, 5.5]) {
+      const main = LAYOUT.filter((k) => k.y === y && k.x < 15);
+      expect(main.reduce((s, k) => s + k.w, 0), `row y=${y}`).toBe(15);
+    }
+  });
+  it("no two keys overlap", () => {
+    const cells = new Set<string>();
+    for (const k of LAYOUT)
+      for (let x = k.x; x < k.x + k.w; x += 0.25)
+        for (let y = k.y; y < k.y + k.h; y += 0.25) {
+          const c = `${x},${y}`;
+          expect(cells.has(c), `${k.id} overlaps at ${c}`).toBe(false);
+          cells.add(c);
+        }
+  });
+  it("normalizes common key-name spellings", () => {
+    expect(parseTrigger("Ctrl+Esc")?.key).toBe("ESC");
+    expect(parseTrigger("Del")?.key).toBe("DELETE");
+    expect(parseTrigger("Shift+PgUp")?.key).toBe("PAGEUP");
   });
 });
 
