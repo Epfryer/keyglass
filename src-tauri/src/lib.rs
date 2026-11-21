@@ -33,7 +33,7 @@ pub fn build_library() -> Library {
         None => (Vec::new(), vec!["APPDATA not set".to_string()]),
     };
     for w in warnings {
-        eprintln!("[keyglass] {w}");
+        log(&w);
     }
     Library::build(&bundled, &user)
 }
@@ -58,12 +58,28 @@ fn hide_overlay(app: tauri::AppHandle) {
     overlay::hide(&app);
 }
 
+/// Release builds have no console, so problems go to %TEMP%\keyglass.log.
+pub fn log(msg: &str) {
+    use std::io::Write;
+    if let Ok(mut f) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(std::env::temp_dir().join("keyglass.log"))
+    {
+        let _ = writeln!(f, "[keyglass] {msg}");
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let peek = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Slash);
-    let palette = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Space);
+    // Ctrl+Shift+Space is taken by another app on Ethan's PC (it opened a "connect to Hermes" box).
+    let palette = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::Space);
+    let esc = overlay::esc_shortcut();
 
     tauri::Builder::default()
+        // Must be the first plugin: a second launch just exits instead of stacking copies.
+        .plugin(tauri_plugin_single_instance::init(|_app, _args, _cwd| {}))
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(move |app, sc, ev| {
@@ -78,6 +94,8 @@ pub fn run() {
                         }
                     } else if sc == &palette && ev.state() == ShortcutState::Pressed {
                         overlay::toggle_palette(app);
+                    } else if sc == &esc && ev.state() == ShortcutState::Pressed {
+                        overlay::hide(app);
                     }
                 })
                 .build(),
@@ -87,9 +105,9 @@ pub fn run() {
             active: Mutex::new(None),
         })
         .setup(move |app| {
-            for sc in [peek, palette] {
+            for (name, sc) in [("Ctrl+Shift+/", peek), ("Ctrl+Alt+Space", palette)] {
                 if let Err(e) = app.global_shortcut().register(sc) {
-                    eprintln!("[keyglass] could not register hotkey {sc:?}: {e}");
+                    log(&format!("could not register hotkey {name}: {e} (another app owns it)"));
                 }
             }
             foreground::spawn(app.handle().clone());

@@ -1,5 +1,6 @@
 use crate::AppState;
 use keyglass_core::apps::{app_from_exe, AppId};
+use std::sync::atomic::{AtomicIsize, Ordering::SeqCst};
 use std::sync::{mpsc, OnceLock};
 use tauri::{AppHandle, Emitter, Manager};
 use windows::core::PWSTR;
@@ -15,10 +16,20 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 // The hook callback is a bare fn pointer, so it reaches the worker through a global channel.
 static TX: OnceLock<mpsc::Sender<u32>> = OnceLock::new();
+/// Last foreground window that is not KeyGlass itself: the overlay renders over it.
+static TARGET: AtomicIsize = AtomicIsize::new(0);
+
+pub fn target_hwnd() -> Option<HWND> {
+    match TARGET.load(SeqCst) {
+        0 => None,
+        h => Some(HWND(h as _)),
+    }
+}
 
 unsafe extern "system" fn on_foreground(
     _hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, _obj: i32, _child: i32, _thread: u32, _time: u32,
 ) {
+    TARGET.store(hwnd.0 as isize, SeqCst);
     let mut pid = 0u32;
     GetWindowThreadProcessId(hwnd, Some(&mut pid));
     if let Some(tx) = TX.get() {
@@ -57,7 +68,9 @@ pub fn spawn(app: AppHandle) {
 
     // Seed with whatever is focused at startup.
     let mut pid = 0u32;
-    unsafe { GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid)) };
+    let fg = unsafe { GetForegroundWindow() };
+    TARGET.store(fg.0 as isize, SeqCst);
+    unsafe { GetWindowThreadProcessId(fg, Some(&mut pid)) };
     let _ = TX.get().unwrap().send(pid);
 
     // Thread 2: resolve pid -> app, update state, notify the UI only on change.

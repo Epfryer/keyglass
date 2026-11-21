@@ -11,7 +11,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
     let menu = Menu::with_items(app, &[&rescan, &quit])?;
     TrayIconBuilder::new()
         .icon(app.default_window_icon().expect("bundle icon missing").clone())
-        .tooltip("KeyGlass — hold Ctrl+Shift+/  ·  Ctrl+Shift+Space to search")
+        .tooltip("KeyGlass — hold Ctrl+Shift+/  ·  Ctrl+Alt+Space to search")
         .menu(&menu)
         .on_menu_event(|app, e| match e.id.as_ref() {
             "rescan" => {
