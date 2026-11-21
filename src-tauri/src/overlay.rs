@@ -2,8 +2,7 @@
 //! and *owned* by whichever app window it is shown for: it sits above that app only, follows it
 //! when moved, goes behind other apps when you click away, and hides when that app minimizes or
 //! closes. Per-target UI state (which supported app a window belongs to) is kept here in Rust.
-use crate::{debug, foreground, log};
-use keyglass_core::apps::AppId;
+use crate::{appkey, debug, foreground, livedisc, log};
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 use std::time::Duration;
@@ -36,19 +35,19 @@ pub enum Mode {
 }
 
 /// What the one overlay window is doing right now.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct Shared {
     target: isize,
-    app: Option<AppId>,
+    app: Option<String>,
     mode: Mode,
     /// Bumped on every show/hide so stale work (window creation, followers) can bail out.
     generation: u64,
 }
 
 /// UI state remembered for each target app window.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 struct TargetUi {
-    app: Option<AppId>,
+    app: Option<String>,
 }
 
 static SHARED: Mutex<Shared> = Mutex::new(Shared { target: 0, app: None, mode: Mode::Hidden, generation: 0 });
@@ -59,7 +58,7 @@ fn hwnd(v: isize) -> HWND {
 }
 
 fn current() -> Shared {
-    *SHARED.lock().unwrap()
+    SHARED.lock().unwrap().clone()
 }
 
 fn target_alive(t: isize) -> bool {
@@ -207,6 +206,9 @@ fn force_focus(h: HWND) {
 /// Show the overlay over the app window currently in front. The one window is re-owned to it.
 pub fn show(app: &AppHandle, mode: Mode) {
     let Some(target) = foreground::target_hwnd() else { return };
+    if foreground::is_excluded(target) {
+        return;
+    }
     let t = target.0 as isize;
     let app_id = foreground::app_for_hwnd(target);
     let my_gen;
@@ -216,19 +218,23 @@ pub fn show(app: &AppHandle, mode: Mode) {
             return; // don't downgrade an open search to peek
         }
         s.target = t;
-        s.app = app_id;
+        s.app = app_id.clone();
         s.mode = mode;
         s.generation += 1;
         my_gen = s.generation;
-        TARGETS.lock().unwrap().insert(t, TargetUi { app: app_id });
+        TARGETS.lock().unwrap().insert(t, TargetUi { app: app_id.clone() });
         debug(&format!("show {mode:?} label={LABEL} target={t} gen={my_gen} app={app_id:?}"));
     }
     // Window creation blocks on the main thread, so do it off the hotkey handler.
+    if let Some(key) = &app_id {
+        livedisc::maybe_start(app, key, t);
+    }
     let app = app.clone();
     std::thread::spawn(move || present(&app, t, app_id, mode, my_gen));
 }
 
-fn present(app: &AppHandle, t: isize, app_id: Option<AppId>, mode: Mode, my_gen: u64) {
+fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen: u64) {
+    let name = app_id.as_deref().map(appkey::display_name);
     let Some(w) = ensure_window(app) else { return };
     let (app2, w2) = (app.clone(), w.clone());
     // Show on the main thread, re-checking the generation there so a key release that
@@ -247,8 +253,8 @@ fn present(app: &AppHandle, t: isize, app_id: Option<AppId>, mode: Mode, my_gen:
                 SetWindowLongPtrW(h, GWLP_HWNDPARENT, t);
             }
         }
-        let _ = app2.emit_to(LABEL, "target-changed", serde_json::json!({ "app": app_id, "hwnd": t }));
-        let _ = app2.emit_to(LABEL, "overlay-show", serde_json::json!({ "mode": mode, "app": app_id, "hwnd": t }));
+        let _ = app2.emit_to(LABEL, "target-changed", serde_json::json!({ "app": app_id, "name": name, "hwnd": t }));
+        let _ = app2.emit_to(LABEL, "overlay-show", serde_json::json!({ "mode": mode, "app": app_id, "name": name, "hwnd": t }));
         place(&w2, t);
         match mode {
             Mode::Peek => {
@@ -376,8 +382,9 @@ pub fn state_for(label: &str) -> Option<serde_json::Value> {
         return None;
     }
     let o = current();
-    let app = TARGETS.lock().unwrap().get(&o.target).map_or(o.app, |ui| ui.app);
-    Some(serde_json::json!({ "mode": o.mode, "app": app, "hwnd": o.target }))
+    let app = TARGETS.lock().unwrap().get(&o.target).map_or(o.app, |ui| ui.app.clone());
+    let name = app.as_deref().map(appkey::display_name);
+    Some(serde_json::json!({ "mode": o.mode, "app": app, "name": name, "hwnd": o.target }))
 }
 
 #[cfg(test)]

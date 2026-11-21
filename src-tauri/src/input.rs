@@ -2,7 +2,7 @@
 //! double-tap Ctrl, and drawing a star with the mouse (no button held).
 //! The hook callbacks only forward events into a channel; the gesture math runs on a
 //! worker thread so mouse input to the CAD app is never slowed down.
-use crate::{debug, log, overlay, settings};
+use crate::{debug, learning, log, overlay, settings, usage};
 use keyglass_core::gesture::{DoubleTap, StarDetector};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::OnceLock;
@@ -22,6 +22,8 @@ enum Ev {
     Move(i32, i32, u64),
     ButtonDown,
     ButtonUp,
+    /// A known shortcut of the active app was used (app key, canonical chord).
+    Used(String, String),
 }
 
 static TX: OnceLock<Sender<Ev>> = OnceLock::new();
@@ -48,6 +50,14 @@ unsafe extern "system" fn kb_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT 
             (true, _, true) => send(Ev::CtrlUp(k.time as u64)),
             (false, true, _) => send(Ev::OtherKey),
             _ => {}
+        }
+        // Opt-in usage counting: cheap matching here, bookkeeping on the worker thread.
+        if (down || up) && !is_ctrl {
+            if let Some((app, chord)) = usage::on_key(k.vkCode, down) {
+                send(Ev::Used(app, chord));
+            }
+        } else if down || up {
+            let _ = usage::on_key(k.vkCode, down); // modifiers only update the matcher's state
         }
     }
     CallNextHookEx(None, code, wp, lp)
@@ -101,6 +111,12 @@ pub fn spawn(app: AppHandle) {
                 Ev::OtherKey => {
                     debug("other key");
                     taps.other_input()
+                }
+                Ev::Used(key, chord) => {
+                    // Shortcuts typed into KeyGlass's own search box are not use of the app.
+                    if !keyglass_in_front() {
+                        learning::record_use_and_notify(&app, &key, &chord);
+                    }
                 }
                 Ev::ButtonDown => {
                     taps.other_input(); // Ctrl+click is not a tap

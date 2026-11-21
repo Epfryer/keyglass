@@ -1,5 +1,5 @@
+use crate::appkey::{self, ActiveApp};
 use crate::AppState;
-use keyglass_core::apps::{app_from_exe, AppId};
 use std::sync::atomic::{AtomicIsize, Ordering::SeqCst};
 use std::sync::{mpsc, OnceLock};
 use tauri::{AppHandle, Emitter, Manager};
@@ -10,12 +10,13 @@ use windows::Win32::System::Threading::{
 };
 use windows::Win32::UI::Accessibility::{SetWinEventHook, HWINEVENTHOOK};
 use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, GetAncestor, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId, TranslateMessage,
+    DispatchMessageW, GetAncestor, GetClassNameW, GetForegroundWindow, GetMessageW, GetWindowTextW, GetWindowThreadProcessId,
+    TranslateMessage,
     EVENT_SYSTEM_FOREGROUND, GA_ROOTOWNER, MSG, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
 };
 
 // The hook callback is a bare fn pointer, so it reaches the worker through a global channel.
-static TX: OnceLock<mpsc::Sender<u32>> = OnceLock::new();
+static TX: OnceLock<mpsc::Sender<(u32, isize)>> = OnceLock::new();
 /// Last foreground window that is not KeyGlass itself: the overlay renders over it.
 static TARGET: AtomicIsize = AtomicIsize::new(0);
 
@@ -43,11 +44,22 @@ pub fn target_hwnd() -> Option<HWND> {
     }
 }
 
-/// Which supported app (if any) owns this window.
-pub fn app_for_hwnd(h: HWND) -> Option<AppId> {
+/// App key (registry key or "exe:<name>.exe") of the app that owns this window.
+pub fn app_for_hwnd(h: HWND) -> Option<String> {
     let mut pid = 0u32;
     unsafe { GetWindowThreadProcessId(h, Some(&mut pid)) };
-    exe_path(pid).as_deref().and_then(app_from_exe)
+    exe_path(pid).as_deref().and_then(appkey::key_for_exe)
+}
+
+/// The desktop, the taskbar and windows without a title never get an overlay.
+pub fn is_excluded(h: HWND) -> bool {
+    let mut class = [0u16; 256];
+    let mut title = [0u16; 8];
+    unsafe {
+        let class_len = GetClassNameW(h, &mut class).max(0) as usize;
+        let title_len = GetWindowTextW(h, &mut title).max(0) as usize;
+        appkey::is_excluded_window(&String::from_utf16_lossy(&class[..class_len]), &String::from_utf16_lossy(&title[..title_len]))
+    }
 }
 
 unsafe extern "system" fn on_foreground(
@@ -57,7 +69,7 @@ unsafe extern "system" fn on_foreground(
     let mut pid = 0u32;
     GetWindowThreadProcessId(hwnd, Some(&mut pid));
     if let Some(tx) = TX.get() {
-        let _ = tx.send(pid);
+        let _ = tx.send((pid, hwnd.0 as isize));
     }
 }
 
@@ -74,7 +86,7 @@ fn exe_path(pid: u32) -> Option<String> {
 }
 
 pub fn spawn(app: AppHandle) {
-    let (tx, rx) = mpsc::channel::<u32>();
+    let (tx, rx) = mpsc::channel::<(u32, isize)>();
     TX.set(tx).expect("foreground watcher started twice");
 
     // Thread 1: owns the WinEvent hook + message loop (required for out-of-context hooks).
@@ -95,19 +107,20 @@ pub fn spawn(app: AppHandle) {
     let fg = unsafe { GetForegroundWindow() };
     TARGET.store(fg.0 as isize, SeqCst);
     unsafe { GetWindowThreadProcessId(fg, Some(&mut pid)) };
-    let _ = TX.get().unwrap().send(pid);
+    let _ = TX.get().unwrap().send((pid, fg.0 as isize));
 
     // Thread 2: resolve pid -> app, update state, notify the UI only on change.
     std::thread::spawn(move || {
-        let mut last: Option<Option<AppId>> = None;
-        for pid in rx {
+        let mut last: Option<Option<String>> = None;
+        for (pid, hwnd) in rx {
             crate::overlay::cleanup_dead(&app);
-            let current = exe_path(pid).as_deref().and_then(app_from_exe);
-            if last == Some(current) {
+            let current = if is_excluded(HWND(hwnd as _)) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
+            if last.as_ref() == Some(&current) {
                 continue;
             }
-            last = Some(current);
-            *app.state::<AppState>().active.lock().unwrap() = current;
+            last = Some(current.clone());
+            *app.state::<AppState>().active.lock().unwrap() = current.as_deref().map(ActiveApp::from_key);
+            crate::refresh_usage(&app);
             let _ = app.emit("active-app", current);
         }
     });
