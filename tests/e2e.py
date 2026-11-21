@@ -267,22 +267,26 @@ def main():
         check("pinned: A's overlay still open after switching to B", visible(oa))
         check("pinned: A's overlay still over A, not B", abs(center(A)[0] - center(oa)[0]) < 6, f"A={center(A)} ov={center(oa)} B={center(B)}")
 
-    # 6. Second app gets its own overlay.
+    # 6. Second app: the ONE shared guide window moves to B (no second window = less RAM).
     double_tap()
-    ob = wait_for(lambda: [h for h in visible_overlays() if h != oa], 3)
-    check("second app: B gets its own overlay", bool(ob))
+    ob = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    check("second app: guide opens over B", bool(ob))
     if ob:
-        ob = ob[0]
-        check("second app: B's overlay owned by B", owner(ob) == B, f"owner={owner(ob)} B={B}")
-        check("second app: B's overlay has focus", wait_for(lambda: fg() == ob, 2), f"fg={fg()}")
+        check("second app: same single window (no new overlay)", len(overlays()) == 1, f"overlays={len(overlays())}")
+        check("second app: now owned by B", owner(ob) == B, f"owner={owner(ob)} B={B}")
+        check("second app: centred over B", abs(center(B)[0] - center(ob)[0]) < 6, f"B={center(B)} ov={center(ob)}")
+        check("second app: has focus", wait_for(lambda: fg() == ob, 2), f"fg={fg()}")
         tap(VK_ESC)
-        check("second app: Esc closes B's overlay only", wait_for(lambda: not visible(ob), 2) and oa and visible(oa))
+        check("second app: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
 
-    # 7. Double-tap again in A closes A's search (toggle).
+    # 7. Double-tap in A opens it over A again; double-tap again closes (toggle).
     focus(A); time.sleep(0.5)
-    # focus(A) while A's overlay open: KeyGlass windows are skipped, so the target is A.
     double_tap()
-    check("toggle: double-tap closes A's search", wait_for(lambda: oa and not visible(oa), 2))
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    check("toggle: double-tap reopens over A", bool(oa) and owner(oa) == A)
+    time.sleep(0.4)
+    double_tap()
+    check("toggle: double-tap closes it", wait_for(lambda: not visible_overlays(), 2))
 
     # 7b. Tap = stays open (the reported bug), and a second tap closes.
     focus(A); time.sleep(0.4); double_tap()
@@ -353,13 +357,14 @@ def main():
     for h in visible_overlays():
         pass
 
-    # 9. Closing the app closes its overlay window (even if that overlay is hidden).
-    focus(A); time.sleep(0.5)
-    before = len(overlays())
+    # 9. Closing the app hides the guide that was over it (the shared window is kept, hidden).
+    focus(A); time.sleep(0.5); double_tap()
+    wait_for(lambda: visible_overlays(), 3)
     pa.kill()
     focus(B)  # any foreground change triggers cleanup
-    gone = wait_for(lambda: len(overlays()) < before, 3)
-    check("close app: its overlay window is destroyed", bool(gone), f"{before} -> {len(overlays())}")
+    gone = wait_for(lambda: not visible_overlays(), 3)
+    check("close app: its guide disappears", bool(gone))
+    check("close app: still only one overlay window", len(overlays()) <= 1, f"overlays={len(overlays())}")
 
     # 10. Single instance.
     subprocess.Popen([EXE]); time.sleep(2.5)
