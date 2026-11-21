@@ -1,6 +1,7 @@
 pub mod apps;
 pub mod pack;
 pub mod parsers;
+pub mod search;
 
 #[cfg(test)]
 mod smoke {
