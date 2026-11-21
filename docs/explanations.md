@@ -109,3 +109,28 @@ python tools/ai_author.py --app rhino \
 python -m unittest tools/test_ai_author.py -v   # AI author, against a fake local server (no network)
 npx tsc --noEmit && npm test                    # src/plain.test.ts, tools/export.test.ts unit tests
 ```
+
+
+## Which model writes explanations (benchmarked 2026-11-21)
+
+Task: 34 AutoCAD LT commands, each with its official Autodesk doc text as context. Two independent judges
+(Claude Sonnet 5.5 and GPT-5.6 Terra) scored every answer blind against the source: accuracy 0-3, helpful 0-2, style 0-1.
+Benchmark script: `C:/Users/epf20/dev/keyglass-runner/bench/bench.py` (`gen <model>`, `judge <judge>`, `report`).
+
+| Model | Score | Accuracy | Answers with an error (of 34) | Time | $ per 1,000 commands |
+|---|---|---|---|---|---|
+| **openai/gpt-5.6-luna** (default) | 94.1 | 94.6% | 1 | 10 s | $0.24 |
+| anthropic/claude-haiku-5.5 (second opinion) | 94.9 | 94.6% | 1 | 18 s | $0.30 |
+| z-ai/glm-5.3-flash | 92.6 | 87.7% | 2.5 | 58 s | $0.34 |
+| qwen/qwen3.8-flash | 91.7 | 89.2% | 3 | 101 s | $0.46 |
+| anthropic/claude-sonnet-5.5 | 90.2 | 81.4% | 5 | 21 s | $3.52 |
+| google/gemini-3.5-flash-lite | 88.7 | 92.6% | 1.5 | 3 s | $0.39 |
+| deepseek/deepseek-v4.1-flash | 87.3 | 76.0% | 6.5 | 16 s | $0.26 |
+| openai/gpt-5-nano | 85.0 | 84.8% | 6 | 75 s | $0.45 |
+| google/gemini-3.1-flash-lite | 76.7 | 75.0% | 7 | 4 s | $0.24 |
+| mistralai/mistral-small-3.2 | 76.5 | 79.9% | 5 | 22 s | $0.07 |
+| qwen/qwen3.7-flash | 72.5 | 56.4% | 16 | 60 s | $0.10 |
+
+Lessons: with the doc in the prompt, cheap models match or beat Sonnet. Sonnet lost points for adding helpful-sounding
+facts the source doesn't state. The doc context matters more than the model size. Local Qwen 3.6 35B (LM Studio)
+was too slow for batches (over 7 min and not done), so local stays for small single-command edits.
