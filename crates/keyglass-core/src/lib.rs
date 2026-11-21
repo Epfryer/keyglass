@@ -1,3 +1,4 @@
+pub mod apps;
 pub mod pack;
 
 #[cfg(test)]
