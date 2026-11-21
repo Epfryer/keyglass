@@ -2,7 +2,7 @@
 //! double-tap Ctrl, and drawing a star with the mouse (no button held).
 //! The hook callbacks only forward events into a channel; the gesture math runs on a
 //! worker thread so mouse input to the CAD app is never slowed down.
-use crate::{debug, log, overlay};
+use crate::{debug, log, overlay, settings};
 use keyglass_core::gesture::{DoubleTap, StarDetector};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::OnceLock;
@@ -93,7 +93,7 @@ pub fn spawn(app: AppHandle) {
                     debug(&format!("ctrl up {t}"));
                     // While a KeyGlass guide has focus the window handles the double-tap
                     // itself (Windows doesn't reliably deliver our own keys to this hook).
-                    if taps.ctrl_up(t) && !keyglass_in_front() {
+                    if taps.ctrl_up(t) && settings::double_tap_enabled() && !keyglass_in_front() {
                         debug("double-tap Ctrl");
                         overlay::toggle_palette(&app);
                     }
@@ -109,7 +109,9 @@ pub fn spawn(app: AppHandle) {
                 }
                 Ev::ButtonUp => buttons_down = (buttons_down - 1).max(0),
                 Ev::Move(x, y, t) => {
-                    if buttons_down == 0 && star.push(x as f64, y as f64, t) {
+                    if !settings::star_enabled() {
+                        star.reset();
+                    } else if buttons_down == 0 && star.push(x as f64, y as f64, t) {
                         debug("star gesture");
                         overlay::toggle_palette(&app);
                     }

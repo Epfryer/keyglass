@@ -15,6 +15,13 @@ type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
   mode: Mode;
   app: string | null;
+  hwnd?: number;
+}
+interface Settings {
+  star_gesture: boolean;
+  double_tap_ctrl: boolean;
+  first_run_done: boolean;
+  track_usage: boolean;
 }
 
 const APP_NAMES: Record<string, string> = { autocad: "AutoCAD", rhino: "Rhino", photoshop: "Photoshop" };
@@ -144,8 +151,29 @@ async function apply(s: OverlayState): Promise<void> {
   hint.textContent = HINTS[s.mode];
   palette.reset();
   if (s.mode === "palette") search.focus();
+  if (s.mode !== "hidden") await maybeShowFirstRun();
   requestAnimationFrame(checkLayout);
 }
+
+// The one overlay window is reused for every app window, so updates run strictly in order.
+let queue: Promise<void> = Promise.resolve();
+function enqueue(job: () => Promise<void>): void {
+  queue = queue.then(job).catch((err) => void invoke("js_log", { msg: `overlay update failed: ${String(err)}` }));
+}
+
+// First-run card: shown the first time the overlay appears, until "Got it" is pressed.
+const firstRun = $("first-run");
+async function maybeShowFirstRun(): Promise<void> {
+  const s = await invoke<Settings>("get_settings");
+  firstRun.hidden = s.first_run_done;
+}
+$("first-run-ok").addEventListener("click", () => {
+  void invoke<Settings>("get_settings")
+    .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true } }))
+    .then(() => {
+      firstRun.hidden = true;
+    });
+});
 
 // Self-check: the keyboard must fit in the window whenever it is meant to be shown.
 // Problems are logged (tests/rhino_check.py fails on them).
@@ -169,9 +197,11 @@ new MutationObserver(() => {
   }
 }).observe(document.body, { attributes: true, attributeFilter: ["data-dropdown"] });
 
-// Each overlay window belongs to one app window; Rust targets events at this window only.
-void me.listen<OverlayState>("overlay-show", (e) => void apply(e.payload));
-void invoke<OverlayState | null>("overlay_state").then((s) => s && apply(s));
+// One shared overlay window: Rust re-targets it to a different app window on every show and
+// tells us which app, so the bindings are reloaded for that app before it is drawn.
+void me.listen<{ app: string | null; hwnd: number }>("target-changed", (e) => enqueue(() => loadApp(e.payload.app)));
+void me.listen<OverlayState>("overlay-show", (e) => enqueue(() => apply(e.payload)));
+void invoke<OverlayState | null>("overlay_state").then((s) => s && enqueue(() => apply(s)));
 
 const close = () =>
   void invoke("hide_overlay").catch((err) => void invoke("js_log", { msg: `hide_overlay failed: ${String(err)}` }));
