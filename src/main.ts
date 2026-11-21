@@ -11,6 +11,8 @@ import { setupPalette } from "./palette";
 import { appName, appTitle, goldTriggerSet, widgetVisible } from "./ui";
 import { WidgetHost } from "./widgets/host";
 import { validateManifest } from "./widgets/manifest";
+import { defaultPos, makeDraggable } from "./widgets/drag";
+import { Backdrop } from "./backdrop";
 import type { ExplainData } from "./plain";
 import { moreLines } from "./plain";
 import autocadExplain from "../packs/explain/autocad.json";
@@ -25,6 +27,7 @@ interface OverlayState {
   app: string | null;
   name?: string | null;
   hwnd?: number;
+  backdrop?: number | null;
 }
 interface Settings {
   star_gesture: boolean;
@@ -183,8 +186,11 @@ title.addEventListener("mousedown", (e) => {
 
 async function apply(s: OverlayState): Promise<void> {
   if (s.app !== activeApp || s.name !== activeName) await loadApp(s.app, s.name);
+  document.body.dataset.closing = "";
   document.body.dataset.mode = s.mode;
   hint.textContent = HINTS[s.mode];
+  if (s.mode === "palette") void backdrop.show(s.backdrop).catch((err) => void invoke("js_log", { msg: `backdrop failed: ${String(err)}` }));
+  else backdrop.clear();
   palette.reset();
   if (s.mode === "palette") search.focus();
   if (s.mode !== "hidden") {
@@ -192,7 +198,10 @@ async function apply(s: OverlayState): Promise<void> {
     await refreshProgress();
   }
   widgetSlot.hidden = !widgetVisible(palette.isOpen());
-  requestAnimationFrame(checkLayout);
+  requestAnimationFrame(() => {
+    checkLayout();
+    widgetDrag?.place();
+  });
 }
 
 // The one overlay window is reused for every app window, so updates run strictly in order.
@@ -217,6 +226,39 @@ $("first-run-ok").addEventListener("click", () => {
 });
 
 const widgetSlot = $("widgets");
+const backdrop = new Backdrop($<HTMLCanvasElement>("backdrop"));
+const stage = $("stage");
+let widgetDrag: { place: () => void } | null = null;
+
+/** A glass card with a drag bar; the widget's own page goes inside it. */
+function widgetFrame(id: string, name: string): { frame: HTMLElement; body: HTMLElement } {
+  const frame = document.createElement("div");
+  frame.className = "widget";
+  frame.dataset.widget = id;
+  const bar = document.createElement("div");
+  bar.className = "wbar";
+  bar.title = "Drag to move · double-click to put it back";
+  const label = document.createElement("span");
+  label.textContent = name;
+  const grip = document.createElement("span");
+  grip.className = "grip";
+  bar.append(label, grip);
+  const body = document.createElement("div");
+  frame.append(bar, body);
+  widgetSlot.append(frame);
+  widgetDrag = makeDraggable({
+    id,
+    el: frame,
+    handle: bar,
+    origin: () => { const r = stage.getBoundingClientRect(); return { x: r.left, y: r.top }; },
+    fallback: () => {
+      const r = stage.getBoundingClientRect();
+      const below = Math.max(search.getBoundingClientRect().bottom, document.querySelector("header")!.getBoundingClientRect().bottom);
+      return defaultPos({ left: r.left, top: r.top, w: r.width }, below, { w: frame.offsetWidth, h: frame.offsetHeight }, { w: window.innerWidth, h: window.innerHeight });
+    },
+  });
+  return { frame, body };
+}
 const widgetHost = new WidgetHost({
   activeApp: async () => activeApp ? { key: activeApp, name: appName(activeApp, activeName ?? null) } : null,
   shortcuts: async () => toRows(bindings, explainData(activeApp ?? null)).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
@@ -229,7 +271,9 @@ void fetch("/widgets/today3/widget.json")
   .then((raw) => {
     const checked = validateManifest(raw);
     if (!checked.ok) throw new Error(checked.errors.join(", "));
-    widgetHost.mount(widgetSlot, checked.manifest, "/widgets/today3");
+    const { body } = widgetFrame(checked.manifest.id, checked.manifest.name);
+    widgetHost.mount(body, checked.manifest, "/widgets/today3");
+    requestAnimationFrame(() => widgetDrag?.place());
   })
   .catch((err) => void invoke("js_log", { msg: `widget mount failed: ${String(err)}` }));
 
@@ -280,8 +324,33 @@ void me.listen<{ app: string }>("progress-changed", (e) => enqueue(async () => {
 }));
 void invoke<OverlayState | null>("overlay_state").then((s) => s && enqueue(() => apply(s)));
 
-const close = () =>
-  void invoke("hide_overlay").catch((err) => void invoke("js_log", { msg: `hide_overlay failed: ${String(err)}` }));
+let closing = false;
+/** Closing from inside the guide: un-blur and fade out, then hide (Rust-side closes are instant). */
+const close = () => {
+  if (closing) return;
+  closing = true;
+  const animate = document.body.dataset.mode === "palette";
+  if (animate) document.body.dataset.closing = "1";
+  void (animate ? backdrop.unblur() : Promise.resolve())
+    .then(() => {
+      backdrop.clear();
+      return invoke("hide_overlay");
+    })
+    .catch((err) => void invoke("js_log", { msg: `hide_overlay failed: ${String(err)}` }))
+    .finally(() => { closing = false; });
+};
+void me.listen("overlay-hide", () => {
+  backdrop.clear();
+  document.body.dataset.mode = "hidden";
+  document.body.dataset.closing = "";
+});
+// Clicking the blurred app behind the guide closes the guide (like clicking outside a dialog).
+window.addEventListener("mousedown", (e) => {
+  if (document.body.dataset.mode !== "palette" || e.button !== 0) return;
+  const t = e.target as HTMLElement;
+  if (t.closest("#panel, .widget, #first-run")) return;
+  close();
+});
 $("close").addEventListener("click", close);
 const ctrlTap = new CtrlDoubleTap();
 window.addEventListener("keydown", (e) => {

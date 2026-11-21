@@ -1,4 +1,5 @@
 mod appkey;
+mod backdrop;
 mod chord;
 mod discovery;
 mod foreground;
@@ -96,6 +97,12 @@ async fn discover_app(hwnd: isize) -> discovery::Report {
     })
     .await
     .unwrap_or_default()
+}
+
+/// The blurred-background picture: u32 width, u32 height (little-endian), then BGRA pixels.
+#[tauri::command]
+fn get_backdrop(seq: u64) -> tauri::ipc::Response {
+    tauri::ipc::Response::new(backdrop::bytes(seq))
 }
 
 #[tauri::command]
@@ -207,7 +214,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress])
+        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

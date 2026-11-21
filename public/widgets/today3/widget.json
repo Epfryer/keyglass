@@ -7,5 +7,5 @@
   "description": "Three useful shortcuts for today.",
   "entry": "index.html",
   "permissions": ["active-app", "read-progress", "read-shortcuts"],
-  "size": { "w": 260, "h": 150 }
+  "size": { "w": 260, "h": 96 }
 }

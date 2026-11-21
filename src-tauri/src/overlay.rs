@@ -2,7 +2,7 @@
 //! and *owned* by whichever app window it is shown for: it sits above that app only, follows it
 //! when moved, goes behind other apps when you click away, and hides when that app minimizes or
 //! closes. Per-target UI state (which supported app a window belongs to) is kept here in Rust.
-use crate::{appkey, debug, foreground, livedisc, log};
+use crate::{appkey, backdrop, debug, foreground, livedisc, log};
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 use std::time::Duration;
@@ -14,7 +14,7 @@ use windows::Win32::Graphics::Dwm::{DwmGetWindowAttribute, DWMWA_EXTENDED_FRAME_
 use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
 use windows::Win32::UI::WindowsAndMessaging::{
-    BringWindowToTop, GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindow,
+    BringWindowToTop, GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible,
     SetForegroundWindow, SetWindowLongPtrW, ShowWindow, GWLP_HWNDPARENT, SW_HIDE, SW_SHOW, SW_SHOWNOACTIVATE,
 };
 
@@ -99,6 +99,33 @@ pub fn place_rect(target: Rect, work: Rect, want_w: i32, want_h: i32) -> Rect {
     Rect { left: x, top: y, right: x + w, bottom: y + h }
 }
 
+/// Stay-open guide: cover the whole visible part of the target (so its picture can be blurred
+/// behind the guide), but never smaller than the guide itself (grown centred, kept on screen).
+pub fn cover_rect(target: Rect, work: Rect, want_w: i32, want_h: i32) -> Rect {
+    let clip = Rect {
+        left: target.left.max(work.left),
+        top: target.top.max(work.top),
+        right: target.right.min(work.right),
+        bottom: target.bottom.min(work.bottom),
+    };
+    if clip.width() <= 0 || clip.height() <= 0 {
+        return place_rect(target, work, want_w, want_h);
+    }
+    let w = clip.width().max(want_w.min(work.width()));
+    let h = clip.height().max(want_h.min(work.height()));
+    let x = (clip.left + (clip.width() - w) / 2).clamp(work.left, work.right - w);
+    let y = (clip.top + (clip.height() - h) / 2).clamp(work.top, work.bottom - h);
+    Rect { left: x, top: y, right: x + w, bottom: y + h }
+}
+
+/// Where the overlay goes for this mode (physical pixels), or None while the target is gone.
+fn rect_for(w: &WebviewWindow, t: isize, mode: Mode) -> Option<Rect> {
+    let target = target_rect(t)?;
+    let work = work_area(t).unwrap_or(target);
+    let (want_w, want_h) = want_size(w.scale_factor().unwrap_or(1.0), work);
+    Some(if mode == Mode::Palette { cover_rect(target, work, want_w, want_h) } else { place_rect(target, work, want_w, want_h) })
+}
+
 /// The window's visible bounds (without the invisible resize border), or None while it is
 /// gone or minimized.
 fn target_rect(t: isize) -> Option<Rect> {
@@ -140,11 +167,10 @@ fn want_size(scale: f64, work: Rect) -> (i32, i32) {
     (w as i32, h as i32)
 }
 
-/// Size and centre the overlay over its target, inside that monitor's work area. Moving to a
-/// monitor with a different scale changes the window's scale factor, so re-check once after.
-fn place(w: &WebviewWindow, t: isize) {
-    let Some(target) = target_rect(t) else { return };
-    let work = work_area(t).unwrap_or(target);
+/// Size and centre the overlay over its target, inside that monitor's work area (peek: guide
+/// size; stay-open: the whole app window). Moving to a monitor with a different scale changes
+/// the window's scale factor, so re-check once after.
+fn place(w: &WebviewWindow, t: isize, mode: Mode) {
     let mut applied = f64::NAN;
     for _ in 0..2 {
         let scale = w.scale_factor().unwrap_or(1.0);
@@ -152,8 +178,7 @@ fn place(w: &WebviewWindow, t: isize) {
             break;
         }
         applied = scale;
-        let (want_w, want_h) = want_size(scale, work);
-        let r = place_rect(target, work, want_w, want_h);
+        let Some(r) = rect_for(w, t, mode) else { return };
         let _ = w.set_position(PhysicalPosition::new(r.left, r.top));
         let _ = w.set_size(PhysicalSize::new(r.width() as u32, r.height() as u32));
     }
@@ -236,6 +261,13 @@ pub fn show(app: &AppHandle, mode: Mode) {
 fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen: u64) {
     let name = app_id.as_deref().map(appkey::display_name);
     let Some(w) = ensure_window(app) else { return };
+    // Picture of the app for the blurred background. Take it while the guide is not on screen
+    // (a tap shows a peek first; the stay-open guide then reuses the peek's picture).
+    let shown = own_hwnd(&w).is_some_and(|h| unsafe { IsWindowVisible(h).as_bool() });
+    let snap = match (shown, backdrop::current_for(t)) {
+        (true, Some(seq)) => Some(seq),
+        _ => rect_for(&w, t, Mode::Palette).and_then(|r| backdrop::capture(t, r)),
+    };
     let (app2, w2) = (app.clone(), w.clone());
     // Show on the main thread, re-checking the generation there so a key release that
     // arrived while the window was being created can't leave a peek stuck on screen.
@@ -254,8 +286,8 @@ fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen
             }
         }
         let _ = app2.emit_to(LABEL, "target-changed", serde_json::json!({ "app": app_id, "name": name, "hwnd": t }));
-        let _ = app2.emit_to(LABEL, "overlay-show", serde_json::json!({ "mode": mode, "app": app_id, "name": name, "hwnd": t }));
-        place(&w2, t);
+        let _ = app2.emit_to(LABEL, "overlay-show", serde_json::json!({ "mode": mode, "app": app_id, "name": name, "hwnd": t, "backdrop": snap }));
+        place(&w2, t, mode);
         match mode {
             Mode::Peek => {
                 let _ = w2.set_ignore_cursor_events(true);
@@ -298,7 +330,7 @@ fn follow(app: &AppHandle, t: isize, my_gen: u64, w: &WebviewWindow) {
         // Minimized: the owned overlay hides with its app automatically; just wait.
         if let Some(r) = target_rect(t) {
             if last != Some(r) {
-                place(w, t);
+                place(w, t, o.mode);
                 last = Some(r);
             }
         }
@@ -384,7 +416,8 @@ pub fn state_for(label: &str) -> Option<serde_json::Value> {
     let o = current();
     let app = TARGETS.lock().unwrap().get(&o.target).map_or(o.app, |ui| ui.app.clone());
     let name = app.as_deref().map(appkey::display_name);
-    Some(serde_json::json!({ "mode": o.mode, "app": app, "name": name, "hwnd": o.target }))
+    let snap = backdrop::current_for(o.target);
+    Some(serde_json::json!({ "mode": o.mode, "app": app, "name": name, "hwnd": o.target, "backdrop": snap }))
 }
 
 #[cfg(test)]
@@ -414,6 +447,26 @@ mod tests {
     #[test]
     fn tiny_target_still_gets_full_size() {
         assert_eq!(place_rect(r(500, 500, 540, 520), WORK, 1100, 560), r(0, 230, 1100, 790));
+    }
+
+    #[test]
+    fn stay_open_covers_the_whole_app_window() {
+        assert_eq!(cover_rect(r(300, 200, 1500, 900), WORK, 1100, 560), r(300, 200, 1500, 900));
+    }
+
+    #[test]
+    fn stay_open_is_clipped_to_the_work_area() {
+        assert_eq!(cover_rect(r(-8, -8, 1928, 1048), WORK, 1100, 560), WORK);
+    }
+
+    #[test]
+    fn stay_open_over_a_small_app_is_still_guide_sized_and_centred() {
+        assert_eq!(cover_rect(r(700, 400, 1100, 700), WORK, 1100, 560), r(350, 270, 1450, 830));
+    }
+
+    #[test]
+    fn stay_open_off_screen_target_falls_back_to_guide_size() {
+        assert_eq!(cover_rect(r(3000, 0, 3500, 500), WORK, 1100, 560), place_rect(r(3000, 0, 3500, 500), WORK, 1100, 560));
     }
 
     #[test]
