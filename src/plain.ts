@@ -293,6 +293,35 @@ export interface Explained {
   known: boolean; // false = generic fallback text
 }
 
+/** One reviewed explanation as stored in packs/explain/<app>.json. */
+export interface ExplainDataEntry {
+  title: string | null;
+  plain: string | null;
+  topic: string | null;
+  steps: string[];
+  status: "rules" | "ai-unreviewed" | "reviewed" | "unknown";
+  unsure?: boolean;
+}
+
+/** A pack's explanation file: maps canonical command ids to explanations. */
+export interface ExplainData {
+  schema: number;
+  app: string;
+  generated: string;
+  entries: Record<string, ExplainDataEntry>;
+}
+
+/** Canonical key for a command: lowercased, leading macro marks stripped, spaces collapsed.
+ *  "_Zoom _Extents" -> "zoom extents", "*FILLET" -> "fillet", "-ACTSTOP" -> "actstop". */
+export function explainId(command: string): string {
+  return command
+    .split(/\s+/)
+    .map((w) => w.replace(/^[*_!'\-]+/, ""))
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
 /** Lowercased name text to match against: "_Zoom _Extents" -> "zoom extents". */
 function clean(t: string): string {
   return t.replace(/[*_'!^]/g, " ").replace(/(^|\s)-+/g, "$1");
@@ -351,4 +380,18 @@ export function explain(b: Binding): Explained {
     topic: "Other",
     known: false,
   };
+}
+
+/** Like explain(), but a reviewed data entry (packs/explain/<app>.json) wins when it has
+ *  a real explanation. Entries with plain=null or no entry at all fall back to the rules. */
+export function explainFromData(b: Binding, data?: ExplainData | null): Explained {
+  const entry = data?.entries?.[explainId(b.command)];
+  const plain = entry?.plain?.trim();
+  if (entry && plain) {
+    const base = explain(b);
+    const topic = (TOPICS as readonly string[]).includes(entry.topic ?? "") ? (entry.topic as Topic) : base.topic;
+    const title = entry.title?.trim() || base.title;
+    return { title, plain, topic, known: true };
+  }
+  return explain(b);
 }

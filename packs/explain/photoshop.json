@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "app": "photoshop",
+  "generated": "rules",
+  "entries": {
+    "100% zoom": {
+      "title": "100%",
+      "plain": "Shows the image at its true size, pixel for pixel.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "brush tools": {
+      "title": "Brush",
+      "plain": "Paints with a soft or hard brush.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "clone stamp tools": {
+      "title": "Clone",
+      "plain": "Copies pixels from one spot and paints them onto another.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "crop tools": {
+      "title": "Crop",
+      "plain": "Cuts away the edges you don't want.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "curves": {
+      "title": "Curves",
+      "plain": "Fine-tunes brightness and contrast by bending a line.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "cycle screen modes": {
+      "title": "Screen mode",
+      "plain": "Hides the toolbars so your work fills the screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "decrease brush size": {
+      "title": "Brush −",
+      "plain": "Makes the brush smaller.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "default colors": {
+      "title": "Default colors",
+      "plain": "Resets your two paint colors to black and white.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "deselect": {
+      "title": "Deselect",
+      "plain": "Lets go of everything you've picked.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "dodge / burn / sponge": {
+      "title": "Dodge",
+      "plain": "Brightens areas as you paint over them.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "eraser tools": {
+      "title": "Eraser",
+      "plain": "Rubs things out, like a pencil eraser.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "eyedropper tools": {
+      "title": "Eyedropper",
+      "plain": "Picks up a color from your image so you can paint with it.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "fit on screen": {
+      "title": "Fit",
+      "plain": "Fits the whole picture on your screen.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "free transform": {
+      "title": "Transform",
+      "plain": "Resize, turn or skew what you picked by dragging its handles.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "status": "rules"
+    },
+    "gradient / paint bucket": {
+      "title": "Gradient",
+      "plain": "Fills with a smooth blend from one color to another.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "group layers": {
+      "title": "Group",
+      "plain": "Bundles things together so they move as one.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "hand tool": {
+      "title": "Hand",
+      "plain": "Slides your view around without changing anything.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "healing brush tools": {
+      "title": "Healing",
+      "plain": "Paints with a soft or hard brush.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "history brush tools": {
+      "title": "History brush",
+      "plain": "Paints back an earlier version of the image.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "hue/saturation": {
+      "title": "Hue/Sat",
+      "plain": "Changes the colors and how strong they are.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "increase brush size": {
+      "title": "Brush +",
+      "plain": "Makes the brush bigger.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "status": "rules"
+    },
+    "inverse selection": {
+      "title": "Inverse sel",
+      "plain": "Swaps what's picked with what isn't.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "invert": {
+      "title": "Invert",
+      "plain": "Flips every color to its opposite, like a photo negative.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "lasso tools": {
+      "title": "Lasso",
+      "plain": "Picks an area by drawing around it freehand.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "layer via copy": {
+      "title": "Dup layer",
+      "plain": "Makes a copy of the current layer.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "levels": {
+      "title": "Levels",
+      "plain": "Adjusts brightness and contrast using the darkest and lightest points.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "marquee tools": {
+      "title": "Marquee",
+      "plain": "Picks a rectangle or oval area of the image.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "merge down": {
+      "title": "Merge down",
+      "plain": "Combines this layer with the one below it.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "move tool": {
+      "title": "Move",
+      "plain": "Picks things up and puts them somewhere else.",
+      "topic": "Moving & arranging",
+      "steps": [],
+      "status": "rules"
+    },
+    "new layer": {
+      "title": "New layer",
+      "plain": "Adds a new layer, like a fresh sheet of tracing paper on top.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "object/quick selection, magic wand": {
+      "title": "Select",
+      "plain": "Picks things so you can work with them.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "path / direct selection": {
+      "title": "Path select",
+      "plain": "Picks a drawn path so you can move or change it.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "pen tools": {
+      "title": "Pen",
+      "plain": "Draws precise paths and curves by placing points.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "quick mask": {
+      "title": "Quick mask",
+      "plain": "Paint over an area to pick it, then switch back to see it selected.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "rotate view": {
+      "title": "Rotate view",
+      "plain": "Turns the view around your model, like walking around it.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "save": {
+      "title": "Save",
+      "plain": "Saves your work so you don't lose it.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "save as": {
+      "title": "Save as",
+      "plain": "Saves a copy under a new name or in a new place.",
+      "topic": "Files & saving",
+      "steps": [],
+      "status": "rules"
+    },
+    "select all": {
+      "title": "Select all",
+      "plain": "Picks everything in the file at once.",
+      "topic": "Picking things",
+      "steps": [],
+      "status": "rules"
+    },
+    "shape tools": {
+      "title": "Shapes",
+      "plain": "Draws rectangles, circles and other shapes.",
+      "topic": "Drawing",
+      "steps": [],
+      "status": "rules"
+    },
+    "stamp visible": {
+      "title": "Stamp visible",
+      "plain": "Combines everything you see into one new layer, keeping the originals.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "status": "rules"
+    },
+    "swap colors": {
+      "title": "Swap colors",
+      "plain": "Swaps your two paint colors.",
+      "topic": "Color & light",
+      "steps": [],
+      "status": "rules"
+    },
+    "toggle last state": {
+      "title": "Toggle state",
+      "plain": "Flips between before and after your last change, so you can compare.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "type tools": {
+      "title": "Type",
+      "plain": "Adds words to your work.",
+      "topic": "Measuring & notes",
+      "steps": [],
+      "status": "rules"
+    },
+    "undo": {
+      "title": "Undo",
+      "plain": "Takes back your last action. Press again to go further back.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom in": {
+      "title": "Zoom in",
+      "plain": "Moves closer so you can see detail.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom out": {
+      "title": "Zoom out",
+      "plain": "Moves back so you can see more.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    },
+    "zoom tool": {
+      "title": "Zoom",
+      "plain": "Moves closer to or farther from your work.",
+      "topic": "Looking around",
+      "steps": [],
+      "status": "rules"
+    }
+  }
+}
