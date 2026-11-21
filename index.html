@@ -9,7 +9,7 @@
   <body data-mode="peek">
     <div id="panel">
       <header>
-        <h1 id="app-name">Loading…</h1>
+        <h1><button id="app-name" title="Show every shortcut">Loading…</button></h1>
         <span id="hint"></span>
         <button id="close" title="Close (Esc)" aria-label="Close">×</button>
       </header>
@@ -19,7 +19,12 @@
       <p id="detail"></p>
       <section id="palette">
         <input id="search" placeholder="What do you want to do? Try “save”, “zoom”, “copy”…" autocomplete="off" spellcheck="false" />
-        <ul id="results"></ul>
+        <div id="dropdown">
+          <div class="filter-row"><span class="filter-label">How</span><div id="how-filters"></div></div>
+          <div class="filter-row"><span class="filter-label">For</span><div id="topic-filters"></div></div>
+          <ul id="results"></ul>
+          <p id="summary"></p>
+        </div>
       </section>
     </div>
   </body>

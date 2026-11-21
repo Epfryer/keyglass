@@ -33,6 +33,7 @@ export function renderKeyboard(
       const heldColor = held.get(spec.id);
       const k = document.createElement("div");
       k.className = "key" + (b ? " bound" : heldColor ? " held" : " dim");
+      k.dataset.key = spec.id;
       k.style.left = `${spec.x * U}px`;
       k.style.top = `${spec.y * U}px`;
       k.style.width = `${spec.w * U - GAP}px`;

@@ -8,6 +8,8 @@ import {
 } from "./keys";
 import { renderKeyboard } from "./keyboard";
 import { setupPalette } from "./palette";
+import { layerOf, parseTrigger } from "./keys";
+import type { Row } from "./browse";
 
 type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
@@ -101,33 +103,71 @@ async function loadApp(app: string | null): Promise<void> {
   bindings = app ? await invoke<Binding[]>("get_bindings", { app }) : [];
   counts = layerCounts(bindings);
   layer = app ? pickLayer(app) : "none";
-  title.textContent = app ? `${APP_NAMES[app] ?? app} shortcuts` : "No supported app here";
+  title.textContent = app ? `${APP_NAMES[app] ?? app} shortcuts ▾` : "No supported app here";
+  palette.setBindings(bindings);
   render();
 }
 
-const palette = setupPalette(search, $("results"), () => activeApp ?? null);
+/** Picked from the list: show it on the keyboard (switch to its key group and flash the key). */
+function showOnKeyboard(r: Row): void {
+  const how = sentence(r.b).split(" → ")[0];
+  const say = () => (detail.textContent = `${how} → ${r.ex.title}. ${r.ex.plain}`);
+  say();
+  const p = r.b.kind === "shortcut" ? parseTrigger(r.b.trigger) : null;
+  if (!p) return;
+  const l = layerOf(p.mods);
+  if (l !== layer && counts.has(l)) {
+    layer = l;
+    render();
+    say();
+  }
+  const el = kb.querySelector<HTMLElement>(`[data-key="${CSS.escape(p.key)}"]`);
+  if (el) {
+    el.classList.remove("flash");
+    void el.offsetWidth; // restart the animation
+    el.classList.add("flash");
+    void invoke("js_log", { msg: `flash ${p.key} layer=${layer}` });
+  }
+}
+
+const palette = setupPalette(search, $("dropdown"), showOnKeyboard);
+title.addEventListener("mousedown", (e) => {
+  e.preventDefault();
+  if (document.body.dataset.mode !== "palette") return;
+  palette.toggle();
+  search.focus();
+});
 
 async function apply(s: OverlayState): Promise<void> {
   if (s.app !== activeApp) await loadApp(s.app);
   document.body.dataset.mode = s.mode;
   hint.textContent = HINTS[s.mode];
-  if (s.mode === "palette") {
-    search.value = "";
-    search.focus();
-    await palette.refresh();
-  }
+  palette.reset();
+  if (s.mode === "palette") search.focus();
   requestAnimationFrame(checkLayout);
 }
 
 // Self-check: the keyboard must fit in the window whenever it is meant to be shown.
 // Problems are logged (tests/rhino_check.py fails on them).
 function checkLayout(): void {
-  if (document.body.dataset.searching === "1") return;
-  const r = kb.getBoundingClientRect();
-  if (r.height === 0 || r.bottom > window.innerHeight + 1 || r.top < 0) {
-    void invoke("js_log", { msg: `layout: keyboard not fully visible (top ${Math.round(r.top)}, bottom ${Math.round(r.bottom)}, window ${window.innerHeight})` });
-  }
+  const check = (name: string, el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    if (r.height === 0 || r.bottom > window.innerHeight + 1 || r.top < 0) {
+      void invoke("js_log", { msg: `layout: ${name} not fully visible (top ${Math.round(r.top)}, bottom ${Math.round(r.bottom)}, window ${window.innerHeight})` });
+    }
+  };
+  check("keyboard", kb);
+  if (palette.isOpen()) check("list", $("dropdown"));
 }
+// Trace for tests/rhino_check.py: when the list opens, report what it shows and check it fits.
+new MutationObserver(() => {
+  if (palette.isOpen()) {
+    requestAnimationFrame(() => {
+      checkLayout();
+      void invoke("js_log", { msg: `dropdown open rows=${document.querySelectorAll("#results .row").length} filters=${document.querySelectorAll("#dropdown .filter").length}` });
+    });
+  }
+}).observe(document.body, { attributes: true, attributeFilter: ["data-dropdown"] });
 
 // Each overlay window belongs to one app window; Rust targets events at this window only.
 void me.listen<OverlayState>("overlay-show", (e) => void apply(e.payload));
@@ -138,7 +178,10 @@ const close = () =>
 $("close").addEventListener("click", close);
 const ctrlTap = new CtrlDoubleTap();
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") close();
+  if (e.key === "Escape") {
+    if (palette.isOpen()) palette.close(); // first Esc closes the list, second closes the guide
+    else close();
+  }
   if (e.key === "Control") {
     if (!e.repeat) ctrlTap.down(e.timeStamp);
   } else ctrlTap.other();
