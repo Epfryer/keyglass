@@ -1,0 +1,249 @@
+"""KeyGlass end-to-end test harness: drives the real release exe with synthetic keystrokes
+and checks window state from the outside (visibility, focus, position, ownership).
+Targets are two throwaway Tk windows, so the user's real apps are never touched.
+usage: python e2e.py            (expects keyglass.exe NOT running; starts it itself)
+"""
+import ctypes, ctypes.wintypes as W, subprocess, sys, time, os
+
+u32 = ctypes.WinDLL("user32", use_last_error=True)
+k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+EXE = r"C:\Users\epf20\dev\keyglass\target\release\keyglass.exe"
+LOG = os.path.join(os.environ["LOCALAPPDATA"], "Temp", "keyglass.log")
+
+VK_CONTROL, VK_SHIFT, VK_MENU, VK_ESC, VK_SLASH = 0x11, 0x10, 0x12, 0x1B, 0xBF
+KEYUP = 0x2
+GW_OWNER = 4
+results = []
+
+
+def check(name, ok, info=""):
+    results.append((name, ok))
+    print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  ({info})" if info else ""), flush=True)
+
+
+def key(vk, up=False):
+    u32.keybd_event(vk, 0, KEYUP if up else 0, 0)
+
+
+def tap(vk, hold=0.03):
+    key(vk); time.sleep(hold); key(vk, True)
+
+
+def chord_down():
+    key(VK_CONTROL); key(VK_SHIFT); time.sleep(0.03)
+
+
+def chord_up():
+    key(VK_SHIFT, True); key(VK_CONTROL, True); time.sleep(0.03)
+
+
+def peek_hold(seconds):
+    chord_down(); key(VK_SLASH); time.sleep(seconds); key(VK_SLASH, True); chord_up()
+
+
+def double_tap():
+    chord_down(); tap(VK_SLASH); time.sleep(0.08); tap(VK_SLASH); chord_up()
+
+
+def pids_of(name):
+    out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
+    return [int(l.split('","')[1]) for l in out.splitlines() if l.startswith('"')]
+
+
+def windows_of(pid, title=None):
+    found = []
+    @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    def cb(h, _):
+        p = W.DWORD(); u32.GetWindowThreadProcessId(h, ctypes.byref(p))
+        if p.value == pid:
+            buf = ctypes.create_unicode_buffer(256); u32.GetWindowTextW(h, buf, 256)
+            if title is None or buf.value == title:
+                found.append(h)
+        return True
+    u32.EnumWindows(cb, 0)
+    return found
+
+
+def find_title(title):
+    found = []
+    @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    def cb(h, _):
+        buf = ctypes.create_unicode_buffer(256); u32.GetWindowTextW(h, buf, 256)
+        if buf.value == title:
+            found.append(h)
+        return True
+    u32.EnumWindows(cb, 0)
+    return found[0] if found else None
+
+
+def overlays():
+    ps = pids_of("keyglass.exe")
+    return [h for p in ps for h in windows_of(p, "KeyGlass")] if ps else []
+
+
+def visible(h):
+    return bool(u32.IsWindowVisible(h)) and not u32.IsIconic(h)
+
+
+def visible_overlays():
+    return [h for h in overlays() if visible(h)]
+
+
+def rect(h):
+    r = W.RECT(); u32.GetWindowRect(h, ctypes.byref(r)); return r
+
+
+def center(h):
+    r = rect(h); return ((r.left + r.right) // 2, (r.top + r.bottom) // 2)
+
+
+def owner(h):
+    return u32.GetWindow(h, GW_OWNER)
+
+
+def fg():
+    return u32.GetForegroundWindow()
+
+
+def focus(h):
+    """Reliably bring a test window to the front (same trick KeyGlass uses)."""
+    fg_thread = u32.GetWindowThreadProcessId(fg(), None)
+    me = k32.GetCurrentThreadId()
+    u32.AttachThreadInput(me, fg_thread, True)
+    u32.ShowWindow(h, 9)  # SW_RESTORE
+    u32.BringWindowToTop(h); u32.SetForegroundWindow(h)
+    u32.AttachThreadInput(me, fg_thread, False)
+    time.sleep(0.3)
+
+
+def wait_for(pred, timeout=3.0):
+    end = time.time() + timeout
+    while time.time() < end:
+        v = pred()
+        if v:
+            return v
+        time.sleep(0.05)
+    return pred()
+
+
+TK = r'''
+import tkinter as tk, sys
+r = tk.Tk(); r.title(sys.argv[1]); r.geometry(sys.argv[2]); r.mainloop()
+'''
+
+
+def spawn_target(title, geom):
+    p = subprocess.Popen([sys.executable, "-c", TK, title, geom])
+    h = wait_for(lambda: find_title(title), 10)
+    return p, h
+
+
+def main():
+    if pids_of("keyglass.exe"):
+        print("keyglass.exe already running; stop it first"); sys.exit(2)
+    if os.path.exists(LOG):
+        os.remove(LOG)
+    kg = subprocess.Popen([EXE], env={**os.environ, "KEYGLASS_DEBUG": "1"}); time.sleep(2.5)
+    check("app starts and stays running", bool(pids_of("keyglass.exe")))
+
+    pa, A = spawn_target("KG-TEST-A", "900x700+100+100")
+    pb, B = spawn_target("KG-TEST-B", "900x700+900+250")
+    check("test windows created", bool(A and B))
+
+    # 1. Peek: shows while held, does not steal focus, hides on release.
+    focus(A)
+    chord_down(); key(VK_SLASH)
+    ov = wait_for(lambda: visible_overlays(), 3)
+    check("peek: overlay appears while held", bool(ov))
+    check("peek: target keeps keyboard focus", fg() == A, f"fg={fg()} A={A}")
+    key(VK_SLASH, True); chord_up()
+    check("peek: hides on release", wait_for(lambda: not visible_overlays(), 2))
+
+    # 2. Peek repeat (window already exists): fast and hides again.
+    focus(A); peek_hold(0.4)
+    check("peek again: hidden after release", wait_for(lambda: not visible_overlays(), 2))
+
+    # 3. Search: double-tap opens, takes focus, Esc closes, focus returns.
+    focus(A); time.sleep(0.5)  # clear double-tap window
+    double_tap()
+    ov = wait_for(lambda: visible_overlays(), 3)
+    check("search: opens on double-tap", bool(ov))
+    oa = ov[0] if ov else None
+    got = wait_for(lambda: oa and fg() == oa, 2)
+    check("search: overlay has keyboard focus", bool(got), f"fg={fg()} overlay={oa}")
+    if oa:
+        check("search: overlay is owned by its app (A)", owner(oa) == A, f"owner={owner(oa)} A={A}")
+        ca, co = center(A), center(oa)
+        check("search: centered over app A", abs(ca[0] - co[0]) < 6 and abs(ca[1] - co[1]) < 6, f"A={ca} ov={co}")
+    tap(VK_ESC)
+    check("search: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
+    check("search: focus returns to app A", wait_for(lambda: fg() == A, 2), f"fg={fg()}")
+
+    # 4. Follow: overlay follows A when A moves.
+    focus(A); time.sleep(0.5); double_tap()
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    u32.MoveWindow(A, 300, 200, 900, 700, True)
+    time.sleep(0.4)
+    if oa:
+        ca, co = center(A), center(oa)
+        check("follow: overlay moved with app A", abs(ca[0] - co[0]) < 6 and abs(ca[1] - co[1]) < 6, f"A={ca} ov={co}")
+
+    # 5. Pinned: click into B, A's overlay stays with A (does not jump to B).
+    focus(B); time.sleep(0.5)
+    if oa:
+        check("pinned: A's overlay still open after switching to B", visible(oa))
+        check("pinned: A's overlay still over A, not B", abs(center(A)[0] - center(oa)[0]) < 6, f"A={center(A)} ov={center(oa)} B={center(B)}")
+
+    # 6. Second app gets its own overlay.
+    double_tap()
+    ob = wait_for(lambda: [h for h in visible_overlays() if h != oa], 3)
+    check("second app: B gets its own overlay", bool(ob))
+    if ob:
+        ob = ob[0]
+        check("second app: B's overlay owned by B", owner(ob) == B, f"owner={owner(ob)} B={B}")
+        check("second app: B's overlay has focus", wait_for(lambda: fg() == ob, 2), f"fg={fg()}")
+        tap(VK_ESC)
+        check("second app: Esc closes B's overlay only", wait_for(lambda: not visible(ob), 2) and oa and visible(oa))
+
+    # 7. Double-tap again in A closes A's search (toggle).
+    focus(A); time.sleep(0.5)
+    # focus(A) while A's overlay open: KeyGlass windows are skipped, so the target is A.
+    double_tap()
+    check("toggle: double-tap closes A's search", wait_for(lambda: oa and not visible(oa), 2))
+
+    # 8. Minimize: overlay hides with its app.
+    focus(A); time.sleep(0.5); double_tap()
+    oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
+    u32.ShowWindow(A, 6)  # SW_MINIMIZE
+    check("minimize: overlay hidden with app", wait_for(lambda: not visible_overlays(), 2))
+    u32.ShowWindow(A, 9); time.sleep(0.5)
+    if oa and visible(oa):
+        tap(VK_ESC) if fg() == oa else None
+    focus(A)
+    for h in visible_overlays():
+        pass
+
+    # 9. Closing the app closes its overlay window (even if that overlay is hidden).
+    focus(A); time.sleep(0.5)
+    before = len(overlays())
+    pa.kill()
+    focus(B)  # any foreground change triggers cleanup
+    gone = wait_for(lambda: len(overlays()) < before, 3)
+    check("close app: its overlay window is destroyed", bool(gone), f"{before} -> {len(overlays())}")
+
+    # 10. Single instance.
+    subprocess.Popen([EXE]); time.sleep(2.5)
+    check("single instance: relaunch does not add a copy", len(pids_of("keyglass.exe")) == 1, str(pids_of("keyglass.exe")))
+    check("still alive after all tests", bool(pids_of("keyglass.exe")))
+
+    pb.kill()
+    log = open(LOG).read() if os.path.exists(LOG) else ""
+    check("log has no PANIC", "PANIC" not in log, log.strip()[-300:])
+    print("--- log ---\n" + log)
+    failed = [n for n, ok in results if not ok]
+    print(f"\n{len(results) - len(failed)}/{len(results)} passed")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

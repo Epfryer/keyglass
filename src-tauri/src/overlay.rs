@@ -1,7 +1,7 @@
 //! One overlay window per app window. Each overlay is *owned* by the app window it was
 //! opened over: it sits above that app only, follows it when moved, goes behind other apps
 //! when you click away, and is closed when that app window closes.
-use crate::{foreground, log};
+use crate::{debug, foreground, log};
 use keyglass_core::apps::AppId;
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
@@ -11,7 +11,7 @@ use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindow,
-    SetForegroundWindow, SetWindowLongPtrW, ShowWindow, GWLP_HWNDPARENT, SW_SHOW, SW_SHOWNOACTIVATE,
+    SetForegroundWindow, SetWindowLongPtrW, ShowWindow, GWLP_HWNDPARENT, SW_HIDE, SW_SHOW, SW_SHOWNOACTIVATE,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize)]
@@ -154,6 +154,7 @@ pub fn show(app: &AppHandle, mode: Mode) {
         o.mode = mode;
         o.generation += 1;
         my_gen = o.generation;
+        debug(&format!("show {mode:?} label={label} gen={my_gen} app={:?}", o.app));
     }
     // Window creation blocks on the main thread, so do it off the hotkey handler.
     let app = app.clone();
@@ -168,8 +169,10 @@ fn present(app: &AppHandle, label: &str, t: isize, mode: Mode, my_gen: u64) {
     let _ = app.run_on_main_thread(move || {
         let Some(o) = current(&label2) else { return };
         if o.generation != my_gen {
+            debug(&format!("present skipped {label2} (gen {my_gen} != {})", o.generation));
             return;
         }
+        debug(&format!("present {mode:?} {label2}"));
         let _ = app2.emit_to(label2.as_str(), "overlay-show", serde_json::json!({ "mode": mode, "app": o.app }));
         if let Some(r) = target_rect(t) {
             place(&w2, &r);
@@ -233,10 +236,18 @@ pub fn hide_label(app: &AppHandle, label: &str) {
         o.generation += 1;
         (was, o.target)
     };
+    debug(&format!("hide {label} was={was:?}"));
     if was == Mode::Hidden {
         return;
     }
     if let Some(w) = app.get_webview_window(label) {
+        // The window was shown with raw ShowWindow, so Tauri's own visibility flag still says
+        // "hidden" and `w.hide()` silently does nothing. Hide it the same raw way.
+        if let Some(h) = own_hwnd(&w) {
+            unsafe {
+                let _ = ShowWindow(h, SW_HIDE);
+            }
+        }
         let _ = w.hide();
     }
     let _ = app.emit_to(label, "overlay-hide", ());
@@ -244,6 +255,22 @@ pub fn hide_label(app: &AppHandle, label: &str) {
         unsafe {
             let _ = SetForegroundWindow(hwnd(target)); // give the keyboard back to that app
         }
+    }
+}
+
+/// Close overlays whose app window no longer exists. Called on every foreground change
+/// (event-driven, so it costs nothing at idle) and before every show.
+pub fn cleanup_dead(app: &AppHandle) {
+    let dead: Vec<String> = OVERLAYS
+        .lock()
+        .unwrap()
+        .iter()
+        .filter(|(_, o)| !target_alive(o.target))
+        .map(|(l, _)| l.clone())
+        .collect();
+    for l in dead {
+        debug(&format!("cleanup {l}"));
+        forget(app, &l);
     }
 }
 

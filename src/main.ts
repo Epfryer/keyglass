@@ -23,6 +23,10 @@ const HINTS: Record<Mode, string> = {
   palette: "Press Esc or × to close",
 };
 
+// Report frontend errors to %TEMP%\keyglass.log (release builds have no devtools).
+window.addEventListener("error", (e) => void invoke("js_log", { msg: `${e.message} @ ${e.filename}:${e.lineno}` }));
+window.addEventListener("unhandledrejection", (e) => void invoke("js_log", { msg: `unhandled: ${String(e.reason)}` }));
+
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const kb = $("keyboard");
 const title = $("app-name");
@@ -117,7 +121,8 @@ async function apply(s: OverlayState): Promise<void> {
 void me.listen<OverlayState>("overlay-show", (e) => void apply(e.payload));
 void invoke<OverlayState | null>("overlay_state").then((s) => s && apply(s));
 
-const close = () => void invoke("hide_overlay");
+const close = () =>
+  void invoke("hide_overlay").catch((err) => void invoke("js_log", { msg: `hide_overlay failed: ${String(err)}` }));
 $("close").addEventListener("click", close);
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") close();

@@ -10,8 +10,8 @@ use windows::Win32::System::Threading::{
 };
 use windows::Win32::UI::Accessibility::{SetWinEventHook, HWINEVENTHOOK};
 use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId, TranslateMessage,
-    EVENT_SYSTEM_FOREGROUND, MSG, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+    DispatchMessageW, GetAncestor, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId, TranslateMessage,
+    EVENT_SYSTEM_FOREGROUND, GA_ROOTOWNER, MSG, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
 };
 
 // The hook callback is a bare fn pointer, so it reaches the worker through a global channel.
@@ -19,7 +19,24 @@ static TX: OnceLock<mpsc::Sender<u32>> = OnceLock::new();
 /// Last foreground window that is not KeyGlass itself: the overlay renders over it.
 static TARGET: AtomicIsize = AtomicIsize::new(0);
 
+/// The app window the overlay should belong to: the window in front right now (asked
+/// directly, so a just-switched app is never missed), normalized to its top-level owner so
+/// a floating palette/dialog maps to the main app window. If KeyGlass itself is in front
+/// (search is focused), fall back to the last non-KeyGlass window.
 pub fn target_hwnd() -> Option<HWND> {
+    unsafe {
+        let fg = GetForegroundWindow();
+        if !fg.0.is_null() {
+            let mut pid = 0u32;
+            GetWindowThreadProcessId(fg, Some(&mut pid));
+            if pid != std::process::id() {
+                let root = GetAncestor(fg, GA_ROOTOWNER);
+                let h = if root.0.is_null() { fg } else { root };
+                TARGET.store(h.0 as isize, SeqCst);
+                return Some(h);
+            }
+        }
+    }
     match TARGET.load(SeqCst) {
         0 => None,
         h => Some(HWND(h as _)),
@@ -84,6 +101,7 @@ pub fn spawn(app: AppHandle) {
     std::thread::spawn(move || {
         let mut last: Option<Option<AppId>> = None;
         for pid in rx {
+            crate::overlay::cleanup_dead(&app);
             let current = exe_path(pid).as_deref().and_then(app_from_exe);
             if last == Some(current) {
                 continue;

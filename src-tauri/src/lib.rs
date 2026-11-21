@@ -1,5 +1,5 @@
 mod foreground;
-mod overlay;
+pub(crate) mod overlay;
 mod tray;
 
 use keyglass_core::{
@@ -58,6 +58,12 @@ fn hide_overlay(window: tauri::WebviewWindow) {
     overlay::hide_label(window.app_handle(), window.label());
 }
 
+/// Frontend errors and traces land in the same log file.
+#[tauri::command]
+fn js_log(msg: String) {
+    log(&format!("js: {msg}"));
+}
+
 #[tauri::command]
 fn overlay_state(window: tauri::WebviewWindow) -> Option<serde_json::Value> {
     overlay::state_for(window.label())
@@ -77,8 +83,18 @@ pub fn log(msg: &str) {
     }
 }
 
+/// Verbose trace, only when KEYGLASS_DEBUG=1 (used by tests/e2e.py).
+pub fn debug(msg: &str) {
+    static ON: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| std::env::var("KEYGLASS_DEBUG").is_ok_and(|v| v == "1"));
+    if *ON {
+        log(&format!("debug: {msg}"));
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // Release builds abort silently on panic; leave a trace for debugging.
+    std::panic::set_hook(Box::new(|info| log(&format!("PANIC: {info}"))));
     let peek = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Slash);
 
     tauri::Builder::default()
@@ -87,6 +103,7 @@ pub fn run() {
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(move |app, sc, ev| {
+                    debug(&format!("hotkey {:?}", ev.state()));
                     if sc == &peek {
                         match ev.state() {
                             ShortcutState::Pressed => {
@@ -123,7 +140,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state])
+        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }
