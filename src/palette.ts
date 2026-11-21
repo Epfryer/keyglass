@@ -1,13 +1,13 @@
 import { renderParts } from "./chips";
 import { layerColors, layerMods, PLAIN_COLOR, triggerParts, type Binding, type Part } from "./keys";
 import { browse, howCounts, topicCounts, toRows, type Filter, type How, type Row } from "./browse";
-import type { Topic } from "./plain";
+import type { Topic, ExplainData } from "./plain";
 
 const MAX_ROWS = 300;
 const TYPED_COLOR = "#ff7ab6";
 
 export interface Palette {
-  setBindings(b: Binding[]): void;
+  setBindings(b: Binding[], data?: ExplainData | null): void;
   open(): void;
   close(): void;
   toggle(): void;
@@ -56,13 +56,14 @@ function chip(label: Part[] | string, count: number, active: boolean, color: str
  * and every shortcut with a plain-English explanation. Opens when you click the search box,
  * click the title, start typing, or press the down arrow.
  */
-export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onPick: (r: Row) => void): Palette {
+export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onPick: (r: Row) => void, data?: ExplainData | null): Palette {
   const howEl = dropdown.querySelector<HTMLElement>("#how-filters")!;
   const topicEl = dropdown.querySelector<HTMLElement>("#topic-filters")!;
   const list = dropdown.querySelector<HTMLElement>("#results")!;
   const summary = dropdown.querySelector<HTMLElement>("#summary")!;
   let rows: Row[] = [];
   let shown: Row[] = [];
+  let currentData: ExplainData | null | undefined = data;
   let cursor = -1;
   const f: Filter = { how: "all", topic: "all", query: "" };
 
@@ -196,8 +197,9 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   });
 
   return {
-    setBindings(b) {
-      rows = toRows(b);
+    setBindings(b, nextData) {
+      currentData = nextData;
+      rows = toRows(b, currentData);
       if (isOpen()) render();
     },
     open,
