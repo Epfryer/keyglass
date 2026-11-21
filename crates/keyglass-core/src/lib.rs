@@ -1,3 +1,5 @@
+pub mod pack;
+
 #[cfg(test)]
 mod smoke {
     #[test]
