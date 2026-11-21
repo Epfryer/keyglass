@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "today3",
+  "name": "Today's 3 keys",
+  "version": "1.0.0",
+  "author": "D.EF",
+  "description": "Three useful shortcuts for today.",
+  "entry": "index.html",
+  "permissions": ["active-app", "read-progress", "read-shortcuts"],
+  "size": { "w": 260, "h": 150 }
+}

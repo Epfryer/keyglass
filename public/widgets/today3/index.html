@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today's 3 keys</title>
+<style>
+:root { color-scheme: dark; font-family: "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 10px; color: #f2f2f2; background: transparent; }
+.card { min-height: 130px; padding: 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; background: linear-gradient(135deg, rgba(35,39,52,.94), rgba(18,18,22,.92)); box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+h1 { margin: 0 0 9px; font-size: 15px; font-weight: 650; }
+#rows { display: grid; gap: 6px; }
+.row { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 11px; }
+.keys { display: flex; gap: 3px; flex: none; }
+kbd { padding: 2px 5px; border: 1px solid rgba(255,255,255,.25); border-bottom-width: 2px; border-radius: 4px; background: rgba(255,255,255,.12); font: 600 10px "Segoe UI",sans-serif; }
+.row:nth-child(3n+1) kbd:first-child { border-color: #4ea1ff; }
+.row:nth-child(3n+2) kbd:first-child { border-color: #3ccf7a; }
+.row:nth-child(3n) kbd:first-child { border-color: #ffb547; }
+.title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .84; }
+.empty { font-size: 11px; line-height: 1.35; opacity: .68; }
+</style>
+</head>
+<body>
+<main class="card"><h1>Today's 3 keys</h1><div id="rows" aria-live="polite"></div></main>
+<script>
+(() => {
+  let sequence = 0;
+  const pending = new Map();
+  const rows = document.getElementById('rows');
+  function call(name, args) {
+    return new Promise((resolve, reject) => {
+      const id = String(++sequence);
+      pending.set(id, { resolve, reject });
+      parent.postMessage({ kg: 1, id, call: name, ...(args === undefined ? {} : { args }) }, '*');
+    });
+  }
+  function render(shortcuts, today) {
+    const chosen = today.map((name) => shortcuts.find((item) => item.title === name || item.plain === name)).filter(Boolean).slice(0, 3);
+    const items = chosen.length ? chosen : shortcuts.slice(0, 3);
+    rows.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'Look something up in the guide and it will show up here.';
+      rows.append(empty);
+      return;
+    }
+    items.forEach((item) => {
+      const row = document.createElement('div'); row.className = 'row';
+      const keys = document.createElement('span'); keys.className = 'keys';
+      item.keys.split(/\s*\+\s*/).forEach((key) => { const k = document.createElement('kbd'); k.textContent = key; keys.append(k); });
+      const title = document.createElement('span'); title.className = 'title'; title.textContent = item.title;
+      row.append(keys, title); rows.append(row);
+    });
+  }
+  async function refresh() {
+    try { const [progress, shortcuts] = await Promise.all([call('progress'), call('shortcuts')]); render(shortcuts, progress.today); }
+    catch (_) { rows.replaceChildren(); }
+  }
+  window.addEventListener('message', (event) => {
+    const message = event.data;
+    if (!message || message.kg !== 1) return;
+    if (message.re && pending.has(message.re)) { const request = pending.get(message.re); pending.delete(message.re); message.ok ? request.resolve(message.value) : request.reject(message.error); }
+    if (message.event === 'app-changed' || message.event === 'progress-changed') refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
