@@ -146,6 +146,12 @@ pub fn show(app: &AppHandle, mode: Mode) {
                 force_focus(h);
             }
             let _ = w.set_focus(); // focus the webview so the search box receives keys
+            if let Some(h) = own_hwnd(&w) {
+                let ok = unsafe { GetForegroundWindow() } == h;
+                if !ok {
+                    crate::log("search opened but Windows did not give it keyboard focus");
+                }
+            }
             VISIBLE.store(PALETTE, SeqCst);
         }
     }

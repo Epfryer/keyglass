@@ -59,6 +59,8 @@ fn hide_overlay(app: tauri::AppHandle) {
 }
 
 /// Release builds have no console, so problems go to %TEMP%\keyglass.log.
+static LAST_PEEK_PRESS: Mutex<Option<std::time::Instant>> = Mutex::new(None);
+
 pub fn log(msg: &str) {
     use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new()
@@ -85,7 +87,20 @@ pub fn run() {
                 .with_handler(move |app, sc, ev| {
                     if sc == &peek {
                         match ev.state() {
-                            ShortcutState::Pressed => overlay::show(app, overlay::Mode::Peek),
+                            ShortcutState::Pressed => {
+                                // Double-tap the peek hotkey = open/close search. Needs no extra hotkey,
+                                // so it can't be blocked by another app (Ctrl+Alt+Space was taken).
+                                let now = std::time::Instant::now();
+                                let mut last = LAST_PEEK_PRESS.lock().unwrap();
+                                let double = last.is_some_and(|t| now.duration_since(t).as_millis() < 400);
+                                if double {
+                                    *last = None;
+                                    overlay::toggle_palette(app);
+                                } else {
+                                    *last = Some(now);
+                                    overlay::show(app, overlay::Mode::Peek);
+                                }
+                            }
                             ShortcutState::Released => {
                                 if overlay::is_peek() {
                                     overlay::hide(app) // never close an open palette on peek release
