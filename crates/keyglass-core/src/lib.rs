@@ -1,6 +1,8 @@
 pub mod apps;
 pub mod discover;
 pub mod gesture;
+pub mod keymatch;
+pub mod learn;
 pub mod pack;
 pub mod parsers;
 pub mod search;
