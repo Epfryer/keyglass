@@ -1,4 +1,4 @@
-use crate::{settings, AppState};
+use crate::settings;
 use tauri::{
     menu::{CheckMenuItem, Menu, MenuItem},
     tray::TrayIconBuilder,
@@ -44,7 +44,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
                 }
             }
             "rescan" => {
-                *app.state::<AppState>().library.lock().unwrap() = crate::build_library();
+                crate::rescan(app);
             }
             "quit" => app.exit(0),
             _ => {}

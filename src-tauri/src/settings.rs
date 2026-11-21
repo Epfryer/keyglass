@@ -52,11 +52,14 @@ static CURRENT: Mutex<Settings> = Mutex::new(Settings {
 // Read on every mouse move by the input worker, so keep them lock-free.
 static STAR_ON: AtomicBool = AtomicBool::new(true);
 static CTRL_ON: AtomicBool = AtomicBool::new(true);
+// Read on every key press by the keyboard hook.
+static TRACK_ON: AtomicBool = AtomicBool::new(false);
 
 fn publish(s: Settings) {
     *CURRENT.lock().unwrap() = s;
     STAR_ON.store(s.star_gesture, Relaxed);
     CTRL_ON.store(s.double_tap_ctrl, Relaxed);
+    TRACK_ON.store(s.track_usage, Relaxed);
 }
 
 /// Read the settings file once at startup.
@@ -76,6 +79,11 @@ pub fn star_enabled() -> bool {
 
 pub fn double_tap_enabled() -> bool {
     CTRL_ON.load(Relaxed)
+}
+
+/// Opt-in usage counting (off by default).
+pub fn track_usage_enabled() -> bool {
+    TRACK_ON.load(Relaxed)
 }
 
 /// Apply new settings immediately and persist them. A failed save is logged, never fatal.

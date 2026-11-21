@@ -1,59 +1,90 @@
+mod appkey;
+mod chord;
 mod discovery;
 mod foreground;
+mod funclib;
 mod input;
+mod learning;
+mod livedisc;
 pub(crate) mod overlay;
 pub(crate) mod settings;
 mod tray;
+mod usage;
 
-use keyglass_core::{
-    apps::AppId,
-    pack::{Binding, Pack},
-    search,
-    store::{self, Library},
-};
+use appkey::ActiveApp;
+use funclib::Library;
+use keyglass_core::{pack::Binding, search};
+use learning::{Learner, ProgressView};
 use std::sync::Mutex;
-use tauri::{Manager, State};
+use tauri::{Emitter, Manager, State};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
-
-const BUNDLED: [&str; 3] = [
-    include_str!("../../packs/autocad-default.json"),
-    include_str!("../../packs/rhino-default.json"),
-    include_str!("../../packs/photoshop-default.json"),
-];
 
 pub struct AppState {
     pub library: Mutex<Library>,
-    pub active: Mutex<Option<AppId>>,
+    pub active: Mutex<Option<ActiveApp>>,
 }
 
-pub fn build_library() -> Library {
-    let bundled: Vec<Pack> = BUNDLED
-        .iter()
-        .map(|s| Pack::from_json(s).expect("bundled pack is invalid (covered by tests)"))
-        .collect();
-    let (user, warnings) = match std::env::var_os("APPDATA") {
-        Some(p) => store::load_user_bindings(std::path::Path::new(&p)),
-        None => (Vec::new(), vec!["APPDATA not set".to_string()]),
+/// Point the usage matcher at the active app's shortcuts (a no-op cost unless tracking is on).
+pub fn refresh_usage(app: &tauri::AppHandle) {
+    let state = app.state::<AppState>();
+    let active = state.active.lock().unwrap().clone();
+    let known = match &active {
+        Some(a) => usage::known_chords(&state.library.lock().unwrap().shortcut_triggers(&a.key)),
+        None => Vec::new(),
     };
+    usage::set_context(active.map(|a| a.key), known);
+}
+
+/// Tray "Rescan shortcut files": re-read the user's own files, keep what was discovered.
+pub fn rescan(app: &tauri::AppHandle) {
+    let (user, warnings) = funclib::user_facts();
     for w in warnings {
         log(&w);
     }
-    Library::build(&bundled, &user)
+    app.state::<AppState>().library.lock().unwrap().replace_user(user);
+    refresh_usage(app);
+    let active = app.state::<AppState>().active.lock().unwrap().clone();
+    if let Some(a) = active {
+        let _ = app.emit_to(overlay::LABEL, "bindings-changed", serde_json::json!({ "app": a.key }));
+    }
 }
 
 #[tauri::command]
-fn get_active(state: State<'_, AppState>) -> Option<AppId> {
-    *state.active.lock().unwrap()
+fn get_active(state: State<'_, AppState>) -> Option<ActiveApp> {
+    state.active.lock().unwrap().clone()
 }
 
 #[tauri::command]
-fn get_bindings(app: AppId, state: State<'_, AppState>) -> Vec<Binding> {
-    state.library.lock().unwrap().bindings(app).to_vec()
+fn get_bindings(app: String, state: State<'_, AppState>) -> Vec<Binding> {
+    state.library.lock().unwrap().bindings(&app)
 }
 
 #[tauri::command]
-fn search_bindings(app: AppId, query: String, state: State<'_, AppState>) -> Vec<Binding> {
-    search::search(state.library.lock().unwrap().bindings(app), &query, 50)
+fn search_bindings(app: String, query: String, state: State<'_, AppState>) -> Vec<Binding> {
+    let bindings = state.library.lock().unwrap().bindings(&app);
+    search::search(&bindings, &query, 50)
+}
+
+/// The user looked a shortcut up in the guide.
+#[tauri::command]
+fn record_lookup(handle: tauri::AppHandle, app: String, keys: String, learner: State<'_, Learner>) {
+    learner.record_lookup(&app, &keys, learning::today());
+    learning::notify(&handle, &app);
+}
+
+#[tauri::command]
+fn mute_item(handle: tauri::AppHandle, app: String, keys: String, learner: State<'_, Learner>) {
+    learner.mute(&app, &keys);
+    learning::notify(&handle, &app);
+}
+
+#[tauri::command]
+fn get_progress(app: String, state: State<'_, AppState>, learner: State<'_, Learner>) -> ProgressView {
+    let (shortcuts, essentials) = {
+        let mut library = state.library.lock().unwrap();
+        (library.shortcut_triggers(&app), library.essential_triggers(&app))
+    };
+    learner.view(&app, learning::today(), &shortcuts, &essentials)
 }
 
 /// Shortcuts Windows exposes for a window (menus + UI Automation), cached per exe.
@@ -160,9 +191,10 @@ pub fn run() {
                 .build(),
         )
         .manage(AppState {
-            library: Mutex::new(build_library()),
+            library: Mutex::new(Library::load()),
             active: Mutex::new(None),
         })
+        .manage(Learner::new(learning::progress_path()))
         .setup(move |app| {
             // Open with: tap/hold Ctrl+Shift+/, double-tap Ctrl, or draw a star with the mouse.
             // (Ctrl+Shift+Space and Ctrl+Alt+Space are owned by other apps on Ethan's PC.)
@@ -175,7 +207,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings])
+        .invoke_handler(tauri::generate_handler![get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }
