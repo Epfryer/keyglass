@@ -241,14 +241,14 @@ pub fn hide_label(app: &AppHandle, label: &str) {
         return;
     }
     if let Some(w) = app.get_webview_window(label) {
-        // The window was shown with raw ShowWindow, so Tauri's own visibility flag still says
-        // "hidden" and `w.hide()` silently does nothing. Hide it the same raw way.
+        // Shown with raw ShowWindow, so hide the same raw way. Do NOT call `w.hide()`: it also
+        // switches the WebView2 surface invisible, and raw ShowWindow never switches it back,
+        // so every later open is an empty transparent window.
         if let Some(h) = own_hwnd(&w) {
             unsafe {
                 let _ = ShowWindow(h, SW_HIDE);
             }
         }
-        let _ = w.hide();
     }
     let _ = app.emit_to(label, "overlay-hide", ());
     if was == Mode::Palette {

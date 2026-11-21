@@ -124,6 +124,21 @@ def center(h):
     r = rect(h); return ((r.left + r.right) // 2, (r.top + r.bottom) // 2)
 
 
+gdi = ctypes.WinDLL("gdi32")
+
+
+def has_content(h, min_colors=6):
+    """True if the overlay actually draws something (not an empty/transparent window).
+    Samples a grid of screen pixels inside it and counts distinct colors."""
+    time.sleep(0.6)  # let it paint
+    r = rect(h); dc = u32.GetDC(0); colors = set()
+    for i in range(1, 25):
+        for j in range(1, 13):
+            colors.add(gdi.GetPixel(dc, r.left + (r.right - r.left) * i // 25, r.top + (r.bottom - r.top) * j // 13))
+    u32.ReleaseDC(0, dc)
+    return len(colors) >= min_colors
+
+
 def owner(h):
     return u32.GetWindow(h, GW_OWNER)
 
@@ -183,11 +198,15 @@ def main():
     ov = wait_for(lambda: visible_overlays(), 3)
     check("peek: overlay appears while held", bool(ov))
     check("peek: target keeps keyboard focus", fg() == A, f"fg={fg()} A={A}")
+    check("peek: guide is actually drawn (first open)", bool(ov) and has_content(ov[0]))
     key(VK_SLASH, True); chord_up()
     check("peek: hides on release", wait_for(lambda: not visible_overlays(), 2))
 
-    # 2. Peek repeat (window already exists): fast and hides again.
-    focus(A); peek_hold(0.4)
+    # 2. Peek repeat (window already exists): drawn again, hides again.
+    focus(A); chord_down(); key(VK_SLASH)
+    ov = wait_for(lambda: visible_overlays(), 3)
+    check("peek again: guide is drawn after a close", bool(ov) and has_content(ov[0]))
+    key(VK_SLASH, True); chord_up()
     check("peek again: hidden after release", wait_for(lambda: not visible_overlays(), 2))
 
     # 3. Search: double-tap opens, takes focus, Esc closes, focus returns.
@@ -243,6 +262,7 @@ def main():
     oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
     time.sleep(2.0)
     check("tap: guide STAYS open after letting go (2 s later)", bool(oa) and visible(oa))
+    check("tap: guide is drawn (after several closes)", bool(oa) and has_content(oa))
     double_tap()
     check("tap: tapping again closes it", wait_for(lambda: not visible_overlays(), 2))
 
@@ -253,6 +273,7 @@ def main():
     check("ctrl x2: guide has keyboard focus", wait_for(lambda: oa and fg() == oa, 2))
     time.sleep(1.5)
     check("ctrl x2: stays open", bool(oa) and visible(oa))
+    check("ctrl x2: guide is drawn", bool(oa) and has_content(oa))
     ctrl_double_tap()
     check("ctrl x2 again: closes it", wait_for(lambda: not visible_overlays(), 2))
 
@@ -278,6 +299,7 @@ def main():
     draw(star_pts(cx, cy, 180))
     oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
     check("star: drawing a star opens the guide", bool(oa))
+    check("star: guide is drawn", bool(oa) and has_content(oa))
     check("star: guide has keyboard focus", wait_for(lambda: oa and fg() == oa, 2))
     tap(VK_ESC)
     check("star: Esc closes it", wait_for(lambda: not visible_overlays(), 2))

@@ -41,3 +41,6 @@ body[data-searching="1"] #keyboard, body[data-searching="1"] #layers, body[data-
 
 kbd.chip { display: inline-block; font-family: "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; padding: 1px 7px; margin: 0 1px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); border-bottom-width: 2px; }
 kbd.chip.mod { background: var(--mc); border-color: var(--mc); color: #0b0b0e; }
+
+/* An empty search box shows the keyboard; the results list only appears once you type. */
+body:not([data-searching="1"]) #results { display: none; }

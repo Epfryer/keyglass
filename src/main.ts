@@ -116,6 +116,17 @@ async function apply(s: OverlayState): Promise<void> {
     search.focus();
     await palette.refresh();
   }
+  requestAnimationFrame(checkLayout);
+}
+
+// Self-check: the keyboard must fit in the window whenever it is meant to be shown.
+// Problems are logged (tests/rhino_check.py fails on them).
+function checkLayout(): void {
+  if (document.body.dataset.searching === "1") return;
+  const r = kb.getBoundingClientRect();
+  if (r.height === 0 || r.bottom > window.innerHeight + 1 || r.top < 0) {
+    void invoke("js_log", { msg: `layout: keyboard not fully visible (top ${Math.round(r.top)}, bottom ${Math.round(r.bottom)}, window ${window.innerHeight})` });
+  }
 }
 
 // Each overlay window belongs to one app window; Rust targets events at this window only.
