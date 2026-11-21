@@ -129,8 +129,9 @@ Benchmark script: `C:/Users/epf20/dev/keyglass-runner/bench/bench.py` (`gen <mod
 | openai/gpt-5-nano | 85.0 | 84.8% | 6 | 75 s | $0.45 |
 | google/gemini-3.1-flash-lite | 76.7 | 75.0% | 7 | 4 s | $0.24 |
 | mistralai/mistral-small-3.2 | 76.5 | 79.9% | 5 | 22 s | $0.07 |
+| qwen3.6-35b-a3b local (LM Studio, free) | 76.0 | 61.3% | 9.5 | 892 s | $0 |
 | qwen/qwen3.7-flash | 72.5 | 56.4% | 16 | 60 s | $0.10 |
 
 Lessons: with the doc in the prompt, cheap models match or beat Sonnet. Sonnet lost points for adding helpful-sounding
-facts the source doesn't state. The doc context matters more than the model size. Local Qwen 3.6 35B (LM Studio)
-was too slow for batches (over 7 min and not done), so local stays for small single-command edits.
+facts the source doesn't state. The doc context matters more than the model size. Local Qwen 3.6 35B (LM Studio) took 15 minutes and got about 9 of 34 wrong, so it isn't used for this job.
+The 34-command test set is frozen in `bench/testset.json`; score one new model with `gen <model>` then `judge <judge> --only <model>` for both judges.
