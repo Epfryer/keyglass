@@ -293,6 +293,7 @@ export interface Explained {
   known: boolean; // false = generic fallback text
   steps?: string[]; // what the app asks next, in order
   tip?: string; // one "good to know" line
+  editions?: string; // e.g. "AutoCAD (not LT)"
 }
 
 /** One reviewed explanation as stored in packs/explain/<app>.json. */
@@ -307,6 +308,7 @@ export interface ExplainDataEntry {
   kind?: string;
   source?: string | null;
   issue?: string;
+  editions?: string;
 }
 
 /** A pack's explanation file: maps canonical command ids to explanations. */
@@ -399,7 +401,8 @@ export function explainFromData(b: Binding, data?: ExplainData | null): Explaine
     const title = entry.title?.trim() || base.title;
     const steps = (entry.steps ?? []).map((s) => s.trim()).filter(Boolean);
     const tip = entry.tip?.trim() || undefined;
-    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}) };
+    const editions = entry.editions?.trim() || undefined;
+    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}) };
   }
   return explain(b);
 }
@@ -409,5 +412,6 @@ export function moreLines(ex: Explained): string[] {
   const out: string[] = [];
   if (ex.steps?.length) out.push(`Then: ${ex.steps.map((x) => x.replace(/\.$/, "")).join(" → ")}`);
   if (ex.tip) out.push(`Tip: ${ex.tip}`);
+  if (ex.editions && /not LT/i.test(ex.editions)) out.push("Only in full AutoCAD, not AutoCAD LT.");
   return out;
 }

@@ -1,261 +1,468 @@
-# AutoCAD LT explanations - review list
+# AutoCAD explanations - review list
 
-Rewritten by Sonnet 5.5 from Autodesk's official help pages (and AutoCAD LT 2027's own tooltips where there's no page), then checked by Hermes. Cost $0.15.
-Tick **Approve** (or write a correction under it). Approved items become `reviewed` and are never overwritten.
+363 AutoCAD commands, written from Autodesk's official help pages by GPT-5.6 Luna (a few by Sonnet 5.5) and fact-checked against each page by Claude Haiku 5.5: 333 passed, 16 flagged. Total model cost about $0.32.
+Tick **Approve** (or write a correction under it). Approved items become `reviewed` and are never overwritten. Re-run: `python tools/doc_author.py --app autocad`.
 
-## Needs a look (22) - each has a note under Check
-
-### APPSTORE (your alias: -) - Open the Autodesk App Store
-- **Says:** Opens the Autodesk App Store website, where you can browse and download free or paid add-ons that extend the program.
-- **Then:** Your web browser opens the App Store site. → Browse or search for an add-on. → Download it from the website.
-- **Tip:** This command used to be called EXCHANGE.
-- **Kind / topic:** command / Panels & help · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-51D7FD80-6761-44CA-99B1-61EC5F5F8218.htm))
-- **Check:** doc is the general AutoCAD 2026 page, not an LT page; confirm it works in LT 2027
-- [ ] Approve
-
-### BASE (your alias: BA) - Set the drawing's insertion point
-- **Says:** Sets the point that is used to anchor this drawing when you insert it into another drawing or attach it as a reference.
-- **Then:** Click a point in the drawing, or type its coordinates.
-- **Tip:** The point is saved as coordinates in the current UCS (your current drawing grid).
-- **Kind / topic:** command / Files & saving · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C44D8156-1A45-43A4-B0DC-65DB48371381.htm))
-- **Check:** doc does not list the prompt text; the step is inferred from the description
-- [ ] Approve
+## 1. Needs a look (16)
+Each has a note under **Check**.
 
 ### BLIPMODE (your alias: BM) - Click marks (not in AutoCAD LT)
 - **Says:** Used to show tiny + marks where you click. AutoCAD LT no longer has this command, so typing it does nothing.
 - **Tip:** Seeing stray + marks anyway? Zoom in or out once and they disappear.
-- **Kind / topic:** obsolete / Drawing helpers · **Based on:** docs ([source](https://help.autodesk.com.s3.amazonaws.com/sfdcarticles/Unable-to-use-the-blipmode-command-in-AutoCAD-LT))
+- **Kind / topic:** obsolete / Drawing helpers · AutoCAD (not LT) · [source](https://help.autodesk.com.s3.amazonaws.com/sfdcarticles/Unable-to-use-the-blipmode-command-in-AutoCAD-LT)
 - **Check:** Autodesk support: LT answers 'Unknown command BLIPMODE'. Your acadlt.pgp alias BM points to it; consider removing the alias.
 - [ ] Approve
 
-### CUILOAD (your alias: MENULOAD) - Load a customization file
-- **Says:** Opens a window where you can find and load a CUIx file, which adds custom menus, toolbars and settings.
-- **Then:** The Load/Unload Customizations window opens. → Find your CUIx file and load it.
-- **Tip:** If FILEDIA is 0, you type the file's path at the command line instead of using a window.
-- **Kind / topic:** command / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-B5969D87-7FE8-47B4-A02F-38E7897A6CB4.htm))
-- **Check:** alias MENULOAD in pgp; doc says old MNS/MNU/CUI files were replaced by CUIx
-- [ ] Approve
-
-### CUIUNLOAD (your alias: MENUUNLOAD) - Unload a customization file
-- **Says:** Opens a window where you can unload a CUIx file so its custom menus and toolbars are removed.
-- **Then:** The Load/Unload Customizations window opens. → Select the loaded file and unload it.
-- **Tip:** It opens the same window as CUILOAD; only the typed prompts differ when FILEDIA is 0.
-- **Kind / topic:** command / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-23680536-A347-424E-A583-A9EA40EC9503.htm))
-- **Check:** alias MENUUNLOAD in pgp
-- [ ] Approve
-
-### ETRANSMIT (your alias: -) - Package files to send
-- **Says:** Bundles drawings together with the files they depend on, like references and fonts, into one package ready to send by internet.
-- **Then:** The Create Transmittal window opens. → Choose the drawing files to include. → Create the package.
-- **Tip:** Related files such as xrefs and fonts are added automatically. Type -ETRANSMIT for the command-line version.
-- **Kind / topic:** command / Files & saving · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-413A58AD-C86F-432F-A4AC-A2737237001A.htm))
-- **Check:** doc gives no step-by-step prompts for the dialog; steps are general
+### CONSTRAINTBAR (your alias: CBAR) - Show constraint bars
+- **Says:** Show, hide, or reset geometric constraint bars on selected objects.
+- **Then:** Select objects with constraint bars. → Choose Show, Hide, or Reset. → Show or hide bars, or reset all bars to their default locations.
+- **Tip:** Hover over an icon or constrained object to highlight related geometry or constraint icons.
+- **Kind / topic:** command / Drawing helpers · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-078525BD-6684-4709-9FB1-E128AFCAB983.htm)
+- **Check:** Checker: Reset applies to all constrained objects, not only selected ones; plain text says 'on selected objects'.
 - [ ] Approve
 
 ### GEOMETRYCLEANUPCLOSE (your alias: GCCLOSE) - Close the Geometry Cleanup panel
 - **Says:** Closes the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps fix them.
 - **Tip:** The same panel is opened by the matching open command (GCOPEN).
-- **Kind / topic:** panel / Panels & help · **Based on:** tooltip (AutoCAD LT 2027 program tooltip)
+- **Kind / topic:** panel / Panels & help · AutoCAD LT 2027 program tooltip
 - **Check:** old draft was wrong: this closes the palette, it does not close gaps. Alias GCCLOSE per user pgp.
 - [ ] Approve
 
 ### GEOMETRYCLEANUPOPEN (your alias: GCOPEN) - Open the Geometry Cleanup panel
 - **Says:** Opens the Geometry Cleanup panel, a tool that scans your drawing for common geometry errors and helps you fix them.
 - **Tip:** Use the matching close command (GCCLOSE) to hide the panel again.
-- **Kind / topic:** panel / Panels & help · **Based on:** tooltip (AutoCAD LT 2027 program tooltip)
+- **Kind / topic:** panel / Panels & help · AutoCAD LT 2027 program tooltip
 - **Check:** old draft was wrong: this opens the palette, it does not break geometry. Alias GCOPEN per user pgp.
 - [ ] Approve
 
 ### GEOMETRYERRORREVIEWCLOSE (your alias: GCRCLOSE) - Close the geometry error review
 - **Says:** Closes the review window that lists geometry errors found by Geometry Cleanup in your drawing.
-- **Kind / topic:** panel / Panels & help · **Based on:** guess
+- **Kind / topic:** panel / Panels & help
 - **Check:** no official page; inferred from the name and the Geometry Cleanup feature. Old draft said '3D shapes', which is unconfirmed. Alias GCRCLOSE.
 - [ ] Approve
 
-### HELIX (your alias: -) - Draw a spiral or spring
-- **Says:** Draws a flat spiral or a 3D spring shape, handy as a path for making springs, threads, or round stairs.
-- **Then:** Click the center of the base → Type the base radius and press Enter → Type the top radius, or press Enter to keep the same → Type the height and press Enter
-- **Tip:** Defaults to 3 turns, with a maximum of 500. Options let you set turns, turn height, and twist direction.
-- **Kind / topic:** command / Drawing · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C6FE985E-8978-4D11-8490-D81CFB323CDD.htm))
+### HELIX (your alias: -) - Create a spiral or spring
+- **Says:** Creates a 2D spiral or 3D spring that can be used as a sweep path for springs, threads, and circular stairways.
+- **Then:** Specify the center point of the base. → Set the base and top radius or diameter, then set the height or axis endpoint. → Set the number of turns or the height of one turn. → Choose clockwise or counterclockwise twisting.
+- **Tip:** The initial default number of turns is three, and it cannot exceed 500.
+- **Kind / topic:** command / Drawing · AutoCAD (not LT)? · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C6FE985E-8978-4D11-8490-D81CFB323CDD.htm)
 - **Check:** AutoCAD LT help has no HELIX page (doc is from full AutoCAD). Type HELIX once in LT 2027 to confirm it exists.
 - [ ] Approve
 
-### LIMITS (your alias: LM) - Set the drawing boundary
-- **Says:** Sets an invisible rectangle that can limit where the grid shows and where you can click or type points.
-- **Then:** Enter the lower-left corner → Enter the upper-right corner → Or type On or Off to turn limits checking on or off
-- **Tip:** With limits checking on, you can't pick points outside the boundary, though parts of objects like circles can still extend past it.
-- **Kind / topic:** command / Drawing helpers · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6CF82FC7-E1BC-4A8C-A23D-4396E3D99632.htm))
-- **Check:** alias LM per user pgp
+### MTPROP (your alias: MTEDIT) - Edit multiline text
+- **Says:** Edits the content or formatting of a selected multiline text object.
+- **Then:** Select the multiline text object. → Modify its content or formatting in the displayed editor.
+- **Tip:** The command displays either the ribbon text tab or the in-place editor.
+- **Kind / topic:** command / Measuring & notes · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-435E2E51-D38D-4717-91F2-8229F32676B6.htm)
+- **Check:** No MTPROP page exists; text is from the MTEDIT page (your pgp maps MTEDIT to MTPROP). Type MTPROP once in LT to confirm.
 - [ ] Approve
 
-### MASSPROP (your alias: -) - Measure area and mass properties
-- **Says:** Calculates measurements like area, perimeter, and center point for flat regions, or volume and mass for 3D solids.
-- **Then:** Select the 2D regions or 3D solids → Read the results shown in the text window
-- **Tip:** It only works on regions and 3D solids, not ordinary lines. For solids, density is always treated as 1.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-CAA51229-293E-4A0C-BFF3-93226252CF13.htm))
-- **Check:** doc text was truncated; solid properties like volume are not fully confirmed from the supplied text
+### OFFSET (your alias: O, OF) - Offset an object
+- **Says:** Create parallel or concentric objects at a distance or through a point for drawing repeated shapes.
+- **Then:** Choose an offset distance or Through. → Select the object to offset. → Specify the side or through point. → Press Enter to exit, or choose Multiple, Undo, Erase, or Layer.
+- **Tip:** For polylines with corners, specify the through point near a line segment’s midpoint.
+- **Kind / topic:** command / Changing shapes · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C0E4246D-C420-42BD-A6FC-8B1852EFD005.htm)
+- **Check:** Checker: Step 'Specify the side or through point' adds a 'side' prompt not described in the source.
 - [ ] Approve
 
-### MEASUREMENT (your alias: -) - Switch imperial or metric patterns
-- **Says:** Chooses whether the drawing uses imperial or metric hatch patterns (fill designs) and linetype files (dashed and dotted line styles).
-- **Then:** Type 0 to use the imperial pattern and linetype files → Type 1 to use the metric pattern and linetype files
-- **Tip:** It starts at 0 or 1 depending on your template, and it is saved with the drawing. It does not change your drawing units.
-- **Kind / topic:** setting / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-1D074C55-0B63-482E-8A37-A52AC0C7C8FE.htm))
-- **Check:** Old draft was wrong: it said inches or millimeters, but the variable only picks hatch pattern and linetype files.
+### ORTHO (your alias: OR) - Lock horizontal movement
+- **Says:** Constrain cursor movement to horizontal or vertical directions when specifying points.
+- **Then:** Use Ortho while specifying an angle or distance with two points. → Move the cursor horizontally or vertically relative to the UCS.
+- **Tip:** In a 3D view, movement can also follow the UCS Z axis.
+- **Kind / topic:** command / Drawing helpers · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-128AC5D7-72B0-498F-958D-7F619A73EC5F.htm)
+- **Check:** Checker: Title 'Lock horizontal movement' omits vertical; source constrains movement to horizontal or vertical.
 - [ ] Approve
 
-### MTPROP (your alias: MTEDIT) - Edit a text note
-- **Says:** Lets you change the wording or formatting of an existing multiline text note (several lines of text in one block).
-- **Then:** Select the multiline text you want to change → Edit it in the ribbon tab or in-place text editor that appears → Close the editor to apply your changes
-- **Tip:** Depending on your setup, you get either the multiline text tab on the ribbon or the in-place text editor.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-435E2E51-D38D-4717-91F2-8229F32676B6.htm))
-- **Check:** The context is the MTEDIT page, found by searching for MTPROP. There is no official MTPROP page, so please check what MTPROP does. Old draft (a properties dialog) was unsupported.
-- [ ] Approve
-
-### PKFSTGROUP (your alias: -) - Open the group manager
-- **Says:** Opens the old Group Manager, where you combine drawing objects into groups so you can work on them as one unit.
-- **Then:** Click Create Group and type a name → Select the objects to put in the group → Use the Selectable light bulb to choose whether clicking one object picks the whole group
-- **Tip:** Group names can be up to 31 characters and can't contain spaces.
-- **Kind / topic:** panel / Layers & groups · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-95862325-4BC5-4984-9CF6-C6A9F030ADB5.htm))
-- **Check:** Old draft was wrong: this is a command that opens the legacy Group Manager, not a 0/1 setting.
+### POINTLIGHT (your alias: -) - Create a point light
+- **Says:** Creates a light that radiates in every direction from its location for general lighting effects.
+- **Then:** Specify the light's location and name. → Set its intensity, status, and color. → Choose shadow and attenuation options, then exit.
+- **Tip:** The Shadow option is maintained for scripting and backwards compatibility.
+- **Kind / topic:** command / Color & light · AutoCAD (not LT) · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C685641B-3565-40CC-AAC5-E0578EF9F814.htm)
 - [ ] Approve
 
 ### PUSHTOFORMAOPEN (your alias: P2F) - Open the Forma upload panel
 - **Says:** Opens a panel for uploading your drawing's layouts as PDFs to Forma Data Management, a cloud storage service.
 - **Then:** All layouts are ticked by default, so untick the ones you don't want → Edit the PDF file names if needed → Click Select Folder, then choose a project and folder → Click OK to create and upload the PDFs
 - **Tip:** Uploads run in the background, so the PDFs may not show up in the cloud right away.
-- **Kind / topic:** panel / Files & saving · **Based on:** tooltip (AutoCAD LT 2027 program tooltip)
+- **Kind / topic:** panel / Files & saving · AutoCAD LT 2027 program tooltip
 - **Check:** Steps come from the older Autodesk Docs page (PUSHTODOCSOPEN), and the Forma wording may differ. Old draft wrongly said it sends the model.
 - [ ] Approve
 
-### REINIT (your alias: RI) - Reload device and settings files
-- **Says:** Reloads the digitizer (a pen-and-tablet input device), its port, and the program parameters file.
-- **Then:** Type REINIT and press Enter → In the Re-initialization dialog, choose what to reload → Click OK
-- **Tip:** Mostly useful for digitizer users. The dialog is where you pick what to reload.
-- **Kind / topic:** command / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-F68C58E5-9C43-447B-85F0-3918CC346DA0.htm))
-- **Check:** Old draft was wrong: it mentioned plotters and display, but the doc only lists the digitizer, its port and the program parameters file.
+### TRIM (your alias: TR) - Trim objects
+- **Says:** Cuts objects at other objects’ edges so your drawing fits together cleanly.
+- **Then:** Select cutting edges, then press Enter; or press Enter to use all objects as boundaries. → Select objects to trim. → Shift-select objects to extend them instead. → Press Enter when finished.
+- **Tip:** The TRIMEXTENDMODE setting controls whether Quick or Standard behavior is used by default.
+- **Kind / topic:** command / Changing shapes · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-B1A185EF-07C6-4C53-A76F-05ADE11F5C32.htm)
+- **Check:** Checker: Source does not say to press Enter to finish trimming; that step is unsupported.
 - [ ] Approve
 
-### REVCLOUD (your alias: RC) - Draw a revision cloud
-- **Says:** Draws a bumpy cloud outline around parts of a drawing that are being reviewed or changed, so they stand out.
-- **Then:** Pick one corner, then the opposite corner, for a rectangular cloud. → Or choose Polygonal or Freehand to draw a different shape. → Or choose Object to turn a circle or closed polyline into a cloud. → Use Modify to redraw part of an existing cloud.
-- **Tip:** The first cloud in a drawing sets its arc size from your current view. Use Arc Length to change it.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-7BC6D4B1-5279-4B5F-90E0-AC87DA861E78.htm))
-- **Check:** Old draft steps ('Press Enter to close it') were not in the doc and were replaced with the real options.
+### UNION (your alias: UNI) - Combine regions
+- **Says:** Combines two or more 2D regions into one composite region.
+- **Then:** Select the regions to combine. → Press Enter to finish selecting.
+- **Tip:** Regions combine only with other regions on the same plane.
+- **Kind / topic:** command / Changing shapes · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-3A25DAF8-96B7-4469-A305-AFE2E193C4B2.htm)
+- **Check:** Checker: Source does not say to press Enter to finish selecting regions.
 - [ ] Approve
 
-### REVDATE (your alias: RD, REV) - Stamp the date and user
-- **Says:** Adds a small stamp showing your user name, the current date and time, and the drawing name, or refreshes an existing stamp.
-- **Then:** Type REVDATE and press Enter. → A stamp block is inserted, or the existing one is updated.
-- **Tip:** You can explode the stamp and move its contents elsewhere, such as into a title block.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-DFBFDA70-BCAA-45E7-BA28-26F8F6344708.htm))
-- **Check:** Old draft was wrong: the doc describes no picking or typing of a date. The stamp uses the current time and user.
+### VPLAYER (your alias: VL) - Set viewport layer visibility
+- **Says:** Sets layer visibility and other layer properties separately inside viewports.
+- **Then:** Choose a layer property, such as Freeze, Thaw, or Transparency. → Choose All, Select, Current, or Except Current. → Select the layers or viewports when prompted.
+- **Tip:** In the Model layout, only Newfrz and Vpvisdflt are available.
+- **Kind / topic:** command / Layers & groups · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm)
+- **Check:** Checker: Source does not say to select layers at the prompt; Select applies only to viewports.
 - [ ] Approve
 
-### SPLINEDIT (your alias: SPE) - Edit a smooth curve
-- **Says:** Changes an existing smooth curve (spline), for example by closing it, joining it to other curves, or adjusting its points.
-- **Then:** Pick the spline you want to change. → Choose an option such as Close/Open, Join, or Fit Data. → Follow the prompts for that option. → Press Enter to finish.
-- **Tip:** Switching from control vertices to fit points makes the curve degree 3, so a higher-degree curve may change shape.
-- **Kind / topic:** command / Changing shapes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-5530922C-6828-48B1-804C-EDD9053535BD.htm))
-- **Check:** Doc text was cut off, so not every sub-option is covered.
+### WMFOUT (your alias: WO) - Save objects as a WMF
+- **Says:** Saves objects to a Windows metafile for use outside the drawing.
+- **Then:** Name the file in the Create WMF window and save. → Select the objects to include, then press Enter.
+- **Kind / topic:** command / Files & saving · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6B7ECC84-F2D5-402C-8719-E8FE2171AE96.htm)
+- **Check:** The doc doesn't mention picking objects; that step is from how WMFOUT normally behaves. Confirm once in LT.
 - [ ] Approve
 
-### VPLAYER (your alias: VL) - Hide layers in one view
-- **Says:** Freezes or thaws layers in selected layout viewports, so you can hide things in one view without affecting the others.
-- **Then:** Choose an option such as Freeze or Thaw. → Type the layer names. → Choose which viewports it applies to: All, Select, Current, or Except Current.
-- **Tip:** On the Model tab only Newfrz and Vpvisdflt work. Newfrz makes new layers frozen in all viewports.
-- **Kind / topic:** command / Layers & groups · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm))
-- **Check:** Old draft mentioned On/Off, which the doc does not list. Replaced with Freeze/Thaw and the other real options.
+### ZOOM (your alias: Z) - Change view magnification
+- **Says:** Changes how large the current view appears without changing the actual size of drawing objects.
+- **Then:** Choose a zoom option, such as Window, Extents, Previous, or Object. → Follow the option’s prompts, such as selecting corners, objects, or a scale. → Press Enter or Esc to exit interactive zooming.
+- **Tip:** The Previous option can restore up to 10 previous views.
+- **Kind / topic:** command / Looking around · AutoCAD and AutoCAD LT · [source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-66E7DB72-B2A7-4166-9970-9E19CC06F739.htm)
+- **Check:** The prompts depend on the zoom option selected; perspective views display 3DZOOM prompts.
 - [ ] Approve
 
-### WMFOUT (your alias: WO) - Save as a WMF picture
-- **Says:** Saves objects from your drawing into a Windows Metafile (WMF, a Windows picture file) that other programs can open.
-- **Then:** Type WMFOUT and press Enter. → Name the file in the Create WMF window and save. → Select the objects to include, then press Enter.
-- **Kind / topic:** command / Files & saving · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6B7ECC84-F2D5-402C-8719-E8FE2171AE96.htm))
-- **Check:** The doc is very short and does not mention choosing objects; the prompt for that is likely but unconfirmed.
-- [ ] Approve
+## 2. Passed the fact-check (333)
+Skim these. Anything off is more likely jargon than a wrong fact.
 
-## Checked against the docs, no issues found (12)
+- [ ] **3DALIGN** (-) - Align objects in 3D: Align selected objects with other objects by moving and rotating them in 2D or 3D. *(full AutoCAD only)*
+- [ ] **3DARRAY** (-) - Create a 3D array: Creates repeated objects in rectangular rows, columns, and levels, or around a rotation axis. *(full AutoCAD only)*
+- [ ] **3DFACE** (-) - Create a 3D face: Creates a three-sided or four-sided surface in 3D space for building larger 3D surfaces. *(full AutoCAD only)*
+- [ ] **3DMOVE** (-) - Move 3D objects: Displays a gizmo for moving selected 3D objects freely or along a chosen axis or plane. *(full AutoCAD only)*
+- [ ] **3DORBIT** (-) - Orbit the 3D view: Provides interactive 3D viewing with the mouse so you can look around a model without editing objects. *(full AutoCAD only)*
+- [ ] **3DOSMODE TOGGLE** (-) - Set 3D object snaps: Sets which 3D object snaps run, helping you locate exact points on 3D objects. *(full AutoCAD only)*
+- [ ] **3DPOLY** (3P) - Draw a 3D polyline: Creates one connected object made from straight line segments that can use points in different planes.
+- [ ] **3DPRINT** (-) - Prepare a 3D print: Sets 3D plot options and prepares selected objects for 3D printing. *(full AutoCAD only)*
+- [ ] **3DROTATE** (-) - Rotate 3D objects: Displays a gizmo for revolving selected 3D objects around a chosen base point and axis. *(full AutoCAD only)*
+- [ ] **3DSCALE** (-) - Resize objects in 3D: Resize selected 3D objects along an axis, on a plane, or uniformly with the 3D Scale gizmo. *(full AutoCAD only)*
+- [ ] **3DWALK** (-) - Walk through a 3D model: Changes the 3D view interactively so you can appear to walk through the model. *(full AutoCAD only)*
+- [ ] **ACTIVITYINSIGHTSCLOSE** (DWGHISTORYCLOSE) - Close Activity Insights: Closes the Activity Insights palette showing activities for the current drawing.
+- [ ] **ACTIVITYINSIGHTSOPEN** (DWGHISTORY) - Open Activity Insights: Open the Activity Insights palette to view activities for the current drawing.
+- [ ] **ACTIVITYINSIGHTSSTATE** (DWGHISTORYSTATE) - Show Activity Insights: Set whether the Activity Insights palette is open or closed.
+- [ ] **ACTIVITYINSIGHTSSUPPORT** (DWGHISTORYSUPPORT) - Enable Activity Insights: Enable or disable Activity Insights and control what its palette and access points show.
+- [ ] **ACTRECORD** (-) - Record an action macro: Record the commands you enter so the sequence can be saved as an action macro. *(full AutoCAD only)*
+- [ ] **ACTSTOP** (-) - Stop an action macro: Stop recording or playback and optionally save the recorded actions as an action macro file. *(full AutoCAD only)*
+- [ ] **ACTUSERINPUT** (-) - Pause a macro for input: Set the next recorded action to pause so someone can provide input during playback. *(full AutoCAD only)*
+- [ ] **ACTUSERMESSAGE** (-) - Add a macro message: Insert a message that appears in a dialog box when an action macro plays back. *(full AutoCAD only)*
+- [ ] **ADCENTER** (CE, DC, DCENTER, ADCENTER, CONTENT) - Open DesignCenter: Open DesignCenter to manage and insert blocks, external references, and hatch patterns.
+- [ ] **ALIGN** (AL) - Align objects: Align selected objects with other objects by moving, rotating, scaling, or tilting them in 2D or 3D.
+- [ ] **ANALYSISCURVATURE** (-) - Analyze surface curvature: Display a color gradient on a surface to evaluate different kinds of curvature. *(full AutoCAD only)*
+- [ ] **ANALYSISZEBRA** (-) - Analyze surface continuity: Projects stripes onto 3D solids or surfaces so you can inspect how surfaces meet. *(full AutoCAD only)*
+- [ ] **APPLOAD** (-) - Load applications: Load or unload applications and choose applications to load whenever the product starts.
+- [ ] **APPSTORE** (-) - Open the App Store: Open the Autodesk App Store website to browse and download product add-ons and extensions.
+- [ ] **ARC** (A) - Draw an arc: Creates a curved line by combining points, angles, lengths, directions, or a center and radius.
+- [ ] **AREA** (AA) - Measure area: Calculates the area and perimeter of selected objects or an area you outline with points.
+- [ ] **ARRAY** (AR) - Create an object array: Create regularly spaced copies of objects in a rectangular, circular, or path-based pattern.
+- [ ] **ASSISTANTCLOSE** (ASCLOSE) - Close Autodesk Assistant: Closes the Autodesk Assistant palette that provides help links and support options.
+- [ ] **ASSISTANTOPEN** (ASOPEN) - Open Autodesk Assistant: Opens a palette where you can search help, contact support, or provide feedback.
+- [ ] **ATTDEF** (AT, ATT, DAD, DDATTDEF) - Define block data: Creates an attribute definition for storing information such as part numbers or product names in a block.
+- [ ] **ATTDISP** (AD) - Show block attributes: Controls whether block attributes follow their visibility settings or are all shown or hidden.
+- [ ] **ATTEDIT** (AE, ATE, DDATTE) - Edit block attributes: Change attribute information stored in a specific block.
+- [ ] **ATTEXT** (AX, DDATTEXT) - Extract block attributes: Extract informational text from block attributes into a file.
+- [ ] **ATTIPEDIT** (ATI) - Edit block attribute text: Change the text stored in an attribute within a block.
+- [ ] **AUNITS** (-) - Choose how angles are shown: Sets the style used to display angles, such as plain degrees or radians, in the current drawing.
+- [ ] **BACTION** (AC) - Add a block action: Add an action to a dynamic block definition so its geometry changes when block properties are manipulated.
+- [ ] **BASE** (BA) - Set an insertion base point: Sets the point used when inserting or externally referencing the current drawing into another drawing.
+- [ ] **BCLOSE** (BC) - Close the Block Editor: Close the Block Editor after finishing changes to a block definition.
+- [ ] **BCPARAMETER** (-) - Add block constraint parameters: Applies constraint parameters to selected objects or converts dimensional constraints into parameter constraints. *(full AutoCAD only)*
+- [ ] **BDETECT** (-) - Open object detection: Open the Detect palette to find similar objects and prepare them for block conversion. *(full AutoCAD only)*
+- [ ] **BEDIT** (BE) - Edit a block definition: Open a block definition in the Block Editor to create or change it.
+- [ ] **BLOCK** (B, ACADBLOCKDIALOG, BMAKE, BMOD) - Create a block definition: Create a named block from selected objects so you can use them as one defined item.
+- [ ] **BLOCKICON** (BUPDATE) - Refresh block preview pictures: Creates the small preview images that DesignCenter shows for blocks made in an older version of the program.
+- [ ] **BOUNDARY** (BO, BPOLY) - Create enclosed boundaries: Create regions or polylines from enclosed areas for working with closed shapes.
+- [ ] **BPARAMETER** (PARAM) - Add a dynamic block parameter: Adds a parameter with grips to a dynamic block definition so the block can have custom properties.
+- [ ] **BREAK** (BR) - Break an object: Create a gap between two points on an object, splitting it or removing one end.
+- [ ] **BSAVE** (BS) - Save a block definition: Saves changes made to the current block definition.
+- [ ] **BSEARCH** (BCONVERT) - Convert objects to blocks: Converts selected objects and identical instances into blocks.
+- [ ] **BVSTATE** (BVS) - Manage block visibility: Creates, sets, or deletes a visibility state in a dynamic block.
+- [ ] **CAMERA** (-) - Set a camera view: Sets a camera and target to create and save a 3D perspective view of objects. *(full AutoCAD only)*
+- [ ] **CENTERLINE** (CL) - Create a centerline: Creates centerline geometry associated with two selected lines or straight polyline segments.
+- [ ] **CENTERMARK** (CM) - Mark a circle center: Creates an associated cross-shaped mark at the center of a selected circle or arc.
+- [ ] **CHAMFER** (CHA) - Bevel two edges: Creates an angled line between two 2D objects or a sloped transition between adjacent 3D solid faces.
+- [ ] **CHANGE** (-CH) - Change object properties: Changes properties or positions of selected objects, depending on their type.
+- [ ] **CHECKSTANDARDS** (-) - Check drawing standards: Checks the current drawing for violations of defined drafting standards. *(full AutoCAD only)*
+- [ ] **CIRCLE** (C) - Draw a circle: Creates a circle using a center and size, points, or tangency to other objects.
+- [ ] **CLASSICINSERT** (DDINSERT) - Insert a block or drawing: Open the classic Insert dialog to place a block or drawing in the current drawing.
+- [ ] **COLOR** (COL, COLOUR, DDCOLOR) - Set new-object color: Choose the color used for new objects.
+- [ ] **COMMANDLINE** (CLI) - Show the Command window: Display the Command window for entering commands and seeing guiding prompts.
+- [ ] **COMMANDLINE TOGGLE** (-) - Toggle the Command window: Show or hide the Command window for entering commands and seeing guiding prompts.
+- [ ] **CONSTRAINTSETTINGS** (CSETTINGS) - Control constraint-bar display: Open settings that control how geometric constraints appear on constraint bars.
+- [ ] **COORDINATIONMODELATTACH** (-) - Attach a coordination model: Link an NWD or NWC coordination model so changes appear when the drawing opens or reloads. *(full AutoCAD only)*
+- [ ] **COPY** (CO, CP) - Copy objects: Duplicate selected objects at a specified distance and in a specified direction.
+- [ ] **COPYBASE** (-) - Copy with a base point: Copy selected objects to the Clipboard with a base point for accurate placement when pasting.
+- [ ] **COPYCLIP** (-) - Copy objects to Clipboard: Copy selected objects to the Clipboard so you can paste them into a drawing or document.
+- [ ] **COUNT** (-) - Count matching objects: Counts how many copies of an object or block are in your drawing and highlights each one so you can check.
+- [ ] **CTABLESTYLE** (CT) - Set the table style: Sets the name of the current table style for the drawing.
+- [ ] **CUILOAD** (MENULOAD) - Load a customization: Load a CUIx file to customize or transfer user interface settings.
+- [ ] **CUIUNLOAD** (MENUUNLOAD) - Unload a customization: Unload a CUIx file from the user interface.
+- [ ] **CUTCLIP** (-) - Cut selected objects: Copies selected objects to the Clipboard and removes them from the drawing.
+- [ ] **CVADD** (-) - Add control vertices: Adds control vertices to NURBS surfaces and splines so you can change their shapes. *(full AutoCAD only)*
+- [ ] **CVHIDE** (-) - Hide control vertices: Turns off control-vertex display for all NURBS surfaces and curves. *(full AutoCAD only)*
+- [ ] **CVREBUILD** (-) - Rebuild a NURBS shape: Rebuilds a NURBS surface or curve when it has too many control vertices or needs a different degree. *(full AutoCAD only)*
+- [ ] **CVREMOVE** (-) - Remove control vertices: Removes control vertices from NURBS surfaces and curves to change their shapes. *(full AutoCAD only)*
+- [ ] **CVSHOW** (-) - Show control vertices: Displays control vertices for selected NURBS surfaces or curves so you can edit them. *(full AutoCAD only)*
+- [ ] **CYLINDER** (-) - Create a 3D cylinder: Creates a 3D solid cylinder using a circular or elliptical base and a specified height. *(full AutoCAD only)*
+- [ ] **DATAEXTRACTION** (-) - Extract drawing data: Export object, block, and drawing information to a table or external file for organized data use. *(full AutoCAD only)*
+- [ ] **DATALINK** (DL) - Open the data link manager: Opens the Data Link Manager to link a table to an Excel or CSV file.
+- [ ] **DATALINKUPDATE** (DLU) - Update linked data: Update linked table data from an external file or send drawing table changes to that file.
+- [ ] **DBCONNECT** (-) - Connect to database tables: Open an interface for working with tables in external databases. *(full AutoCAD only)*
+- [ ] **DELCONSTRAINT** (DELCON) - Remove constraints: Removes all geometric and dimensional constraints from selected objects.
+- [ ] **DIM** (-) - Create dimensions: Creates several dimension types with one command, including linear, angular, radius, diameter, and arc length dimensions.
+- [ ] **DIMALIGNED** (DAL) - Align a dimension: Creates a linear dimension aligned with the points where its extension lines begin.
+- [ ] **DIMANGULAR** (DAN) - Measure an angle: Creates a dimension that measures the angle between selected objects or three points.
+- [ ] **DIMARC** (DAR) - Measure an arc length: Measures the distance along an arc or polyline arc segment.
+- [ ] **DIMBASELINE** (DBA) - Create baseline dimensions: Creates linear, angular, or ordinate dimensions from the baseline of another dimension.
+- [ ] **DIMCENTER** (DCE) - Mark a center: Creates a non-associative center mark or centerlines for circles and arcs.
+- [ ] **DIMCONSTRAINT** (-) - Constrain dimensions: Adds a dimensional constraint to objects or points, or converts associative dimensions into constraints. *(full AutoCAD only)*
+- [ ] **DIMCONTINUE** (DCO) - Continue dimensions: Creates dimensions that start from an extension line of the previous or selected dimension.
+- [ ] **DIMDIAMETER** (DDI) - Measure a diameter: Creates a diameter dimension for a selected circle, arc, or polyline arc segment.
+- [ ] **DIMDISASSOCIATE** (DDA) - Remove dimension connections: Remove associativity from selected dimensions so they are no longer associated with objects or points.
+- [ ] **DIMEDIT** (DED) - Edit dimension text: Change, rotate, restore, or adjust dimension text and extension lines.
+- [ ] **DIMJOGGED** (JOG, DJO) - Create a jogged radius: Create a radius measurement for a circle or arc when its center cannot be shown in its true location.
+- [ ] **DIMJOGLINE** (DJL) - Add or remove a jog: Add or remove a jog line on a linear or aligned dimension to show a break in the measured object.
+- [ ] **DIMLINEAR** (DLI, DIMHORIZONTAL, DIMROTATED, DIMVERTICAL) - Create a linear dimension: Create a horizontal, vertical, or rotated measurement between two extension-line origin points.
+- [ ] **DIMORDINATE** (DOR) - Create an ordinate dimension: Measure a feature’s horizontal or vertical distance from an origin point called the datum.
+- [ ] **DIMOVERRIDE** (DOV) - Override dimension settings: Change a dimension setting for selected dimensions or return them to their dimension-style settings.
+- [ ] **DIMRADIUS** (DRA) - Create a radius dimension: Create a radius measurement for a circle or arc.
+- [ ] **DIMREASSOCIATE** (DRE) - Reconnect dimensions: Associate selected dimensions or leaders again with objects or points on objects.
+- [ ] **DIMSTYLE** (D, DM, DST, DDIM) - Manage dimension styles: Create or modify named collections of settings that control how dimensions look.
+- [ ] **DIMTEDIT** (-) - Move dimension text: Moves or rotates dimension text and changes the dimension line location.
+- [ ] **DIST** (DI) - Measure distance and angle: Measures the distance and angle between two points, or records a running total across several points.
+- [ ] **DIVIDE** (DIV) - Divide an object evenly: Places evenly spaced points or blocks along an object's length or perimeter.
+- [ ] **DONUT** (DO, DOUGHNUT) - Draw a filled circle or ring: Creates a filled circle or wide ring by using inside and outside diameters.
+- [ ] **DRAWINGRECOVERY** (DRM) - Recover drawing files: Opens a manager showing drawing files that may be recoverable after a program or system failure.
+- [ ] **DRAWORDER** (DR) - Change object display order: Changes which overlapping objects appear above or below other objects.
+- [ ] **DSETTINGS** (DS, SE, POLAR, DDRMODES) - Set drafting preferences: Opens Drafting Settings so you can set grid, snap, tracking, object snaps, Dynamic Input, and Quick Properties.
+- [ ] **DVIEW** (-) - Create a dynamic view: Creates parallel or perspective views by positioning a camera and target. *(full AutoCAD only)*
+- [ ] **DYNMODE TOGGLE** (-) - Turn Dynamic Input on or off: Controls whether Dynamic Input features, such as pointer and dimensional input, are active.
+- [ ] **EDITSHOT** (ESHOT) - Edit a saved view: Opens properties for editing a saved named view with or without motion. *(full AutoCAD only)*
+- [ ] **ELLIPSE** (EL) - Draw an ellipse: Creates an ellipse or elliptical arc by defining its axes, center, rotation, or angles.
+- [ ] **ERASE** (DELETE, E) - Erase objects: Removes selected objects from the drawing when you no longer want them.
+- [ ] **ETRANSMIT** (-) - Package files for transmission: Packages drawing files and their related files into a set for Internet transmission.
+- [ ] **EXPLODE** (X) - Break apart a compound object: Breaks a compound object into separate parts so you can modify those parts independently.
+- [ ] **EXPORT** (EXP) - Export drawing objects: Saves drawing objects in another file format so they can be used outside the current drawing.
+- [ ] **EXPORTDWF** (EDWF) - Export a DWF file: Creates a DWF file when you need to share a drawing for review.
+- [ ] **EXPORTDWFX** (EDWFX) - Export a DWFx file: Creates a DWFx file when you need to share a drawing for review.
+- [ ] **EXPORTPDF** (EPDF) - Export a PDF: Creates a PDF from layouts or model space when you need a shareable drawing file.
+- [ ] **EXPORTTOAUTOCAD** (-) - Create a compatible drawing: Creates a new drawing file with basic objects so earlier product versions can display it.
+- [ ] **EXTEND** (EX) - Extend objects to edges: Extends objects until they meet other objects, helping you complete connected lines or shapes.
+- [ ] **EXTERNALREFERENCES** (ER) - Manage external references: Opens a palette to organize, display, and manage referenced files in the current drawing.
+- [ ] **EXTRUDE** (-) - Create a 3D solid or surface: Creates a 3D solid from an enclosed area or a 3D surface from an open object. *(full AutoCAD only)*
+- [ ] **FACETRES** (-) - Set smoothness of shaded curves: Sets how smooth curved 3D objects look when shaded, rendered, or drawn with hidden lines removed. Higher values look smoother.
+- [ ] **FILLET** (F) - Round a corner: Rounds two 2D objects or adjacent faces of a 3D solid with a curved transition.
+- [ ] **FILTER** (-) - Filter selected objects: Creates requirements that objects must meet to be included in a selection set.
+- [ ] **FLATSHOT** (-) - Create a flat 2D view: Creates a 2D representation of 3D objects from the current view. *(full AutoCAD only)*
+- [ ] **GEOGRAPHICLOCATION** (GEO) - Assign a geographic location: Assigns latitude, longitude, and location information to a drawing file.
+- [ ] **GEOMCONSTRAINT** (-) - Apply geometric relationships: Applies or preserves relationships such as parallel, perpendicular, equal, or fixed between objects or points. *(full AutoCAD only)*
+- [ ] **GRADIENT** (GD) - Fill with a gradient: Fills an enclosed area or selected objects with a smooth transition between one or two colors.
+- [ ] **GRAPHICSCONFIG** (3DCONFIG) - Set graphics performance: Sets hardware acceleration and provides display-performance options on the command line.
+- [ ] **GRIDMODE TOGGLE** (-) - Turn the grid on or off: Controls whether the drawing grid is visible.
+- [ ] **GROUP** (G) - Create and manage groups: Combines drawing objects into saved sets that you can manipulate as a unit.
+- [ ] **HATCH** (BH, H) - Fill an enclosed area: Fills an enclosed area or selected objects with a hatch pattern, solid color, or gradient.
+- [ ] **HATCHEDIT** (HE) - Edit a hatch or fill: Modifies an existing hatch or fill, including its pattern, scale, and angle.
+- [ ] **HATCHTOBACK** (-) - Send hatches behind objects: Places every hatch, solid fill, and gradient fill behind all other objects in the drawing.
+- [ ] **HELP** (-) - Open Help: Displays the online or offline Help system so you can find information about commands and settings.
+- [ ] **HIDE** (HI) - Hide lines in a 3D view: Displays a 3D model with hidden lines suppressed when the visual style is 2D Wireframe.
+- [ ] **HIDEPALETTES** (POFF) - Hide palettes and tabs: Hides all displayed palettes, the ribbon, and the drawing tabs to provide a less cluttered workspace.
+- [ ] **HYPERLINK** (-) - Attach a hyperlink: Attaches a hyperlink to an object or changes an existing hyperlink so it can open an associated file or web page.
+- [ ] **ID** (-) - Show a point's coordinates: Shows the exact X, Y, Z position of a spot you click, so you know precisely where it is.
+- [ ] **IMAGE** (IM) - Open External References: Open the External References palette to view external references.
+- [ ] **IMAGEADJUST** (-) - Adjust an image: Changes an attached image’s brightness, contrast, and fade values.
+- [ ] **IMAGEATTACH** (-) - Attach an image file: Links an image file to the current drawing so changes to that file appear when the drawing is opened or reloaded.
+- [ ] **IMAGECLIP** (-) - Crop an image display: Crops the visible part of a selected image so you can hide areas outside or inside a boundary.
+- [ ] **IMPORT** (IMP) - Import a file: Imports data from another file format into the current drawing as corresponding drawing data.
+- [ ] **INPUTSEARCHDELAY** (AUTOCOMPLETEDELAY) - Set suggestion-list delay: Sets how many milliseconds to wait before showing command-line suggestions.
+- [ ] **INPUTSEARCHOPTIONS** (-) - Set search suggestions: Controls which command-line suggestions appear, their order, delay, and typing help.
+- [ ] **INSERT** (I, INSERTURL) - Open the Blocks palette: Opens the Blocks palette so you can insert blocks and drawings into the current drawing.
+- [ ] **INSERTOBJ** (IO) - Insert a linked object: Inserts information from another document as a linked or embedded object.
+- [ ] **INTERFERE** (-) - Check solid interference: Check two sets of 3D solids to find overlapping volumes. *(full AutoCAD only)*
+- [ ] **INTERSECT** (IN) - Create an overlapping region: Creates a 2D region from the overlapping area of two or more selected regions.
+- [ ] **ISOLATEOBJECTS** (ISOLATE) - Show selected objects only: Temporarily hides every object except the ones you select, so you can focus on them.
+- [ ] **ISOLINES** (-) - Set contour lines on curved solids: Sets how many contour lines show on the curved surfaces of 3D solids. More lines make curves easier to read.
+- [ ] **ISOPLANE** (IS) - Choose an isometric plane: Choose the current plane for 2D isometric drawing.
+- [ ] **JOIN** (J) - Join objects: Joins line and curve endpoints into one object.
+- [ ] **LAYER** (LA, DDLMODES) - Manage layers: Creates, changes, and controls layers and their properties.
+- [ ] **LAYERSTATE** (LAS) - Save layer settings: Saves, restores, and manages groups of layer settings.
+- [ ] **LAYOUT** (-) - Manage layouts: Creates and changes drawing layouts for organizing your drawing.
+- [ ] **LEADER** (-) - Connect notes: Creates a line that connects annotation to a feature.
+- [ ] **LENGTHEN** (LEN) - Change object length: Changes an object’s length or an arc’s included angle.
+- [ ] **LIMITS** (LM) - Set drawing limits: Set an invisible rectangular boundary that can limit the grid and entered point locations.
+- [ ] **LINE** (L) - Draw line segments: Creates connected line segments that can be edited separately.
+- [ ] **LINETYPE** (LT, LTYPE, DDLTYPE) - Manage linetypes: Loads, creates, and sets patterns used to draw lines.
+- [ ] **LIST** (LI, LS) - Show object properties: Displays property information for selected objects.
+- [ ] **LTSCALE** (LTS) - Set linetype scale: Sets the scale factor for linetype patterns throughout a drawing.
+- [ ] **LWEIGHT** (LINEWEIGHT, LW) - Set lineweight settings: Set the current lineweight and choose how lineweights display and which units they use.
+- [ ] **MARKUP** (MSM) - Open the Markup Set Manager: Open the Markup Set Manager to review markups returned with a published drawing.
+- [ ] **MASSPROP** (-) - Calculate mass properties: Calculate measurements and physical properties for selected 2D regions or 3D solids.
+- [ ] **MATBROWSEROPEN** (-) - Open the Materials Browser: Open the Materials Browser to access materials. *(full AutoCAD only)*
+- [ ] **MATCHPROP** (MA, PAINTER) - Copy object properties: Copy selected properties from one object to other objects so they match.
+- [ ] **MATERIALMAP** (-) - Adjust texture mapping: Adjust how a texture wraps around an object or face by changing its map shape, position, or rotation. *(full AutoCAD only)*
+- [ ] **MATERIALS** (-) - Open the Materials Browser: Open the Materials Browser to organize, search, and select materials for your drawing. *(full AutoCAD only)*
+- [ ] **MEASURE** (ME) - Place points at intervals: Create points or blocks at measured intervals along an object's length or perimeter.
+- [ ] **MEASUREGEOM** (MEA) - Measure drawing geometry: Measure distances, radii, angles, areas, and volumes in your drawing.
+- [ ] **MEASUREMENT** (-) - Choose hatch and linetype units: Choose whether the drawing uses imperial or metric hatch-pattern and linetype files.
+- [ ] **MESHCREASE** (-) - Sharpen mesh edges: Sharpen selected mesh edges by adding creases that control how they smooth. *(full AutoCAD only)*
+- [ ] **MESHREFINE** (-) - Add mesh faces: Multiply the faces in selected mesh objects or faces for more control over fine modeling details. *(full AutoCAD only)*
+- [ ] **MESHSMOOTH** (-) - Convert objects to mesh: Converts solids, surfaces, faces, regions, and closed polylines into mesh objects for detailed 3D modeling. *(full AutoCAD only)*
+- [ ] **MESHSMOOTHLESS** (-) - Decrease mesh smoothness: Lowers selected mesh objects' smoothness by one level to make them less rounded. *(full AutoCAD only)*
+- [ ] **MESHSMOOTHMORE** (-) - Increase mesh smoothness: Raises mesh smoothness by one level, adding faces and making the object rounder. *(full AutoCAD only)*
+- [ ] **MESHSPLIT** (-) - Split a mesh face: Splits one mesh face into two so you can add detail exactly where you need it. *(full AutoCAD only)*
+- [ ] **MESHUNCREASE** (-) - Remove a mesh crease: Removes a crease from selected mesh faces, edges, or vertices to restore smoothness. *(full AutoCAD only)*
+- [ ] **MIRROR** (MI) - Mirror selected objects: Creates a reflected copy of selected objects across a line, while letting you keep or erase the originals.
+- [ ] **MIRROR3D** (-) - Mirror 3D objects: Creates a reflected copy of selected 3D objects across a plane you define. *(full AutoCAD only)*
+- [ ] **MLEADER** (MLD) - Create a multileader: Creates a note with an arrow, line or curve, and text or a block to point out something in your drawing.
+- [ ] **MLEADERALIGN** (MLA) - Align leader notes: Align and space selected multileader objects.
+- [ ] **MLEADERCOLLECT** (MLC) - Collect multileaders: Arranges selected block multileaders in rows or columns and shows them with one leader.
+- [ ] **MLEADEREDIT** (MLE) - Edit leader lines: Add or remove leader lines from a multileader object.
+- [ ] **MLEADERSTYLE** (MLS) - Manage leader styles: Create or modify multileader styles to control how leaders look.
+- [ ] **MLINE** (-) - Draw parallel lines: Create multiple parallel lines when you need several lines spaced together. *(full AutoCAD only)*
+- [ ] **MOVE** (M) - Move objects: Move selected objects a specified distance and direction.
+- [ ] **MREDO** (MR) - Reverse several actions: Reverses several previous UNDO or U actions so you can correct earlier changes.
+- [ ] **MSPACE** (MS) - Enter model space: Switch from paper space to model space inside a layout viewport.
+- [ ] **MTEXT** (MT, T) - Create multiline text: Creates several paragraphs as one text object so you can format text, columns, and boundaries together.
+- [ ] **MVIEW** (MV) - Create layout viewports: Create and control layout viewports for displaying model space on a layout.
+- [ ] **NAVSMOTION** (-) - Show motion navigation: Open an on-screen interface for creating and playing cinematic camera animations. *(full AutoCAD only)*
+- [ ] **NAVSMOTIONCLOSE** (-) - Close motion navigation: Close the ShowMotion interface used to navigate within a drawing by named views. *(full AutoCAD only)*
+- [ ] **NAVSWHEEL** (WHEEL) - Show navigation wheel: Opens the 2D Navigation wheel for quickly choosing navigation tools near the cursor.
+- [ ] **NAVVCUBE** (-) - Control the ViewCube: Shows or hides the ViewCube, which indicates viewing direction and helps rotate the scene. *(full AutoCAD only)*
+- [ ] **NEW** (N) - Start a new drawing: Starts a new drawing using a drawing template you choose.
+- [ ] **NEWSHOT** (NSHOT) - Create a motion view: Create a named view with motion that plays when viewed with ShowMotion. *(full AutoCAD only)*
+- [ ] **NEWVIEW** (NVIEW) - Save a named view: Saves a named view from the current viewport or from a rectangular window.
+- [ ] **OOPS** (OO) - Bring back erased objects: Restores the objects you deleted with the last ERASE command, so you can undo an accidental delete.
+- [ ] **OPEN** (DN, OPENURL, DXFIN) - Open a drawing: Open an existing drawing file so you can view or work on it.
+- [ ] **OPTIONS** (GR, OP, PREFERENCES) - Customize program settings: Open the Options dialog box to customize program settings.
+- [ ] **ORTHOMODE TOGGLE** (-) - Set Ortho mode: Controls whether the cursor moves only horizontally or vertically relative to the UCS and grid rotation angle.
+- [ ] **OSMODE TOGGLE** (-) - Set running object snaps: Sets the running object snaps that help select precise points on objects.
+- [ ] **OSNAP** (OS, DDOSNAP) - Set object snaps: Opens Drafting Settings so you can choose running object snap modes.
+- [ ] **PAN** (P) - Shift the view: Moves your view by one point’s displacement or from a first point to a second point.
+- [ ] **PARAMETERS** (PAR) - Open the Parameters Manager: Opens a palette listing dimensional constraints, reference parameters, and user variables in the current drawing.
+- [ ] **PARTIALOPEN** (-) - Open part of a drawing: Loads geometry and named objects from a selected view or layer into a drawing. *(full AutoCAD only)*
+- [ ] **PASTEBLOCK** (-) - Paste as a block: Pastes Clipboard objects into the current drawing as a block at a specified insertion point.
+- [ ] **PASTECLIP** (-) - Paste clipboard objects: Paste Clipboard contents into the current drawing, using the format that retains the most information.
+- [ ] **PASTESPEC** (PA) - Paste with a chosen format: Pastes Clipboard objects into the current drawing while letting you control the data format.
+- [ ] **PDFSHX** (EPDFSHX) - Control SHX PDF text: Controls whether SHX-font text becomes PDF comments, hidden text, or only visible geometric objects when exporting.
+- [ ] **PEDIT** (PE) - Edit a polyline: Edits polylines and can join, convert, or fit related objects into polylines.
+- [ ] **PICKADD** (-) - Choose how picks add to selection: Controls whether each new click replaces what you have selected or gets added to it.
+- [ ] **PKFSTGROUP** (-) - Open Group Manager: Opens the Group Manager so you can combine drawing elements and work with them as one unit.
+- [ ] **PLINE** (PL) - Draw a polyline: Creates one object made from connected straight and curved segments.
+- [ ] **PLOT** (PP, PRINT, DWFOUT) - Plot a drawing: Sends a drawing to a plotter, printer, or file using the current plot settings.
+- [ ] **PLOTSTAMP** (DDPLOTSTAMP) - Add a plot stamp: Places plot information in a drawing corner and can record that information in a log file.
+- [ ] **POINT** (PO, PT) - Create a point: Creates a point object that can mark a location or act as a place to snap other objects.
+- [ ] **POINTCLOUDATTACH** (-) - Attach a point cloud: Inserts an RCS or RCP point cloud file into the current drawing. *(full AutoCAD only)*
+- [ ] **POLYGON** (POL) - Draw a polygon: Creates a closed, equal-sided shape by specifying its sides and size.
+- [ ] **POLYSOLID** (-) - Create a 3D wall solid: Creates a 3D solid shaped like one wall or a series of straight and curved walls. *(full AutoCAD only)*
+- [ ] **PREVIEW** (PRE) - Preview a plot: Displays the drawing as it will be plotted, including lineweights, fill patterns, and plot style options.
+- [ ] **PROPERTIES** (CH, MO, PR, PROPS, DDCHPROP, DDMODIFY) - Show object properties: Display and control properties for selected objects or current general settings.
+- [ ] **PROPERTIESCLOSE** (PRCLOSE) - Close Properties: Closes the Properties palette so it is no longer displayed.
+- [ ] **PSPACE** (PS) - Switch to paper space: Switches from model space inside a layout viewport to the layout's paper space.
+- [ ] **PTYPE** (DDPTYPE) - Set point style: Opens the Point Style dialog box to set how point objects look and how large they are.
+- [ ] **PUBLISH** (-) - Publish drawings: Publishes drawing sheets to DWF, DWFx, PDF files, printers, or plotters from the command line. *(full AutoCAD only)*
+- [ ] **PURGE** (PU) - Remove unused objects: Removes unused named objects, such as block definitions and layers, from the current drawing.
+- [ ] **PUSHTODOCSCLOSE** (P2DCLOSE) - Close the Docs palette: Closes the Push to Autodesk Docs palette.
+- [ ] **PUSHTODOCSOPEN** (P2D) - Open the Docs palette: Opens a palette where you can select layouts and upload them as PDFs to Autodesk Docs.
+- [ ] **PUSHTOFORMACLOSE** (P2FCLOSE) - Close the Forma upload panel: Closes the Push to Forma Data Management panel, which is used to upload your layouts as PDFs.
+- [ ] **PYRAMID** (-) - Create a 3D pyramid: Creates a 3D solid pyramid, optionally with a smaller top that makes a pyramid frustum. *(full AutoCAD only)*
+- [ ] **QLEADER** (LE) - Create a leader note: Creates a leader and its annotation to point from a note to a location in the drawing.
+- [ ] **QSAVE** (-) - Save the drawing: Saves the current drawing using the specified default file format.
+- [ ] **QTEXT** (QT) - Show text as simple boxes: Shows text as plain boxes instead of letters, so drawings with lots of text redraw faster.
+- [ ] **QUICKCALC** (QC) - Calculate and convert units: Open a calculator for mathematical, scientific, geometric, and measurement-unit calculations.
+- [ ] **QUICKCUI** (-) - Open Customize User Interface: Displays the Customize User Interface Editor in a collapsed state.
+- [ ] **QUICKPROPERTIES** (QP) - Show quick properties: Displays a customizable list of properties for one or more selected objects in the Quick Properties palette.
+- [ ] **QUICKPROPERTIES TOGGLE** (-) - Show quick properties: Displays a customizable palette of properties for one or more selected objects.
+- [ ] **QUIT** (EXIT) - Exit the program: Exits the program and asks whether to save or discard changes when the drawing was modified.
+- [ ] **QVDRAWING** (QVD) - Show drawing previews: Displays open drawings and their layouts as preview images.
+- [ ] **QVDRAWINGCLOSE** (QVDC) - Close drawing previews: Closes preview images of open drawings and their layouts.
+- [ ] **QVLAYOUT** (QVL) - Show layout previews: Displays preview images of model space and layouts for the current drawing.
+- [ ] **QVLAYOUTCLOSE** (QVLC) - Close layout previews: Closes preview images of model space and layouts in the current drawing.
+- [ ] **RAY** (-) - Draw an infinite line: Creates a line that starts at one point and continues infinitely in one direction for reference.
+- [ ] **RECTANG** (REC, RECTANGLE) - Draw a rectangle: Creates a closed rectangular polyline using corners, dimensions, area, rotation, or corner settings.
+- [ ] **REDRAW** (R) - Refresh the current view: Refreshes the display in the current viewport and removes some temporary graphics.
+- [ ] **REDRAWALL** (-) - Refresh all views: Refreshes the display in all viewports and removes some temporary graphics. *(full AutoCAD only)*
+- [ ] **REGEN** (RE) - Regenerate the current view: Regenerates the drawing in the current viewport to recompute object locations and visibility. *(full AutoCAD only)*
+- [ ] **REGENALL** (REA) - Refresh all viewports: Regenerates the entire drawing and refreshes all viewports for updated object locations, visibility, and display performance.
+- [ ] **REGION** (REG) - Make a 2D region: Converts closed objects enclosing an area into separate 2D regions for combining or other area-based work.
+- [ ] **REINIT** (RI) - Reinitialize input settings: Reinitializes the digitizer, its input/output port, and the program parameters file.
+- [ ] **RENAME** (REN, DDRENAME) - Rename named objects: Changes names assigned to items such as layers and dimension styles.
+- [ ] **RENDER** (-) - Render a 3D model: Creates a photorealistic or realistically shaded image of a 3D solid or surface model. *(full AutoCAD only)*
+- [ ] **RENDERCROP** (-) - Render part of a viewport: Renders a selected rectangular area within a viewport while leaving the rest of the viewport displayed. *(full AutoCAD only)*
+- [ ] **RENDERENVIRONMENT** (-) - Open render environment: Opens the Render Environment & Exposure palette to control rendering environment settings. *(full AutoCAD only)*
+- [ ] **RENDERPRESETS** (-) - Open render presets: Opens the Render Presets Manager palette for specifying reusable rendering parameters. *(full AutoCAD only)*
+- [ ] **RENDERWINDOW** (-) - Open the render window: Displays the Render window without starting a rendering operation. *(full AutoCAD only)*
+- [ ] **REVCLOUD** (RC) - Create or modify a revision cloud: Creates or changes a revision cloud to highlight parts of a drawing being reviewed.
+- [ ] **REVDATE** (RD, REV) - Add a revision date: Insert or update a block showing the user name, current date and time, and drawing name.
+- [ ] **REVOLVE** (-) - Revolve a shape: Creates a 3D solid or surface by sweeping an object around an axis. *(full AutoCAD only)*
+- [ ] **ROTATE** (RO) - Rotate objects: Rotates selected objects around a base point to an angle you specify.
+- [ ] **RPREF** (-) - Open render settings: Opens the Render Presets Manager palette to choose or customize rendering settings. *(full AutoCAD only)*
+- [ ] **SAVE** (SA) - Save a copy: Save the current drawing with another name or location while keeping the current drawing file unchanged.
+- [ ] **SAVEAS** (DX, SAVEURL, DXFOUT) - Save as a new file: Saves a copy under a new name or location and makes that new file current.
+- [ ] **SCALE** (SC) - Resize selected objects: Enlarges or reduces selected objects while keeping their proportions.
+- [ ] **SCRIPT** (SCR) - Run a script file: Executes a sequence of commands stored in an .scr text file.
+- [ ] **SECTION** (-) - Create a 2D cross-section: Creates a 2D region from where a plane intersects selected 3D solids, surfaces, or meshes. *(full AutoCAD only)*
+- [ ] **SECTIONPLANE** (-) - Create a section plane: Creates a cutting-plane object for analyzing 3D objects and point clouds. *(full AutoCAD only)*
+- [ ] **SECTIONPLANEJOG** (-) - Add a section jog: Adds an angled segment to a section object so its section line changes direction. *(full AutoCAD only)*
+- [ ] **SECTIONPLANETOBLOCK** (-) - Save sections as blocks: Saves selected section planes as 2D or 3D blocks. *(full AutoCAD only)*
+- [ ] **SETVAR** (SET) - Change a system variable: Lists or changes values that control product settings.
+- [ ] **SHADEMODE** (SH, SHADE) - Choose a display style: Controls how 3D objects appear as wireframe or hidden-line images.
+- [ ] **SHEETSET** (SSM) - Open Sheet Set Manager: Opens a manager for organizing, displaying, and managing named collections of drawing sheets.
+- [ ] **SHOWPALETTES** (PON) - Restore hidden panels: Restores hidden palettes, the ribbon, and drawing tabs so they appear again.
+- [ ] **SLICE** (-) - Slice a 3D object: Divide a 3D solid or surface with a cutting plane and keep one side or both sides. *(full AutoCAD only)*
+- [ ] **SNAP** (SN) - Set cursor snap: Restricts cursor movement to specified intervals to help place points consistently.
+- [ ] **SNAPMODE TOGGLE** (-) - Toggle Snap mode: Turns Snap mode on or off in the current viewport.
+- [ ] **SOLID** (SO) - Fill a 2D shape: Creates solid-filled triangles and quadrilaterals for filled 2D areas.
+- [ ] **SPELL** (SP) - Check spelling: Checks spelling in drawing text and highlights misspelled words by zooming to them.
+- [ ] **SPLINE** (SPL) - Draw a smooth curve: Creates a smooth curve through fit points or shaped by control vertices.
+- [ ] **SPLINEDIT** (SPE) - Edit a spline: Change a spline’s points, shape settings, direction, or form, or convert it to a polyline.
+- [ ] **STANDARDS** (-) - Manage drawing standards: Manages standards-file associations for layers, styles, linetypes, and other named drawing objects. *(full AutoCAD only)*
+- [ ] **STRETCH** (S) - Stretch selected parts: Stretches parts inside a crossing selection while leaving parts outside unchanged.
+- [ ] **STYLE** (ST, DDSTYLE) - Create a text style: Creates, changes, or lists text styles that control how drawing text looks.
+- [ ] **SUBTRACT** (SU) - Subtract overlapping regions: Creates one region by removing selected overlapping regions from other selected regions.
+- [ ] **SURFBLEND** (-) - Blend two surfaces: Creates a continuous blend surface between two existing surfaces. *(full AutoCAD only)*
+- [ ] **SURFEXTEND** (-) - Extend a surface: Lengthens a surface by a specified distance, either as part of the original or as a neighboring surface. *(full AutoCAD only)*
+- [ ] **SURFFILLET** (-) - Fillet two surfaces: Creates a constant-radius surface between two surfaces and trims the originals to connect it. *(full AutoCAD only)*
+- [ ] **SURFNETWORK** (-) - Create a network surface: Creates a surface between curve or edge networks in two directions. *(full AutoCAD only)*
+- [ ] **SURFOFFSET** (-) - Offset a surface: Creates a parallel surface a specified distance from an original surface. *(full AutoCAD only)*
+- [ ] **SURFPATCH** (-) - Patch a closed edge loop: Creates a surface cap over a closed loop of surface edges. *(full AutoCAD only)*
+- [ ] **SURFSCULPT** (-) - Sculpt enclosed surfaces: Trims and combines fully enclosing surfaces or meshes to create a 3D solid. *(full AutoCAD only)*
+- [ ] **TABLE** (TB) - Create an empty table: Creates a table with rows and columns for entering data.
+- [ ] **TABLESTYLE** (TS) - Set table styles: Creates, changes, or selects table styles that control how new tables look.
+- [ ] **TEXT** (DT, TX, DTEXT) - Create single-line text: Creates independent lines of text that you can move, format, or modify separately.
+- [ ] **TEXTALIGN** (TA) - Align text objects: Aligns multiple text objects vertically, horizontally, or at an angle to a selected text object.
+- [ ] **TEXTEDIT** (DDEDIT, ED, TEDIT) - Edit text or dimensions: Opens the text editor so you can change selected text, multiline text, or dimension text.
+- [ ] **TEXTSCR** (-) - View command history: Opens a text window showing prompts and command-line entries from the current session.
+- [ ] **THICKNESS** (TH) - Set object thickness: Sets the default 3D thickness for newly created 2D geometric objects.
+- [ ] **THUMBSAVE** (RASTERPREVIEW) - Save thumbnail previews: Controls whether thumbnail preview images are saved inside the drawing.
+- [ ] **TILEMODE** (TI, TM) - Choose model or layout tab: Controls whether the Model tab or the most recently accessed named layout tab is active.
+- [ ] **TOLERANCE** (TOL) - Add geometric tolerances: Creates geometric tolerances in a feature control frame to show acceptable deviations.
+- [ ] **TOOLBAR** (TO) - Customize toolbars: Opens the Customize User Interface dialog box to display, hide, or customize toolbars.
+- [ ] **TOOLPALETTES** (TP) - Open tool palettes: Opens a tabbed window for organizing blocks, hatches, and custom tools.
+- [ ] **TORUS** (-) - Create a donut-shaped solid: Creates a donut-shaped 3D solid by defining its center, torus size, and tube size. *(full AutoCAD only)*
+- [ ] **U** (-) - Undo the last operation: Reverses the most recent operation so you can correct a mistake.
+- [ ] **UCS** (-) - Set the coordinate system: Set the origin and orientation of the current coordinate system for specifying points and using drawing aids.
+- [ ] **UCSDETECT TOGGLE** (-) - Set dynamic UCS detection: Controls whether the UCS aligns dynamically while creating objects on 3D planar surfaces. *(full AutoCAD only)*
+- [ ] **UCSMAN** (UC, DDUCS, DDUCSP) - Manage UCS definitions: Opens the UCS dialog box for managing user coordinate system definitions.
+- [ ] **UNISOLATEOBJECTS** (UNHIDE, UNISOLATE) - Show hidden objects: Displays objects previously hidden with ISOLATEOBJECTS or HIDEOBJECTS.
+- [ ] **UNITS** (UN, DDUNITS) - Set drawing units: Controls how coordinates, distances, and angles are formatted and displayed in the current drawing.
+- [ ] **VIEW** (V, DDVIEW) - Save or restore a view: Save, restore, list, or delete named views so you can return to saved drawing displays.
+- [ ] **VIEWGO** (VGO) - Restore a named view: Restore a named view to the current viewport, including saved display settings.
+- [ ] **VIEWPLAY** (-) - Play a view animation: Play the animation associated with a named view. *(full AutoCAD only)*
+- [ ] **VISUALSTYLES** (-) - Open Visual Styles Manager: Open the Visual Styles Manager to create, change, and apply viewport display styles. *(full AutoCAD only)*
+- [ ] **VPOINT** (DDVPOINT, VP) - Set a 3D viewing direction: Set the direction from which a 3D drawing is viewed.
+- [ ] **VPORTS** (VIEWPORTS) - Create multiple viewports: Create multiple viewing areas in model space or on a layout.
+- [ ] **VSCURRENT** (-) - Set a viewport visual style: Choose how objects appear in the current viewport, such as wireframe, shaded, or transparent. *(full AutoCAD only)*
+- [ ] **WBLOCK** (W, ACADWBLOCKDIALOG) - Save objects as a drawing: Save selected objects, a block, or the entire drawing as a separate drawing file.
+- [ ] **WEDGE** (-) - Create a solid wedge: Create a 3D solid wedge by setting its base, size, and height. *(full AutoCAD only)*
+- [ ] **WMFIN** (WI) - Bring in a WMF picture: Imports a Windows Metafile (WMF, a Windows picture file) into your drawing as a single block.
+- [ ] **WORKSPACE** (-) - Switch workspace layout: Switches, saves, or manages workspaces, which are saved arrangements of toolbars and panels on your screen.
+- [ ] **XATTACH** (XA) - Attach a drawing as an xref: Link another DWG drawing to the current drawing so its changes appear when the file is opened or reloaded.
+- [ ] **XBIND** (XB) - Bind xref definitions: Binds selected named definitions from an external reference into the current drawing.
+- [ ] **XCLIP** (XC) - Crop an xref or block: Crops an external reference or block so only the needed portion appears in the drawing.
+- [ ] **XLINE** (XL) - Create an infinite line: Creates an infinitely long construction line for reference geometry or trimming boundaries.
+- [ ] **XREF** (XR) - Open external references: Opens the External References palette to manage referenced drawings.
 
-### AUNITS (your alias: -) - Choose how angles are shown
-- **Says:** Sets the style used to display angles, such as plain degrees or radians, in the current drawing.
-- **Then:** Type 0 for decimal degrees (normal) → Type 1 for degrees/minutes/seconds, 2 for gradians → Type 3 for radians, 4 for surveyor's units
-- **Tip:** Default is 0 (decimal degrees). The setting is saved with the drawing.
-- **Kind / topic:** setting / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C7C0F6A5-7982-43DB-97F9-5B9B0044E9FA.htm))
-- [ ] Approve
-
-### BLOCKICON (your alias: BUPDATE) - Refresh block preview pictures
-- **Says:** Creates the small preview images that DesignCenter shows for blocks made in an older version of the program.
-- **Then:** Type block names separated by commas; wildcards like ? work. → Press Enter and wait for the status message. → Press Esc to stop early.
-- **Tip:** Example: typing b1,?2 updates block B1 and every two-letter block name ending in 2.
-- **Kind / topic:** command / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-144172C9-FCC6-4326-B69B-39E269DF1F25.htm))
-- [ ] Approve
-
-### COUNT (your alias: -) - Count matching objects
-- **Says:** Counts how many copies of an object or block are in your drawing and highlights each one so you can check.
-- **Then:** Select the object or block you want to count. → Choose the area: click two corners, or pick Entire Model Space, Object, or Polygonal. → Read the result in the Count toolbar at the top.
-- **Tip:** While counting, every match is highlighted and a Count toolbar appears at the top of the drawing.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-3A0C3460-6ABC-4D13-BF1F-D2BFCD399851.htm))
-- [ ] Approve
-
-### FACETRES (your alias: -) - Set smoothness of shaded curves
-- **Says:** Sets how smooth curved 3D objects look when shaded, rendered, or drawn with hidden lines removed. Higher values look smoother.
-- **Then:** Type a number from 0.01 to 10 → Higher numbers give smoother curves → Lower numbers give a rougher, faster look
-- **Tip:** Default is 0.5, saved in the drawing. In AutoCAD LT it only helps display 3D objects made in other programs.
-- **Kind / topic:** setting / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-2DF46705-EE9E-409F-86B5-ED391CE207DC.htm))
-- [ ] Approve
-
-### ID (your alias: -) - Show a point's coordinates
-- **Says:** Shows the exact X, Y, Z position of a spot you click, so you know precisely where it is.
-- **Then:** Click the point you want to check → Read the X, Y, Z values at the command line
-- **Tip:** The point is remembered as the last point. Type @ at the next point prompt to reuse it.
-- **Kind / topic:** command / Measuring & notes · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-F258AC00-5E9F-4B6B-A670-33F7708E3FB6.htm))
-- [ ] Approve
-
-### ISOLINES (your alias: -) - Set contour lines on curved solids
-- **Says:** Sets how many contour lines show on the curved surfaces of 3D solids. More lines make curves easier to read.
-- **Then:** Type a number from 0 to 2047 → Press Enter
-- **Tip:** Default is 4, saved in the drawing.
-- **Kind / topic:** setting / Other · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-64DC6A85-C9FA-4808-83AD-7F0705296A65.htm))
-- [ ] Approve
-
-### OOPS (your alias: OO) - Bring back erased objects
-- **Says:** Restores the objects you deleted with the last ERASE command, so you can undo an accidental delete.
-- **Then:** Type OOPS and press Enter
-- **Tip:** It also works after BLOCK or WBLOCK, but it can't restore objects on a layer removed with PURGE.
-- **Kind / topic:** command / Undo, copy & paste · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-0E72CDCD-9ECA-453A-8A04-CA2921740270.htm))
-- [ ] Approve
-
-### PICKADD (your alias: -) - Choose how picks add to selection
-- **Says:** Controls whether each new click replaces what you have selected or gets added to it.
-- **Then:** Type 0 or 3 so each new pick replaces the old selection → Type 1 to add each pick to the selection → Type 2 to add each pick and keep things selected after SELECT ends (default)
-- **Tip:** The default is 2. Holding Shift while you pick adds or removes objects whatever the setting.
-- **Kind / topic:** setting / Picking things · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-47C2A568-30EE-4F07-916F-884CDE25CBCA.htm))
-- [ ] Approve
-
-### PUSHTOFORMACLOSE (your alias: P2FCLOSE) - Close the Forma upload panel
-- **Says:** Closes the Push to Forma Data Management panel, which is used to upload your layouts as PDFs.
-- **Tip:** Forma Data Management was formerly called Autodesk Docs.
-- **Kind / topic:** panel / Panels & help · **Based on:** tooltip (AutoCAD LT 2027 program tooltip)
-- [ ] Approve
-
-### QTEXT (your alias: QT) - Show text as simple boxes
-- **Says:** Shows text as plain boxes instead of letters, so drawings with lots of text redraw faster.
-- **Then:** Type QTEXT and press Enter → Choose whether to turn it on or off → Type REGEN to see the change on text already in the drawing
-- **Tip:** Existing text only changes after REGEN. It affects how text is displayed and plotted.
-- **Kind / topic:** command / Looking around · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-DFBE6C48-893B-4CE1-9B28-0656FABFAAB7.htm))
-- [ ] Approve
-
-### WMFIN (your alias: WI) - Bring in a WMF picture
-- **Says:** Imports a Windows Metafile (WMF, a Windows picture file) into your drawing as a single block.
-- **Then:** Type WMFIN and press Enter. → Choose the WMF file in the window that opens. → Pick the insertion point (where it goes). → Optionally set scale or rotation.
-- **Tip:** Only the line-drawing (vector) part of a WMF is imported. It resizes and prints without losing sharpness.
-- **Kind / topic:** command / Files & saving · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EAC08DDA-5D62-4A2A-8A84-37F20779941A.htm))
-- [ ] Approve
-
-### WORKSPACE (your alias: -) - Switch workspace layout
-- **Says:** Switches, saves, or manages workspaces, which are saved arrangements of toolbars and panels on your screen.
-- **Then:** Type WORKSPACE and press Enter. → Choose Set Current to switch to a saved workspace. → Or choose Save As, Edit, Rename, Delete, or Settings to manage them. → Type ? to list all workspaces.
-- **Tip:** You can also switch workspaces with the Workspace Switching button on the status bar.
-- **Kind / topic:** command / Panels & help · **Based on:** docs ([source](https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-8B5DFCAD-7CE6-4C57-9CA3-5243E54D5EB1.htm))
-- [ ] Approve
+## 3. No official page, still the old rule text (14)
+Keyboard toggles and internal actions, not typed commands: ai_selall, allplay, analysisdraftangle, cancel, cleanscreenon/off, cycle isoplane, cycle viewports, ddgrips, dim1, dsviewer, next drawing, object snap tracking toggle, polar tracking toggle, sequenceplay

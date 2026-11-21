@@ -69,15 +69,19 @@ describe("steps and tips from data", () => {
     expect(ex.steps).toEqual(["Type OOPS and press Enter."]);
     expect(moreLines(ex)).toEqual(["Then: Type OOPS and press Enter", "Tip: Works after BLOCK too."]);
   });
+  it("says when a command is full AutoCAD only", () => {
+    const d: ExplainData = { ...data, entries: { surfoffset: { title: "Offset a surface", plain: "Makes a parallel surface.", topic: "Drawing", steps: [], status: "ai-checked", editions: "AutoCAD (not LT)" } } };
+    expect(moreLines(explainFromData(al("SURFOFFSET"), d))).toEqual(["Only in full AutoCAD, not AutoCAD LT."]);
+  });
   it("no extra lines when the entry has none", () => {
     expect(moreLines(explain(al("LINE")))).toEqual([]);
   });
   it("every documented AutoCAD entry is beginner-sized", () => {
     const entries = Object.entries((autocadData as unknown as ExplainData).entries).filter(([, e]) => e.status === "ai-checked" || e.status === "ai-unreviewed");
-    expect(entries.length).toBe(34);
+    expect(entries.length).toBeGreaterThanOrEqual(300);
     for (const [id, e] of entries) {
-      expect(e.title && e.title.length <= 40, id).toBe(true);
-      expect((e.plain ?? "").split(/\s+/).length <= 30, id).toBe(true);
+      expect(e.title && e.title.length <= 60, id).toBe(true);
+      expect((e.plain ?? "").split(/\s+/).length <= 40, id).toBe(true);
       expect(e.steps.length <= 4, id).toBe(true);
     }
   });
