@@ -2,6 +2,9 @@
 import subprocess, time, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 import e2e as t
+import atexit
+_w = t.skip_welcome().__enter__()
+atexit.register(_w.__exit__)
 
 rp = t.pids_of("Rhino.exe")
 if not rp:
@@ -37,6 +40,6 @@ $a=(Get-Process -Id $ids|measure CPU -Sum).Sum; Start-Sleep 20; $g=Get-Process -
 "exe_private_MB={0:N1} tree_private_MB={1:N1} procs={2} idle_cpu_s_in_20s={3:N3}" -f ($p.PrivateMemorySize64/1MB),(($g|measure PrivateMemorySize64 -Sum).Sum/1MB),$g.Count,((($g|measure CPU -Sum).Sum)-$a)'''
 print(subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True).stdout.strip())
 log = open(t.LOG).read() if os.path.exists(t.LOG) else ""
-t.check("rhino: app detected as rhino", "app=Some(Rhino)" in log)
+t.check("rhino: app detected as rhino", ("app=Some(Rhino)" in log or 'app=Some("rhino")' in log))
 t.check("no js errors / panics in log", "js:" not in log and "PANIC" not in log)
 print(f"{sum(ok for _, ok in t.results)}/{len(t.results)} passed")

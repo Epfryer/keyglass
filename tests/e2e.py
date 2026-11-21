@@ -3,6 +3,7 @@ and checks window state from the outside (visibility, focus, position, ownership
 Targets are two throwaway Tk windows, so the user's real apps are never touched.
 usage: python e2e.py            (expects keyglass.exe NOT running; starts it itself)
 """
+import json
 import ctypes, ctypes.wintypes as W, subprocess, sys, time, os
 
 u32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -98,6 +99,26 @@ def outline_star_pts(cx, cy, r):
     return [(cx + (r if k % 2 == 0 else r * 0.42) * math.cos(math.radians(-90 + 36 * k)),
              cy + (r if k % 2 == 0 else r * 0.42) * math.sin(math.radians(-90 + 36 * k))) for k in range(11)]
 
+
+
+SETTINGS = os.path.join(os.environ.get("APPDATA", ""), "KeyGlass", "settings.json")
+
+
+class skip_welcome:
+    """Tests can't click the first-run card; mark it seen while testing, then restore the user's real settings."""
+    def __enter__(self):
+        self.orig = open(SETTINGS, encoding="utf-8").read() if os.path.exists(SETTINGS) else None
+        data = json.loads(self.orig) if self.orig else {}
+        data["first_run_done"] = True
+        os.makedirs(os.path.dirname(SETTINGS), exist_ok=True)
+        open(SETTINGS, "w", encoding="utf-8").write(json.dumps(data))
+        return self
+
+    def __exit__(self, *a):
+        if self.orig is None:
+            os.remove(SETTINGS)
+        else:
+            open(SETTINGS, "w", encoding="utf-8").write(self.orig)
 
 def pids_of(name):
     out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout

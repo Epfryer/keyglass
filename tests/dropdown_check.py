@@ -4,6 +4,9 @@ Screenshots go to the scratch dir for a visual check."""
 import sys, os, time, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 import e2e as t
+import atexit
+_w = t.skip_welcome().__enter__()
+atexit.register(_w.__exit__)
 
 S = r"C:\Users\epf20\AppData\Local\hermes\cache\scratch"
 
