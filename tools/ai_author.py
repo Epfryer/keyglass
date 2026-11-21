@@ -15,6 +15,7 @@ Default endpoint is LM Studio on the local machine (free). For OpenRouter pass
 """
 import argparse
 import json
+import socket
 import os
 import re
 import sys
@@ -94,7 +95,8 @@ def targets(entries, redo=False):
 
 def build_messages(ids):
     user = "Write explanations for these command ids:\n" + "\n".join(ids)
-    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+    # "/no_think" turns off Qwen3's long hidden reasoning (other models ignore it); answers come back in seconds.
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user + "\n/no_think"}]
 
 
 def parse_items(text):
@@ -166,6 +168,13 @@ def apply_items(entries, items, allowed):
     return updated, skipped
 
 
+_TIMEOUT = [TIMEOUT]
+
+
+def args_timeout():
+    return _TIMEOUT[0]
+
+
 def chat(endpoint, model, messages, api_key):
     """One request to an OpenAI-compatible /chat/completions. Returns the assistant text."""
     url = endpoint.rstrip("/") + "/chat/completions"
@@ -174,7 +183,7 @@ def chat(endpoint, model, messages, api_key):
     if api_key:
         headers["Authorization"] = "Bearer " + api_key
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+    with urllib.request.urlopen(req, timeout=args_timeout()) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
     return payload["choices"][0]["message"]["content"]
 
@@ -191,6 +200,8 @@ def build_parser():
     p.add_argument("--model", default=None, help="model id (default: whatever the endpoint has loaded)")
     p.add_argument("--limit", type=int, default=40, help="max entries to author this run")
     p.add_argument("--redo", action="store_true", help="also re-do entries already marked ai-unreviewed")
+    p.add_argument("--batch", type=int, default=BATCH_SIZE, help="commands per request (smaller = faster replies)")
+    p.add_argument("--timeout", type=int, default=TIMEOUT, help="seconds to wait per request")
     p.add_argument("--dry-run", action="store_true", help="print what would be sent, make no request")
     p.add_argument("--packs", default=None, help="directory holding <app>.json (default: packs/explain)")
     return p
@@ -221,7 +232,8 @@ def run(argv=None):
             print("OpenRouter needs OPENROUTER_API_KEY in the environment.", file=sys.stderr)
             return 2
 
-    batches = list(chunks(todo, BATCH_SIZE))
+    _TIMEOUT[0] = args.timeout
+    batches = list(chunks(todo, args.batch))
     if args.dry_run:
         print(f"[dry-run] app={args.app} endpoint={args.endpoint} model={model} batches={len(batches)} entries={len(todo)}")
         for i, batch in enumerate(batches, 1):
@@ -233,7 +245,13 @@ def run(argv=None):
     for batch in batches:
         try:
             text = chat(args.endpoint, model, build_messages(batch), api_key)
+        except (TimeoutError, socket.timeout) as e:
+            print(f"The model at {args.endpoint} is running but took longer than {args.timeout} s. Try --batch 5 or --timeout 300. ({e})", file=sys.stderr)
+            return 2
         except (urllib.error.URLError, OSError) as e:
+            if "timed out" in str(e):
+                print(f"The model at {args.endpoint} is running but took longer than {args.timeout} s. Try --batch 5 or --timeout 300. ({e})", file=sys.stderr)
+                return 2
             print(f"LM Studio isn't running at {args.endpoint}. Start it or pass --endpoint. ({e})", file=sys.stderr)
             return 2
         u, s = apply_items(entries, parse_items(text), set(batch))

@@ -193,11 +193,14 @@
       "status": "rules"
     },
     "appstore": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Open app store",
+      "plain": "Opens the Autodesk App Store so you can find add-on tools.",
+      "topic": "Panels & help",
+      "steps": [
+        "Browse or search for an app.",
+        "Follow the download instructions."
+      ],
+      "status": "ai-unreviewed"
     },
     "arc": {
       "title": "Arc",
@@ -270,11 +273,14 @@
       "status": "rules"
     },
     "aunits": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Set angle units",
+      "plain": "Chooses how angles are shown, such as degrees or radians.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Type a number for the angle format.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "baction": {
       "title": "Edit block",
@@ -284,11 +290,14 @@
       "status": "rules"
     },
     "base": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Set drawing base point",
+      "plain": "Sets the reference point used when inserting this drawing into another.",
+      "topic": "Moving & arranging",
+      "steps": [
+        "Click a point in the drawing.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "bclose": {
       "title": "Edit block",
@@ -319,11 +328,14 @@
       "status": "rules"
     },
     "blipmode": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Turn pick markers on or off",
+      "plain": "Shows or hides tiny crosses that appear when you click points.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Type 1 to show or 0 to hide.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "block": {
       "title": "Make block",
@@ -333,11 +345,14 @@
       "status": "rules"
     },
     "blockicon": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Refresh block previews",
+      "plain": "Updates the small preview pictures shown for blocks in your drawing.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Enter block names or press Enter for all.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "boundary": {
       "title": "Boundary",
@@ -515,11 +530,14 @@
       "status": "rules"
     },
     "count": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Count objects",
+      "plain": "Counts how many copies of selected objects or blocks are in the drawing.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Select objects to count.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "ctablestyle": {
       "title": "Text style",
@@ -529,18 +547,24 @@
       "status": "rules"
     },
     "cuiload": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Load menu file",
+      "plain": "Loads a custom interface file to add menus and toolbars.",
+      "topic": "Panels & help",
+      "steps": [
+        "Browse to a customization file.",
+        "Open it."
+      ],
+      "status": "ai-unreviewed"
     },
     "cuiunload": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Unload menu file",
+      "plain": "Removes a custom interface file and its menus from the app.",
+      "topic": "Panels & help",
+      "steps": [
+        "Choose the loaded file.",
+        "Confirm unload."
+      ],
+      "status": "ai-unreviewed"
     },
     "cutclip": {
       "title": "Cut",
@@ -879,11 +903,15 @@
       "status": "rules"
     },
     "etransmit": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Package drawing files",
+      "plain": "Gathers a drawing and its related files into one package to send.",
+      "topic": "Files & saving",
+      "steps": [
+        "Choose a package type.",
+        "Pick files to include.",
+        "Save the package."
+      ],
+      "status": "ai-unreviewed"
     },
     "explode": {
       "title": "Explode",
@@ -949,11 +977,14 @@
       "status": "rules"
     },
     "facetres": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Set curve smoothness",
+      "plain": "Controls how smooth curved 3D objects look when shaded or rendered.",
+      "topic": "Color & light",
+      "steps": [
+        "Type a number from 0.01 to 10.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "fillet": {
       "title": "Fillet (round a corner)",
@@ -991,25 +1022,34 @@
       "status": "rules"
     },
     "geometrycleanupclose": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Close gaps in geometry",
+      "plain": "Runs a cleanup tool that closes small gaps in drawing geometry.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the objects to clean.",
+        "Follow the prompts."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "geometrycleanupopen": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Open gaps in geometry",
+      "plain": "Runs a cleanup tool that opens or breaks geometry at crossings.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the objects to clean.",
+        "Follow the prompts."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "geometryerrorreviewclose": {
-      "title": null,
-      "plain": null,
-      "topic": null,
+      "title": "Close geometry error review",
+      "plain": "Closes the window that lists problems found in 3D shapes.",
+      "topic": "Panels & help",
       "steps": [],
-      "status": "unknown"
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "gradient": {
       "title": "Gradient",
@@ -1061,11 +1101,15 @@
       "status": "rules"
     },
     "helix": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Draw a spiral",
+      "plain": "Creates a 3D spiral shape like a spring.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick the center point.",
+        "Type the base radius and press Enter.",
+        "Type the height and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "help": {
       "title": "Help",
@@ -1096,11 +1140,13 @@
       "status": "rules"
     },
     "id": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Find point coordinates",
+      "plain": "Shows the exact X, Y, Z location of a point you click.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Click the point you want to check."
+      ],
+      "status": "ai-unreviewed"
     },
     "image": {
       "title": "Images & linked files",
@@ -1187,11 +1233,13 @@
       "status": "rules"
     },
     "isolines": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Set curve display lines",
+      "plain": "Controls how many lines appear on curved 3D shapes.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Type a number and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "isoplane": {
       "title": "Isoplane",
@@ -1243,11 +1291,14 @@
       "status": "rules"
     },
     "limits": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Set drawing boundaries",
+      "plain": "Defines the rectangular area that your drawing covers.",
+      "topic": "Drawing helpers",
+      "steps": [
+        "Type the lower-left corner and press Enter.",
+        "Type the upper-right corner and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "line": {
       "title": "Line",
@@ -1292,11 +1343,14 @@
       "status": "rules"
     },
     "massprop": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Check mass and volume",
+      "plain": "Shows volume, area, and center of mass for a 3D object.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Select the 3D object.",
+        "Press Enter to see the results."
+      ],
+      "status": "ai-unreviewed"
     },
     "matbrowseropen": {
       "title": "Lights & materials",
@@ -1341,11 +1395,14 @@
       "status": "rules"
     },
     "measurement": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Choose measurement units",
+      "plain": "Sets whether the drawing uses inches or millimeters for patterns.",
+      "topic": "Drawing helpers",
+      "steps": [
+        "Type 0 for inches or 1 for millimeters.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "meshcrease": {
       "title": "Smooth shapes (mesh/SubD)",
@@ -1481,11 +1538,15 @@
       "status": "rules"
     },
     "mtprop": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Edit text properties",
+      "plain": "Opens a dialog to change the look of selected text.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the text you want to change.",
+        "Adjust the settings and close."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "mview": {
       "title": "Model / layout",
@@ -1565,11 +1626,13 @@
       "status": "rules"
     },
     "oops": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Bring back erased objects",
+      "plain": "Restores the last set of objects you deleted.",
+      "topic": "Undo, copy & paste",
+      "steps": [
+        "Type OOPS and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "open": {
       "title": "Open",
@@ -1670,18 +1733,23 @@
       "status": "rules"
     },
     "pickadd": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Add to selection",
+      "plain": "Controls whether clicking new objects adds them to your current selection.",
+      "topic": "Picking things",
+      "steps": [
+        "Type 0 or 1 and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "pkfstgroup": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Select whole groups",
+      "plain": "Sets whether clicking one object in a group selects the whole group.",
+      "topic": "Picking things",
+      "steps": [
+        "Type 0 or 1 and press Enter."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "pline": {
       "title": "Polyline",
@@ -1810,18 +1878,24 @@
       "status": "rules"
     },
     "pushtoformaclose": {
-      "title": null,
-      "plain": null,
-      "topic": null,
+      "title": "Close Forma window",
+      "plain": "Closes the window that sends your drawing to Autodesk Forma.",
+      "topic": "Panels & help",
       "steps": [],
-      "status": "unknown"
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "pushtoformaopen": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Send drawing to Forma",
+      "plain": "Sends your drawing to Autodesk Forma, a cloud design tool.",
+      "topic": "Files & saving",
+      "steps": [
+        "Type PUSHTOFORMAOPEN and press Enter.",
+        "Sign in to Autodesk Forma.",
+        "Choose a project or open the model."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "pyramid": {
       "title": "3D shape",
@@ -1845,11 +1919,15 @@
       "status": "rules"
     },
     "qtext": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Show text as quick boxes",
+      "plain": "Shows text as simple boxes so big drawings move faster.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Type QTEXT and press Enter.",
+        "Choose On or Off.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "quickcalc": {
       "title": "QuickCalc",
@@ -1964,11 +2042,15 @@
       "status": "rules"
     },
     "reinit": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Reload device settings",
+      "plain": "Reloads settings for devices like plotters, tablets, or display.",
+      "topic": "Other",
+      "steps": [
+        "Type REINIT and press Enter.",
+        "Tick the device settings to reload.",
+        "Click OK."
+      ],
+      "status": "ai-unreviewed"
     },
     "rename": {
       "title": "Rename",
@@ -2013,18 +2095,27 @@
       "status": "rules"
     },
     "revcloud": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Draw a revision cloud",
+      "plain": "Draws a bumpy cloud shape to mark changed parts of a drawing.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick a start point.",
+        "Drag to draw the cloud shape.",
+        "Press Enter to close it."
+      ],
+      "status": "ai-unreviewed"
     },
     "revdate": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Add revision date",
+      "plain": "Adds or updates the date on a revision note.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Type REVDATE and press Enter.",
+        "Pick the revision note or title block.",
+        "Enter the new date."
+      ],
+      "status": "ai-unreviewed",
+      "unsure": true
     },
     "revolve": {
       "title": "Revolve",
@@ -2181,11 +2272,15 @@
       "status": "rules"
     },
     "splinedit": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Edit a smooth curve",
+      "plain": "Changes the shape of a smooth curve by moving its control points.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the spline.",
+        "Pick an edit option.",
+        "Move points and press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "standards": {
       "title": "Check",
@@ -2440,11 +2535,15 @@
       "status": "rules"
     },
     "vplayer": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Hide layers in one view",
+      "plain": "Turns layers on or off inside one layout viewport.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Choose the viewport.",
+        "Type layer names.",
+        "Set On, Off, Freeze, or Thaw."
+      ],
+      "status": "ai-unreviewed"
     },
     "vpoint": {
       "title": "View direction",
@@ -2482,25 +2581,37 @@
       "status": "rules"
     },
     "wmfin": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Bring in a WMF picture",
+      "plain": "Inserts a Windows Metafile picture into your drawing.",
+      "topic": "Files & saving",
+      "steps": [
+        "Type WMFIN and press Enter.",
+        "Choose a WMF file.",
+        "Pick an insertion point."
+      ],
+      "status": "ai-unreviewed"
     },
     "wmfout": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Save as WMF picture",
+      "plain": "Saves chosen drawing parts as a Windows Metafile picture.",
+      "topic": "Files & saving",
+      "steps": [
+        "Type WMFOUT and press Enter.",
+        "Select the objects to save.",
+        "Name the file and save."
+      ],
+      "status": "ai-unreviewed"
     },
     "workspace": {
-      "title": null,
-      "plain": null,
-      "topic": null,
-      "steps": [],
-      "status": "unknown"
+      "title": "Switch workspace layout",
+      "plain": "Changes which toolbars and panels are shown on screen.",
+      "topic": "Panels & help",
+      "steps": [
+        "Type WORKSPACE and press Enter.",
+        "Choose a workspace from the list.",
+        "Press Enter."
+      ],
+      "status": "ai-unreviewed"
     },
     "xattach": {
       "title": "Insert",
