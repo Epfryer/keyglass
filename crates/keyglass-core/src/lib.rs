@@ -3,5 +3,7 @@ pub mod discover;
 pub mod gesture;
 pub mod pack;
 pub mod parsers;
+pub mod registry;
+pub mod library;
 pub mod search;
 pub mod store;

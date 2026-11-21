@@ -53,6 +53,79 @@ pub enum PackError {
     Json(#[from] serde_json::Error),
     #[error("unsupported pack schema {0}, expected 1")]
     Schema(u32),
+    #[error("pack is larger than 2 MiB")]
+    TooLarge,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PackV2 {
+    pub schema: u32,
+    pub id: String,
+    pub apps: Vec<String>,
+    pub name: String,
+    pub version: String,
+    pub author: String,
+    #[serde(default)]
+    pub license: Option<String>,
+    #[serde(default)]
+    pub signature: Option<String>,
+    pub functions: Vec<PackFunction>,
+    #[serde(default)]
+    pub lessons: Vec<Lesson>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PackFunction {
+    pub command: String,
+    #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
+    pub plain: Option<String>,
+    #[serde(default)]
+    pub steps: Vec<String>,
+    #[serde(default)]
+    pub topics: Vec<String>,
+    #[serde(default)]
+    pub essential: bool,
+    #[serde(default)]
+    pub shortcuts: Vec<String>,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Lesson {
+    pub id: String,
+    pub title: String,
+    pub goal: String,
+    pub uses: Vec<String>,
+}
+
+#[derive(Debug, Clone)]
+pub enum AnyPack {
+    V1(Pack),
+    V2(PackV2),
+}
+
+impl PackV2 {
+    pub fn facts(&self, origin: crate::library::Origin) -> Vec<crate::library::Function> {
+        self.functions.iter().map(|function| crate::library::Function {
+            id: crate::library::function_id(&function.command),
+            command: function.command.clone(),
+            title: function.title.clone(),
+            plain: function.plain.clone(),
+            steps: function.steps.clone(),
+            topics: function.topics.clone(),
+            essential: function.essential,
+            triggers: function.shortcuts.iter().map(|keys| crate::library::Trigger { kind: BindingKind::Shortcut, keys: keys.clone(), origin })
+                .chain(function.aliases.iter().map(|keys| crate::library::Trigger { kind: BindingKind::Alias, keys: keys.clone(), origin }))
+                .collect(),
+            origin,
+            ..crate::library::Function::default()
+        }).collect()
+    }
 }
 
 impl Pack {
@@ -62,6 +135,28 @@ impl Pack {
             return Err(PackError::Schema(p.schema));
         }
         Ok(p)
+    }
+}
+
+impl PackError {
+    fn schema_value(value: &serde_json::Value) -> Result<u32, PackError> {
+        value.get("schema").and_then(serde_json::Value::as_u64)
+            .map(|schema| schema as u32).ok_or(PackError::Schema(0))
+    }
+}
+
+pub fn parse_any(s: &str) -> Result<AnyPack, PackError> {
+    if s.len() > 2 * 1024 * 1024 {
+        return Err(PackError::TooLarge);
+    }
+    let value: serde_json::Value = serde_json::from_str(s)?;
+    match PackError::schema_value(&value)? {
+        1 => Ok(AnyPack::V1(Pack::from_json(s)?)),
+        2 => {
+            let pack: PackV2 = serde_json::from_value(value)?;
+            Ok(AnyPack::V2(pack))
+        }
+        schema => Err(PackError::Schema(schema)),
     }
 }
 

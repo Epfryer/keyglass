@@ -1,0 +1,9 @@
+{ "schema": 1, "apps": [
+  { "key": "autocad", "name": "AutoCAD", "exes": ["acad.exe", "acadlt.exe"], "sources": ["pack", "file:acad_pgp"] },
+  { "key": "rhino", "name": "Rhino", "exes": ["rhino.exe"], "sources": ["pack", "file:rhino_xml", "menu"] },
+  { "key": "photoshop", "name": "Photoshop", "exes": ["photoshop.exe"], "sources": ["pack"] },
+  { "key": "paint", "name": "Paint", "exes": ["mspaint.exe"], "sources": ["uia"] },
+  { "key": "notepad", "name": "Notepad", "exes": ["notepad.exe"], "sources": ["uia"] },
+  { "key": "explorer", "name": "File Explorer", "exes": ["explorer.exe"], "sources": ["uia"] },
+  { "key": "vscode", "name": "VS Code", "exes": ["code.exe"], "sources": ["pack"] }
+]}
