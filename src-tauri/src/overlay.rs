@@ -122,7 +122,7 @@ pub fn cover_rect(target: Rect, work: Rect, want_w: i32, want_h: i32) -> Rect {
 fn rect_for(w: &WebviewWindow, t: isize, mode: Mode) -> Option<Rect> {
     let target = target_rect(t)?;
     let work = work_area(t).unwrap_or(target);
-    let (want_w, want_h) = want_size(w.scale_factor().unwrap_or(1.0), work);
+    let (want_w, want_h) = want_size(w.scale_factor().unwrap_or(1.0), crate::settings::current().text_scale(), work);
     Some(if mode == Mode::Palette { cover_rect(target, work, want_w, want_h) } else { place_rect(target, work, want_w, want_h) })
 }
 
@@ -160,10 +160,12 @@ fn own_hwnd(w: &WebviewWindow) -> Option<HWND> {
     w.hwnd().ok().map(|h| HWND(h.0 as _))
 }
 
-/// Desired overlay size in physical pixels for this scale: 1100x560 logical, at most 92% of the work area.
-fn want_size(scale: f64, work: Rect) -> (i32, i32) {
-    let w = (WANT_W * scale).round().min(work.width() as f64 * MAX_SHARE);
-    let h = (WANT_H * scale).round().min(work.height() as f64 * MAX_SHARE);
+/// Desired overlay size in physical pixels for this DPI scale and text size (1.0/1.25/1.5):
+/// 1100x560 logical at normal text, grown with the text, at most 92% of the work area (the guide
+/// shrinks its on-screen keyboard to fit when capped).
+fn want_size(scale: f64, text: f64, work: Rect) -> (i32, i32) {
+    let w = (WANT_W * scale * text).round().min(work.width() as f64 * MAX_SHARE);
+    let h = (WANT_H * scale * text).round().min(work.height() as f64 * MAX_SHARE);
     (w as i32, h as i32)
 }
 
@@ -233,7 +235,32 @@ pub fn refocus(app: &AppHandle) {
     let Some(w) = app.get_webview_window(LABEL) else { return };
     if let Ok(h) = w.hwnd() {
         force_focus(HWND(h.0 as _));
-        let _ = w.set_focus();
+        focus_page(&w);
+    }
+}
+
+/// Give the page itself keyboard focus (WebView2 `MoveFocus(Programmatic)`, which puts focus back
+/// on the page's focused element, i.e. the search box).
+///
+/// `WebviewWindow::set_focus()` is NOT enough here: it is tao's window focus, which returns early
+/// unless tao thinks the window is visible, and this window is built hidden and only ever shown with
+/// raw `ShowWindow`, so tao never learns it is visible and the call silently does nothing. The page
+/// then only got focus as a side effect of `SetForegroundWindow` (WM_SETFOCUS -> wry), if at all.
+fn focus_page(w: &WebviewWindow) {
+    let page: &tauri::Webview = w.as_ref();
+    if let Err(e) = page.set_focus() {
+        debug(&format!("webview focus failed: {e}"));
+    }
+}
+
+/// The text size changed: re-size the open guide for it (no-op while hidden).
+pub fn relayout(app: &AppHandle) {
+    let o = current();
+    if o.mode == Mode::Hidden || !target_alive(o.target) {
+        return;
+    }
+    if let Some(w) = app.get_webview_window(LABEL) {
+        place(&w, o.target, o.mode);
     }
 }
 
@@ -339,7 +366,7 @@ fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen
                 let _ = w2.set_ignore_cursor_events(false);
                 if let Some(h) = h {
                     force_focus(h);
-                    let _ = w2.set_focus(); // focus the webview so the search box receives keys
+                    focus_page(&w2); // the page (search box) gets the keys, not just the window
                     if unsafe { GetForegroundWindow() } != h {
                         log("search opened but Windows did not give it keyboard focus");
                     }
@@ -515,6 +542,20 @@ mod tests {
     #[test]
     fn stay_open_off_screen_target_falls_back_to_guide_size() {
         assert_eq!(cover_rect(r(3000, 0, 3500, 500), WORK, 1100, 560), place_rect(r(3000, 0, 3500, 500), WORK, 1100, 560));
+    }
+
+    #[test]
+    fn bigger_text_makes_a_bigger_guide_window() {
+        assert_eq!(want_size(1.0, 1.0, WORK), (1100, 560));
+        assert_eq!(want_size(1.0, 1.25, WORK), (1375, 700));
+        assert_eq!(want_size(1.0, 1.5, WORK), (1650, 840));
+    }
+
+    #[test]
+    fn bigger_text_still_stays_inside_the_screen() {
+        // 150% Windows scaling and 150% text: capped at 92% of the work area.
+        let (w, h) = want_size(1.5, 1.5, WORK);
+        assert_eq!((w, h), ((1920.0 * MAX_SHARE) as i32, (1040.0 * MAX_SHARE) as i32));
     }
 
     #[test]

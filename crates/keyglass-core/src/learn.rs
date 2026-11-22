@@ -17,6 +17,8 @@ impl Progress {
     pub fn record_lookup(&mut self, app: &str, trigger: &str, day: u32) { let i=self.item_mut(app,trigger); i.lookups+=1; i.last_lookup_day=Some(day); }
     pub fn record_use(&mut self, app: &str, trigger: &str, day: u32) { let i=self.item_mut(app,trigger); i.uses+=1; i.use_days.insert(day); i.last_use_day=Some(day); }
     pub fn mute(&mut self, app: &str, trigger: &str) { self.item_mut(app,trigger).muted=true; }
+    /// "Reset my learning progress": forget every app's lookups, uses, gold keys, mutes and the streak.
+    pub fn clear(&mut self) { self.apps.clear(); }
     pub fn stage(&self, app: &str, trigger: &str) -> Stage {
         let Some(i)=self.item(app,trigger) else { return Stage::New };
         if i.uses>=5 && i.use_days.len()>=3 && i.last_lookup_day.map_or(true, |d| i.use_days.iter().next_back().is_some_and(|last| d < *last)) { Stage::Gold } else if i.lookups>0 || i.uses>0 { Stage::Learning } else { Stage::New }
@@ -48,6 +50,17 @@ impl Progress {
 #[cfg(test)]
 mod tests {
  use super::*;
+ #[test] fn clear_forgets_every_app_and_the_streak() {
+     let mut p=Progress::default();
+     for d in [1,2,3,8,9] { p.record_use("a","Ctrl+S",d); }
+     p.record_lookup("b","Ctrl+O",9); p.mute("b","Ctrl+P");
+     assert!(p.weekly_streak(9)>0);
+     p.clear();
+     assert!(p.apps.is_empty());
+     assert_eq!(p.stage("a","Ctrl+S"),Stage::New);
+     assert_eq!(p.weekly_streak(9),0);
+     assert!(p.queue("b").is_empty());
+ }
  #[test] fn records_and_stages_gold_edges() { let mut p=Progress::default(); assert_eq!(p.stage("a","Ctrl+S"),Stage::New); p.record_lookup("a","Ctrl+S",1); assert_eq!(p.stage("a","Ctrl+S"),Stage::Learning); for d in [1,2,3,3,4] { p.record_use("a","Ctrl+S",d); } assert_eq!(p.stage("a","Ctrl+S"),Stage::Gold); p.record_lookup("a","Ctrl+S",4); assert_eq!(p.stage("a","Ctrl+S"),Stage::Learning); }
  #[test] fn two_days_is_not_gold() { let mut p=Progress::default(); for _ in 0..5 { p.record_use("a","x",1); } p.record_use("a","x",2); assert_eq!(p.stage("a","x"),Stage::Learning); }
  #[test] fn queue_orders_and_excludes_muted() { let mut p=Progress::default(); p.record_lookup("a","old",1); p.record_lookup("a","new",2); p.record_lookup("a","many",1); p.record_lookup("a","many",1); p.mute("a","old"); assert_eq!(p.queue("a"),vec!["new","many"]); }

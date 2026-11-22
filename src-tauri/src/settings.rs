@@ -14,19 +14,42 @@ pub struct Settings {
     pub track_usage: bool,
     /// Write "best guess" explanations for apps without a pack (src-tauri/src/autoexplain.rs).
     pub ai_explain: bool,
+    /// Text size in the guide, in percent: 100, 125 or 150 (files from before it existed: 100).
+    pub text_size: u16,
+}
+
+/// The text sizes the guide offers, in percent.
+pub const TEXT_SIZES: [u16; 3] = [100, 125, 150];
+
+/// Snap any value (hand-edited file, older or newer version) to the nearest offered size.
+pub fn normalize_text_size(v: u16) -> u16 {
+    *TEXT_SIZES.iter().min_by_key(|s| (i32::from(**s) - i32::from(v)).abs()).unwrap_or(&100)
+}
+
+impl Settings {
+    /// Same settings with every field in range.
+    pub fn normalized(self) -> Settings {
+        Settings { text_size: normalize_text_size(self.text_size), ..self }
+    }
+
+    /// Text size as a factor (1.0, 1.25, 1.5): the guide window grows by it.
+    pub fn text_scale(&self) -> f64 {
+        f64::from(normalize_text_size(self.text_size)) / 100.0
+    }
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { star_gesture: true, double_tap_ctrl: true, first_run_done: false, track_usage: false, ai_explain: false }
+        Settings { star_gesture: true, double_tap_ctrl: true, first_run_done: false, track_usage: false, ai_explain: false, text_size: 100 }
     }
 }
 
 pub fn load_from(path: &Path) -> Settings {
     std::fs::read_to_string(path)
         .ok()
-        .and_then(|t| serde_json::from_str(&t).ok())
+        .and_then(|t| serde_json::from_str::<Settings>(&t).ok())
         .unwrap_or_default()
+        .normalized()
 }
 
 pub fn save_to(path: &Path, s: &Settings) -> std::io::Result<()> {
@@ -51,6 +74,7 @@ static CURRENT: Mutex<Settings> = Mutex::new(Settings {
     first_run_done: false,
     track_usage: false,
     ai_explain: false,
+    text_size: 100,
 });
 // Read on every mouse move by the input worker, so keep them lock-free.
 static STAR_ON: AtomicBool = AtomicBool::new(true);
@@ -91,6 +115,7 @@ pub fn track_usage_enabled() -> bool {
 
 /// Apply new settings immediately and persist them. A failed save is logged, never fatal.
 pub fn update(s: Settings) {
+    let s = s.normalized();
     publish(s);
     match path() {
         Some(p) => {
@@ -143,10 +168,41 @@ mod tests {
     }
 
     #[test]
+    fn settings_from_before_text_size_get_100_percent() {
+        let d = tmp("old");
+        let p = d.join("settings.json");
+        std::fs::write(&p, r#"{"star_gesture": true, "double_tap_ctrl": false, "first_run_done": true, "track_usage": true, "ai_explain": false}"#).unwrap();
+        let s = load_from(&p);
+        assert_eq!(s.text_size, 100);
+        assert!(!s.double_tap_ctrl && s.first_run_done && s.track_usage, "older fields are kept");
+        assert_eq!(Settings::default().text_size, 100);
+    }
+
+    #[test]
+    fn odd_text_sizes_snap_to_100_125_or_150() {
+        assert_eq!(normalize_text_size(100), 100);
+        assert_eq!(normalize_text_size(125), 125);
+        assert_eq!(normalize_text_size(130), 125);
+        assert_eq!(normalize_text_size(140), 150);
+        assert_eq!(normalize_text_size(400), 150);
+        assert_eq!(normalize_text_size(0), 100);
+        let d = tmp("odd");
+        let p = d.join("settings.json");
+        std::fs::write(&p, r#"{"text_size": 9000}"#).unwrap();
+        assert_eq!(load_from(&p).text_size, 150, "hand-edited files are snapped on load");
+    }
+
+    #[test]
+    fn text_size_scale_is_a_fraction() {
+        assert_eq!(Settings { text_size: 150, ..Settings::default() }.text_scale(), 1.5);
+        assert_eq!(Settings::default().text_scale(), 1.0);
+    }
+
+    #[test]
     fn save_then_load_round_trips_and_leaves_no_temp_file() {
         let d = tmp("roundtrip");
         let p = d.join("sub").join("settings.json");
-        let s = Settings { star_gesture: false, double_tap_ctrl: false, first_run_done: true, track_usage: true, ai_explain: true };
+        let s = Settings { star_gesture: false, double_tap_ctrl: false, first_run_done: true, track_usage: true, ai_explain: true, text_size: 150 };
         save_to(&p, &s).unwrap();
         assert_eq!(load_from(&p), s);
         let s2 = Settings { first_run_done: false, ..s };

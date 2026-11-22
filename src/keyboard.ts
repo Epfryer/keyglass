@@ -3,8 +3,16 @@ import {
   type Binding, type Layer,
 } from "./keys";
 
-/** Pixels per key unit. 22.5u x 46px = 1035px, which fits the 1100px overlay window. */
-const U = 46;
+/** Pixels per key unit. 22.5u x 46px = 1035px, which fits the 1100px overlay window at normal
+ *  text size; bigger text sizes make the keys bigger (see textsize.ts fitKeyUnit / setKeyUnit). */
+let U = 46;
+/** Key size in px per key unit for the next renderKeyboard() call. */
+export function setKeyUnit(px: number): void {
+  U = px;
+}
+export function keyUnit(): number {
+  return U;
+}
 const GAP = 4;
 
 /**

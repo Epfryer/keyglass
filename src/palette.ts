@@ -330,6 +330,9 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
       if (task) return openLesson(task);
       const r = shown[cursor >= 0 ? cursor : 0];
       if (r) pick(r);
+    } else if (e.key === "Enter" && !isOpen()) {
+      e.preventDefault(); // Enter in the empty search box opens the full list (keyboard users' way in)
+      open();
     } else if (e.key === "Backspace" && lesson && !input.value) {
       lesson = null;
       renderList();

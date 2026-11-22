@@ -20,6 +20,11 @@ import { explainFor, mergeExplain } from "./explainfiles";
 import { layerOf, parseTrigger } from "./keys";
 import { toRows, type Row } from "./browse";
 import { renderStrip, stripModel, type ProgressInfo } from "./learnstrip";
+import { isRestoringFocus, keepFocus, tabStops, wrapIndex } from "./focus";
+import { fitKeyUnit, normalizeSettings, normalizeTextSize } from "./textsize";
+import { keyUnit, setKeyUnit } from "./keyboard";
+import { LAYOUT_HEIGHT, LAYOUT_WIDTH } from "./keys";
+import { setupSettingsPanel } from "./settingspanel";
 
 type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
@@ -119,6 +124,7 @@ function renderTabs(): void {
     ...[...counts].map(([l, n]) => {
       const btn = document.createElement("button");
       btn.className = "tab" + (l === layer ? " active" : "");
+      btn.dataset.layer = l; // lets keepFocus find this tab again after a re-render
       btn.style.setProperty("--c1", layerColors(l)[0]);
       btn.append(renderParts(tabLabel(l)));
       const c = document.createElement("span");
@@ -135,7 +141,29 @@ function renderTabs(): void {
   );
 }
 
+/**
+ * Re-draw the guide. The keyboard keys, layer tabs and learning-strip buttons are re-created on
+ * every call (every open, every progress update), so keep keyboard focus on the same control:
+ * re-creating the focused element used to drop focus to <body>.
+ */
 function render(): void {
+  keepFocus($("panel"), renderNow, search);
+}
+
+/** px per key unit for the current text size and the room the guide has (A5: the keyboard grows with the text but always fits). */
+function keyUnitFor(): number {
+  const ts = normalizeTextSize(Number(document.documentElement.dataset.textSize ?? 100));
+  const panel = $("panel");
+  const cs = getComputedStyle(panel);
+  const availW = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const box = $("stage").getBoundingClientRect();
+  if (availW <= 0 || box.height <= 0) return fitKeyUnit(ts, Infinity, Infinity, LAYOUT_WIDTH, LAYOUT_HEIGHT);
+  // The keyboard and the explanation line under it must stay inside the guide.
+  const availH = box.bottom - kb.getBoundingClientRect().top - detail.offsetHeight - 8;
+  return fitKeyUnit(ts, availW, availH, LAYOUT_WIDTH, LAYOUT_HEIGHT);
+}
+
+function renderNow(): void {
   if (!activeApp) {
     instruction.replaceChildren("Click into any app you want to learn (a drawing app, a browser, Notepad…), then open KeyGlass again: double-tap Ctrl, or click its icon by the clock.");
     void invoke("js_log", { msg: "no-app card shown" });
@@ -159,11 +187,17 @@ function render(): void {
     kb.style.width = "auto";
     kb.style.height = "auto";
   } else {
-    renderKeyboard(kb, bindings, layer, (b) => {
-      hoverBinding(b);
+    const drawKeys = () => renderKeyboard(kb, bindings, layer, (b) => {
+      if (!isRestoringFocus()) hoverBinding(b); // focus put back after a re-render is not a new look-up
       detail.textContent = b ? sentence(b) : DETAIL_HINT;
       if (b && document.activeElement?.classList.contains("key")) void invoke("js_log", { msg: `key focus ${b.trigger}` });
     }, gold, sentence);
+    drawKeys();
+    const unit = keyUnitFor();
+    if (unit !== keyUnit()) {
+      setKeyUnit(unit);
+      drawKeys();
+    }
   }
   renderLearning();
 }
@@ -284,6 +318,8 @@ title.addEventListener("keydown", (e) => {
 title.addEventListener("focus", () => void invoke("js_log", { msg: "focus app-name" }));
 
 async function apply(s: OverlayState): Promise<void> {
+  settingsPanel.close(false); // every open starts on the guide itself
+  await settingsPanel.sync().catch(() => undefined); // text size (may have changed since the last open)
   if (s.app !== activeApp || s.name !== activeName) await loadApp(s.app, s.name);
   document.body.dataset.closing = "";
   document.body.dataset.mode = s.mode;
@@ -297,10 +333,21 @@ async function apply(s: OverlayState): Promise<void> {
     await refreshProgress();
   }
   widgetSlot.hidden = !widgetVisible(palette.isOpen());
+  // The awaits above re-draw the guide; make sure the open still ends with focus in the search box
+  // (unless the welcome card or the user already put it somewhere on purpose).
+  if (s.mode === "palette" && firstRun.hidden && !settingsPanel.isOpen() && (!document.activeElement || document.activeElement === document.body)) search.focus();
+  if (s.mode === "palette") void invoke("js_log", { msg: `guide open: focus on ${focusName()}` });
   requestAnimationFrame(() => {
     checkLayout();
     widgetDrag?.place();
   });
+}
+
+/** For the desktop tests: what has keyboard focus right now. */
+function focusName(): string {
+  const a = document.activeElement as HTMLElement | null;
+  if (!a || a === document.body) return "nothing";
+  return a.id ? `#${a.id}` : a.dataset.key ? `key ${a.dataset.key}` : a.tagName.toLowerCase();
 }
 
 // The one overlay window is reused for every app window, so updates run strictly in order.
@@ -322,8 +369,23 @@ $("first-run-ok").addEventListener("click", () => {
     .then((s) => invoke("set_settings", { s: { ...s, first_run_done: true, track_usage: ($("track-usage") as HTMLInputElement).checked } }))
     .then(() => {
       firstRun.hidden = true;
+      if (document.body.dataset.mode === "palette") search.focus(); // don't leave keyboard users on nothing
     });
 });
+
+// "?" in the guide: help (how to open KeyGlass) and settings (text size, usage, AI, welcome, reset).
+const settingsPanel = setupSettingsPanel($<HTMLButtonElement>("help"), {
+  getSettings: () => invoke<Partial<Settings>>("get_settings").then(normalizeSettings),
+  setSettings: (s) => invoke("set_settings", { s }),
+  resetProgress: async () => {
+    await invoke("reset_progress");
+    await refreshProgress();
+  },
+  showWelcome: () => enqueue(maybeShowFirstRun),
+  onTextSize: () => render(),
+  log: (msg) => void invoke("js_log", { msg }),
+});
+void settingsPanel.sync().catch(() => undefined);
 
 const widgetSlot = $("widgets");
 const backdrop = new Backdrop($<HTMLCanvasElement>("backdrop"));
@@ -454,7 +516,7 @@ void me.listen("overlay-hide", () => {
 window.addEventListener("mousedown", (e) => {
   if (document.body.dataset.mode !== "palette" || e.button !== 0) return;
   const t = e.target as HTMLElement;
-  if (t.closest("#panel, .widget, #first-run")) return;
+  if (t.closest("#panel, .widget, #first-run, #kg-settings")) return;
   close();
 });
 $("close").addEventListener("click", close);
@@ -489,6 +551,21 @@ window.addEventListener("keydown", (e) => {
 });
 window.addEventListener("keyup", (e) => {
   if (e.key === "Control" && ctrlTap.up(e.timeStamp)) close();
+});
+// Tab and Shift+Tab wrap around inside the guide. Without this, Tab past the last control (or
+// Shift+Tab before the first) leaves the page: WebView2 hands focus to the host window and the page
+// forgets its focused element, so the next key lands on nothing.
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || e.defaultPrevented || document.body.dataset.mode !== "palette" || !firstRun.hidden || settingsPanel.isOpen()) return;
+  const stops = tabStops($("panel"));
+  const j = wrapIndex(stops.length, stops.indexOf(document.activeElement as HTMLElement), e.shiftKey);
+  if (j === null) return;
+  e.preventDefault();
+  stops[j].focus();
+});
+// The window is re-sized on every open (and with the text size): re-fit the keyboard if needed.
+window.addEventListener("resize", () => {
+  if (activeApp && bindings.length && keyUnitFor() !== keyUnit()) render();
 });
 window.addEventListener("mousedown", () => ctrlTap.other());
 window.addEventListener("blur", () => ctrlTap.reset());
