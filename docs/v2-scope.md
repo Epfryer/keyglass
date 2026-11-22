@@ -140,8 +140,8 @@ Rule: V2 = every S/M gap below, working and tested. No installer/polish pass unt
 
 **Learning**
 - [x] G4 "Start here" essentials (~10 per app) + filter; Today's 3 uses them
-- [ ] G6 Learning strip: streak, queue, "you looked this up 3 times"; mute per row
-- [ ] G8 Label `ai-unreviewed` text "not yet checked"; review checklist for Ethan (item 4)
+- [x] G6 Learning strip: streak, queue, "you looked this up 3 times"; mute per row
+- [x] G8 Label `ai-unreviewed` text "not yet checked"; review checklist for Ethan (item 4)
 
 **Local AI and discovery**
 - [x] G9/row 69 "Find more shortcuts" menu scan (65bf9a2)

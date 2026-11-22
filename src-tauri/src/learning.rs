@@ -15,6 +15,8 @@ pub struct ProgressView {
     pub gold: Vec<String>,
     pub queue: Vec<String>,
     pub streak_weeks: u32,
+    /// Shortcuts looked up 3+ times but never pressed: (keys, lookups). Muted ones are left out.
+    pub nudges: Vec<(String, u32)>,
 }
 
 pub fn progress_path() -> Option<PathBuf> {
@@ -46,6 +48,12 @@ pub fn progress_view(p: &Progress, app: &str, day: u32, shortcuts: &[String], es
         gold: back(p.gold(app)),
         queue: back(p.queue(app)),
         streak_weeks: p.weekly_streak(day),
+        nudges: p
+            .nudges(app)
+            .into_iter()
+            .filter(|(k, _)| !p.apps.get(app).and_then(|a| a.items.get(k)).is_some_and(|i| i.muted))
+            .map(|(k, n)| (spelling.get(&k).map_or(k.clone(), |s| s.to_string()), n))
+            .collect(),
     }
 }
 
@@ -127,6 +135,25 @@ mod tests {
         assert_eq!(v.queue, strings(&["shift+ctrl+s"]));
         assert!(v.gold.is_empty());
         assert_eq!(v.streak_weeks, 0);
+    }
+
+    #[test]
+    fn looked_up_three_times_but_never_pressed_is_nudged_until_muted() {
+        let mut p = Progress::default();
+        let k = canonical("Ctrl+J");
+        for d in 1..=3 {
+            p.record_lookup("a", &k, d);
+        }
+        let shortcuts = strings(&["Ctrl+J", "Ctrl+O"]);
+        let v = progress_view(&p, "a", 3, &shortcuts, &[]);
+        assert_eq!(v.nudges, vec![("Ctrl+J".to_string(), 3)], "library spelling, 3 lookups");
+        p.mute("a", &k);
+        assert!(progress_view(&p, "a", 3, &shortcuts, &[]).nudges.is_empty(), "'Stop reminding me' sticks");
+        p.record_use("a", &canonical("Ctrl+O"), 3);
+        for d in 1..=3 {
+            p.record_lookup("a", &canonical("Ctrl+O"), d);
+        }
+        assert!(progress_view(&p, "a", 3, &shortcuts, &[]).nudges.is_empty(), "already pressed: no nudge");
     }
 
     #[test]

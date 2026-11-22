@@ -137,3 +137,16 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 #results .lesson-step .how { width: 170px; }
 #dropdown[data-lesson="1"] .filter-row { display: none; }
 #results .lesson-step .text strong { font-weight: 600; font-size: 14px; }
+
+/* Learning strip: today's three, streak, gold count, one gentle nudge. */
+#learning { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 2px 0 8px; font-size: 13px; }
+#learning[hidden] { display: none; }
+#learning .strip-label { opacity: 0.75; }
+#learning .strip-key, #learning .strip-mute {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px; padding: 3px 10px; cursor: pointer;
+}
+#learning .strip-key:hover, #learning .strip-mute:hover { background: rgba(255, 255, 255, 0.16); }
+#learning .strip-key:focus-visible, #learning .strip-mute:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
+#learning .strip-stat { color: #f2c14e; }
+#learning .strip-nudge { flex-basis: 100%; opacity: 0.9; }

@@ -19,6 +19,7 @@ import { moreLines } from "./plain";
 import { explainFor, mergeExplain } from "./explainfiles";
 import { layerOf, parseTrigger } from "./keys";
 import { toRows, type Row } from "./browse";
+import { renderStrip, stripModel, type ProgressInfo } from "./learnstrip";
 
 type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
@@ -65,7 +66,23 @@ let bindings: Binding[] = [];
 let counts = new Map<Layer, number>();
 let layer: Layer = "Ctrl";
 let gold = new Set<string>();
-let progress: { today: string[]; gold: string[]; queue: string[]; streakWeeks: number } = { today: [], gold: [], queue: [], streakWeeks: 0 };
+let progress: ProgressInfo = { today: [], gold: [], queue: [], streakWeeks: 0 };
+const strip = document.getElementById("learning") as HTMLElement;
+function renderLearning(): void {
+  if (!activeApp) {
+    strip.hidden = true;
+    return;
+  }
+  const rows = toRows(bindings, explain);
+  const m = stripModel(progress, rows);
+  renderStrip(strip, m, showOnKeyboard, (r) => {
+    if (!activeApp) return;
+    void invoke("mute_item", { app: activeApp, keys: r.b.trigger });
+    progress = { ...progress, nudges: (progress.nudges ?? []).filter(([k]) => k !== r.b.trigger) };
+    renderLearning();
+  });
+  void invoke("js_log", { msg: `learning strip shown=${!strip.hidden} streak=${m.streak ?? "-"} nudge=${m.nudge?.row.b.trigger ?? "-"}` });
+}
 
 /** This app's explanations: the bundled pack, plus KeyGlass's own "best guess" file for apps without one. */
 let explain: ExplainData | null = null;
@@ -144,6 +161,7 @@ function render(): void {
   } else {
     renderKeyboard(kb, bindings, layer, (b) => { hoverBinding(b); detail.textContent = b ? sentence(b) : DETAIL_HINT; }, gold);
   }
+  renderLearning();
 }
 
 // Apps with a bundled, doc-checked pack; every other app can have its menus read on request.

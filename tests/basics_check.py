@@ -15,6 +15,16 @@ def log():
     return open(t.LOG).read() if os.path.exists(t.LOG) else ""
 
 
+def shot(h, name):
+    """Screenshot a window into the scratch folder (the shared results folder in the Sandbox)."""
+    r = t.rect(h)
+    out = os.path.join(os.environ.get("KG_OUT") or os.path.join(os.environ["LOCALAPPDATA"], "hermes", "cache", "scratch"), name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    ps = (f'Add-Type -AssemblyName System.Drawing; $b=New-Object System.Drawing.Bitmap({r.right-r.left},{r.bottom-r.top});'
+          f'$g=[System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen({r.left},{r.top},0,0,$b.Size); $b.Save("{out}")')
+    subprocess.run(["powershell", "-NoProfile", "-Command", ps])
+
+
 def click_tray():
     """Invoke KeyGlass's tray icon through UI Automation (same as a left click)."""
     ps = r"""
@@ -81,6 +91,9 @@ ov = t.wait_for(lambda: (t.visible_overlays() or [None])[0], 3)
 rows = t.wait_for(lambda: [int(x) for x in re.findall(r"scan-button at \d+,\d+ rows=(\d+)", log())], 4)
 print("   rows:", rows)
 t.check("app without a pack: Windows basics listed (>= 25 shortcuts before any menu scan)", bool(rows) and max(rows) >= 25)
+strip = t.wait_for(lambda: re.findall(r"learning strip shown=(\w+) streak=(\S+) nudge=(\S+)", log()), 3)
+t.check("learning strip: hidden for a new user (nothing to say yet)", bool(strip) and strip[-1][0] == "false", strip[-1:])
+shot(ov, "kg_learning_strip.png") if ov else None
 t.tap(0x1B); time.sleep(0.6)
 
 # 3. Tray icon: opens the guide over the last app (Notepad), from anywhere.
