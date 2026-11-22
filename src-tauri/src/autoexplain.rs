@@ -374,6 +374,7 @@ mod tests {
             let n = e.ok()?.file_name().into_string().ok()?;
             n.strip_suffix(".json").map(String::from)
         }).collect();
+        names.retain(|n| n != crate::funclib::WINDOWS_KEY); // shared Windows basics, not an app
         names.sort();
         assert_eq!(names, BUNDLED.map(String::from).to_vec());
     }

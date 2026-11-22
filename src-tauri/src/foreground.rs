@@ -19,6 +19,64 @@ use windows::Win32::UI::WindowsAndMessaging::{
 static TX: OnceLock<mpsc::Sender<(u32, isize)>> = OnceLock::new();
 /// Last foreground window that is not KeyGlass itself: the overlay renders over it.
 static TARGET: AtomicIsize = AtomicIsize::new(0);
+/// Last real app window (not the desktop, taskbar or KeyGlass): what the tray's "Open guide" opens over.
+static LAST_APP: AtomicIsize = AtomicIsize::new(0);
+
+fn note_app(h: HWND) {
+    if !h.0.is_null() && !is_excluded(h) {
+        LAST_APP.store(h.0 as isize, SeqCst);
+    }
+}
+
+/// Does this window's app run as administrator? Windows then blocks KeyGlass (a normal app) from
+/// reading its menus and following its keys, so the guide says so instead of looking broken.
+/// We can't open an elevated process's token from a non-elevated process: that refusal is the signal.
+pub fn is_elevated(h: HWND) -> bool {
+    use windows::Win32::Security::{GetTokenInformation, TokenElevation, TOKEN_ELEVATION, TOKEN_QUERY};
+    use windows::Win32::System::Threading::OpenProcessToken;
+    let mut pid = 0u32;
+    unsafe {
+        GetWindowThreadProcessId(h, Some(&mut pid));
+        if pid == 0 {
+            return false;
+        }
+        let Ok(p) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) else { return false };
+        let mut tok = windows::Win32::Foundation::HANDLE::default();
+        let elevated = if OpenProcessToken(p, TOKEN_QUERY, &mut tok).is_err() {
+            true
+        } else {
+            let mut e = TOKEN_ELEVATION::default();
+            let mut len = 0u32;
+            let ok = GetTokenInformation(tok, TokenElevation, Some(&mut e as *mut _ as *mut _), std::mem::size_of::<TOKEN_ELEVATION>() as u32, &mut len).is_ok();
+            let _ = CloseHandle(tok);
+            ok && e.TokenIsElevated != 0 && !self_elevated()
+        };
+        let _ = CloseHandle(p);
+        elevated
+    }
+}
+
+fn self_elevated() -> bool {
+    use windows::Win32::Security::{GetTokenInformation, TokenElevation, TOKEN_ELEVATION, TOKEN_QUERY};
+    use windows::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
+    unsafe {
+        let mut tok = windows::Win32::Foundation::HANDLE::default();
+        if OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut tok).is_err() {
+            return false;
+        }
+        let mut e = TOKEN_ELEVATION::default();
+        let mut len = 0u32;
+        let ok = GetTokenInformation(tok, TokenElevation, Some(&mut e as *mut _ as *mut _), std::mem::size_of::<TOKEN_ELEVATION>() as u32, &mut len).is_ok();
+        let _ = CloseHandle(tok);
+        ok && e.TokenIsElevated != 0
+    }
+}
+
+/// The last real app window you used, if it still exists.
+pub fn last_app() -> Option<HWND> {
+    let h = HWND(LAST_APP.load(SeqCst) as _);
+    (!h.0.is_null() && unsafe { windows::Win32::UI::WindowsAndMessaging::IsWindow(h).as_bool() }).then_some(h)
+}
 
 /// The app window the overlay should belong to: the window in front right now (asked
 /// directly, so a just-switched app is never missed), normalized to its top-level owner so
@@ -34,6 +92,7 @@ pub fn target_hwnd() -> Option<HWND> {
                 let root = GetAncestor(fg, GA_ROOTOWNER);
                 let h = if root.0.is_null() { fg } else { root };
                 TARGET.store(h.0 as isize, SeqCst);
+                note_app(h);
                 return Some(h);
             }
         }
@@ -114,6 +173,10 @@ pub fn spawn(app: AppHandle) {
         let mut last: Option<Option<String>> = None;
         for (pid, hwnd) in rx {
             crate::overlay::cleanup_dead(&app);
+            if pid != std::process::id() {
+                let root = unsafe { GetAncestor(HWND(hwnd as _), GA_ROOTOWNER) };
+                note_app(if root.0.is_null() { HWND(hwnd as _) } else { root });
+            }
             let current = if is_excluded(HWND(hwnd as _)) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
             if last.as_ref() == Some(&current) {
                 continue;

@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "id": "windows-common",
+ "app": "windows",
+ "name": "Works in most Windows apps",
+ "version": "0.1.0",
+ "author": "D.EF",
+ "bindings": [
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+C",
+   "command": "Copy",
+   "description": "Copy"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+X",
+   "command": "Cut",
+   "description": "Cut"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+V",
+   "command": "Paste",
+   "description": "Paste"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Z",
+   "command": "Undo",
+   "description": "Undo"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Y",
+   "command": "Redo",
+   "description": "Redo"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+A",
+   "command": "Select All",
+   "description": "Select everything"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+F",
+   "command": "Find",
+   "description": "Find"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+N",
+   "command": "New Window",
+   "description": "Open a new window"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+W",
+   "command": "Close Tab",
+   "description": "Close the tab"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Tab",
+   "command": "Next Tab",
+   "description": "Go to the next tab"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Shift+Tab",
+   "command": "Previous Tab",
+   "description": "Go to the previous tab"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+F4",
+   "command": "Close Document",
+   "description": "Close this document"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Alt+F4",
+   "command": "Close App",
+   "description": "Close the app"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Alt+Tab",
+   "command": "Switch Apps",
+   "description": "Switch to another app"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "F5",
+   "command": "Refresh",
+   "description": "Refresh"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "F10",
+   "command": "Menu Bar",
+   "description": "Go to the menu bar"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Shift+F10",
+   "command": "Context Menu",
+   "description": "Open the right-click menu"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Alt+Space",
+   "command": "Window Menu",
+   "description": "Open the window menu"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Backspace",
+   "command": "Delete Word Left",
+   "description": "Delete the word before"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Delete",
+   "command": "Delete Word Right",
+   "description": "Delete the word after"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Left",
+   "command": "Previous Word",
+   "description": "Jump back a word"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Right",
+   "command": "Next Word",
+   "description": "Jump forward a word"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Home",
+   "command": "Start Of Document",
+   "description": "Go to the very start"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+End",
+   "command": "End Of Document",
+   "description": "Go to the very end"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Shift+Home",
+   "command": "Select To Line Start",
+   "description": "Select to the start of the line"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Shift+End",
+   "command": "Select To Line End",
+   "description": "Select to the end of the line"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Shift+Left",
+   "command": "Select Word Left",
+   "description": "Select a word back"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Shift+Right",
+   "command": "Select Word Right",
+   "description": "Select a word forward"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Shift+Esc",
+   "command": "Task Manager",
+   "description": "Open Task Manager"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Ctrl+Esc",
+   "command": "Start Menu",
+   "description": "Open Start"
+  },
+  {
+   "kind": "shortcut",
+   "trigger": "Esc",
+   "command": "Cancel",
+   "description": "Cancel"
+  }
+ ]
+}

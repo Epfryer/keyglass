@@ -1,0 +1,436 @@
+{
+ "schema": 1,
+ "app": "windows",
+ "generated": "2026-11-22",
+ "entries": {
+  "copy": {
+   "title": "Copy",
+   "plain": "Copies what you selected, so you can paste it somewhere else.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "duplicate",
+    "clipboard"
+   ]
+  },
+  "cut": {
+   "title": "Cut",
+   "plain": "Removes what you selected and keeps it ready to paste somewhere else.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "move",
+    "clipboard"
+   ]
+  },
+  "paste": {
+   "title": "Paste",
+   "plain": "Puts in whatever you last copied or cut.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "insert",
+    "clipboard"
+   ]
+  },
+  "undo": {
+   "title": "Undo",
+   "plain": "Takes back your last change. Press it again to go further back.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "mistake",
+    "revert",
+    "back"
+   ]
+  },
+  "redo": {
+   "title": "Redo",
+   "plain": "Brings back a change you just undid.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "again",
+    "forward"
+   ]
+  },
+  "select all": {
+   "title": "Select everything",
+   "plain": "Selects all the text or items in the window.",
+   "topic": "Picking things",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "all",
+    "highlight"
+   ]
+  },
+  "find": {
+   "title": "Find",
+   "plain": "Opens search so you can find words in this window.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "search",
+    "look",
+    "for"
+   ]
+  },
+  "new window": {
+   "title": "Open a new window",
+   "plain": "Opens a new window in many apps.",
+   "topic": "Files & saving",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "another"
+   ]
+  },
+  "close tab": {
+   "title": "Close the tab",
+   "plain": "Closes the tab you're on. With only one tab, closes the window.",
+   "topic": "Panels & help",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "shut"
+   ]
+  },
+  "next tab": {
+   "title": "Go to the next tab",
+   "plain": "Moves to the next tab.",
+   "topic": "Panels & help",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "switch"
+   ]
+  },
+  "previous tab": {
+   "title": "Go to the previous tab",
+   "plain": "Moves back to the previous tab.",
+   "topic": "Panels & help",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "switch",
+    "back"
+   ]
+  },
+  "close document": {
+   "title": "Close this document",
+   "plain": "Closes the document you're on, in apps that let you have several open.",
+   "topic": "Files & saving",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "shut"
+   ]
+  },
+  "close app": {
+   "title": "Close the app",
+   "plain": "Closes the window you're in, or quits the app.",
+   "topic": "Files & saving",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "quit",
+    "exit",
+    "shut"
+   ]
+  },
+  "switch apps": {
+   "title": "Switch to another app",
+   "plain": "Switches between open windows. Keep holding Alt and tap Tab to go through them.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "change",
+    "window"
+   ]
+  },
+  "refresh": {
+   "title": "Refresh",
+   "plain": "Reloads what this window shows.",
+   "topic": "Panels & help",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "reload",
+    "update"
+   ]
+  },
+  "menu bar": {
+   "title": "Go to the menu bar",
+   "plain": "Moves to the app's menu bar, so you can use the menus with the arrow keys.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "menus",
+    "keyboard"
+   ]
+  },
+  "context menu": {
+   "title": "Open the right-click menu",
+   "plain": "Shows the right-click menu for what you selected.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "right",
+    "click",
+    "options"
+   ]
+  },
+  "window menu": {
+   "title": "Open the window menu",
+   "plain": "Opens the menu to move, resize, minimise or close this window.",
+   "topic": "Panels & help",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "minimize",
+    "maximize",
+    "move"
+   ]
+  },
+  "delete word left": {
+   "title": "Delete the word before",
+   "plain": "Deletes the word to the left of the cursor.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "erase"
+   ]
+  },
+  "delete word right": {
+   "title": "Delete the word after",
+   "plain": "Deletes the word to the right of the cursor.",
+   "topic": "Undo, copy & paste",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "erase"
+   ]
+  },
+  "previous word": {
+   "title": "Jump back a word",
+   "plain": "Moves the cursor to the start of the previous word.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "cursor"
+   ]
+  },
+  "next word": {
+   "title": "Jump forward a word",
+   "plain": "Moves the cursor to the start of the next word.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "cursor"
+   ]
+  },
+  "start of document": {
+   "title": "Go to the very start",
+   "plain": "Moves the cursor to the beginning of the document.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "top",
+    "beginning"
+   ]
+  },
+  "end of document": {
+   "title": "Go to the very end",
+   "plain": "Moves the cursor to the end of the document.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "bottom"
+   ]
+  },
+  "select to line start": {
+   "title": "Select to the start of the line",
+   "plain": "Selects from the cursor to the beginning of the line.",
+   "topic": "Picking things",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "highlight"
+   ]
+  },
+  "select to line end": {
+   "title": "Select to the end of the line",
+   "plain": "Selects from the cursor to the end of the line.",
+   "topic": "Picking things",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "highlight"
+   ]
+  },
+  "select word left": {
+   "title": "Select a word back",
+   "plain": "Selects one word at a time backward from the cursor.",
+   "topic": "Picking things",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "highlight"
+   ]
+  },
+  "select word right": {
+   "title": "Select a word forward",
+   "plain": "Selects one word at a time forward from the cursor.",
+   "topic": "Picking things",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "highlight"
+   ]
+  },
+  "task manager": {
+   "title": "Open Task Manager",
+   "plain": "Opens Task Manager, where you can close an app that has stopped responding.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "frozen",
+    "stuck",
+    "not",
+    "responding"
+   ]
+  },
+  "start menu": {
+   "title": "Open Start",
+   "plain": "Opens the Start menu.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "windows"
+   ]
+  },
+  "cancel": {
+   "title": "Cancel",
+   "plain": "Stops what you're doing or closes a dialog box.",
+   "topic": "Looking around",
+   "steps": [],
+   "kind": "command",
+   "basis": "docs",
+   "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
+   "status": "ai-unreviewed",
+   "words": [
+    "stop",
+    "close",
+    "dismiss"
+   ]
+  }
+ },
+ "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+}

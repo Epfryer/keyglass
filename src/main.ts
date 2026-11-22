@@ -59,6 +59,8 @@ const me = getCurrentWebviewWindow();
 
 let activeApp: string | null | undefined = undefined; // undefined = nothing loaded yet
 let activeName: string | null = null;
+/** The app runs as administrator: Windows stops KeyGlass from reading its menus or seeing its keys. */
+let elevated = false;
 let bindings: Binding[] = [];
 let counts = new Map<Layer, number>();
 let layer: Layer = "Ctrl";
@@ -70,7 +72,9 @@ let explain: ExplainData | null = null;
 async function loadExplain(app: string | null): Promise<ExplainData | null> {
   if (!app) return null;
   const guessed = await invoke<ExplainData | null>("get_user_explain", { app }).catch(() => null);
-  return mergeExplain(explainFor(app), guessed);
+  const own = explainFor(app);
+  // Apps without a doc-checked pack: Microsoft's wording for the standard Windows keys beats a menu-name guess.
+  return own ? mergeExplain(own, guessed) : mergeExplain(explainFor("windows"), guessed);
 }
 
 function pickLayer(app: string): Layer {
@@ -116,13 +120,16 @@ function renderTabs(): void {
 
 function render(): void {
   if (!activeApp) {
-    instruction.replaceChildren("Open AutoCAD, Rhino or Photoshop, click into it, then try again.");
+    instruction.replaceChildren("Click into any app you want to learn (a drawing app, a browser, Notepad…), then open KeyGlass again: double-tap Ctrl, or click its icon by the clock.");
+    void invoke("js_log", { msg: "no-app card shown" });
     layersEl.replaceChildren();
   } else {
     instruction.replaceChildren(renderParts(instructionParts(layer)));
     renderTabs();
   }
-  detail.textContent = DETAIL_HINT;
+  detail.textContent = elevated && activeApp
+    ? `${appName(activeApp, activeName)} is running as administrator, so Windows doesn't let KeyGlass read its menus or notice which shortcuts you use. The keys shown are still right.`
+    : DETAIL_HINT;
   const legend = document.getElementById("gold-legend");
   if (gold.size && activeApp) {
     const chip = legend ?? document.createElement("span");
@@ -347,7 +354,8 @@ new MutationObserver(() => {
 
 // One shared overlay window: Rust re-targets it to a different app window on every show and
 // tells us which app, so the bindings are reloaded for that app before it is drawn.
-void me.listen<{ app: string | null; name?: string | null; hwnd: number }>("target-changed", (e) => enqueue(async () => {
+void me.listen<{ app: string | null; name?: string | null; hwnd: number; elevated?: boolean }>("target-changed", (e) => enqueue(async () => {
+  elevated = !!e.payload.elevated;
   await loadApp(e.payload.app, e.payload.name);
   widgetHost.broadcast("app-changed");
   await refreshProgress();

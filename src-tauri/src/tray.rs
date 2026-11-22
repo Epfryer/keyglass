@@ -1,7 +1,7 @@
 use crate::settings;
 use tauri::{
     menu::{CheckMenuItem, Menu, MenuItem},
-    tray::TrayIconBuilder,
+    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager,
 };
 
@@ -25,18 +25,26 @@ pub fn sync(app: &AppHandle, s: &settings::Settings) {
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
     let s = settings::current();
+    let open = MenuItem::with_id(app, "open", "Open the guide", true, None::<&str>)?;
     let star = CheckMenuItem::with_id(app, "star", "Open by drawing a star", true, s.star_gesture, None::<&str>)?;
     let ctrl = CheckMenuItem::with_id(app, "ctrl", "Open by double-tapping Ctrl", true, s.double_tap_ctrl, None::<&str>)?;
     let usage = CheckMenuItem::with_id(app, "usage", "Count which shortcuts I use (stays on this PC)", true, s.track_usage, None::<&str>)?;
     let ai = CheckMenuItem::with_id(app, "ai", "Explain other apps with my local AI (best guesses)", true, s.ai_explain, None::<&str>)?;
     let rescan = MenuItem::with_id(app, "rescan", "Rescan shortcut files", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quit KeyGlass", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&star, &ctrl, &usage, &ai, &rescan, &quit])?;
+    let menu = Menu::with_items(app, &[&open, &star, &ctrl, &usage, &ai, &rescan, &quit])?;
     app.manage(Toggles { star, ctrl, usage, ai });
     TrayIconBuilder::new()
         .icon(app.default_window_icon().expect("bundle icon missing").clone())
-        .tooltip("KeyGlass — double-tap Ctrl, draw a star, or tap Ctrl+Shift+/")
+        .tooltip("KeyGlass: click to open the guide (or double-tap Ctrl in any app)")
         .menu(&menu)
+        .show_menu_on_left_click(false) // left click opens the guide; right click shows this menu
+        .on_tray_icon_event(|tray, e| {
+            if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = e {
+                let app = tray.app_handle().clone();
+                std::thread::spawn(move || crate::overlay::open_from_tray(&app));
+            }
+        })
         .on_menu_event(|app, e| match e.id.as_ref() {
             "star" | "ctrl" | "usage" | "ai" => {
                 if let Some(t) = app.try_state::<Toggles>() {
@@ -50,6 +58,10 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
                     };
                     settings::update(next);
                 }
+            }
+            "open" => {
+                let app = app.clone();
+                std::thread::spawn(move || crate::overlay::open_from_tray(&app));
             }
             "rescan" => {
                 crate::rescan(app);

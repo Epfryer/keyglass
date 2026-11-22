@@ -237,14 +237,42 @@ pub fn refocus(app: &AppHandle) {
     }
 }
 
+/// The tray's "Open guide": bring back the last app you used and open the guide over it; with no
+/// app at all, the "no app here" card.
+pub fn open_from_tray(app: &AppHandle) {
+    match foreground::last_app() {
+        Some(h) => {
+            force_focus(h);
+            std::thread::sleep(Duration::from_millis(150));
+            show(app, Mode::Palette);
+        }
+        None => show_no_app(app),
+    }
+}
+
+/// Opened over the desktop or taskbar: cover the screen with the guide's "no app here" card
+/// instead of silently doing nothing.
+fn show_no_app(app: &AppHandle) {
+    let desk = unsafe { windows::Win32::UI::WindowsAndMessaging::GetDesktopWindow() };
+    show_over(app, Mode::Palette, desk, None);
+}
+
 /// Show the overlay over the app window currently in front. The one window is re-owned to it.
 pub fn show(app: &AppHandle, mode: Mode) {
-    let Some(target) = foreground::target_hwnd() else { return };
-    if foreground::is_excluded(target) {
-        return;
+    let target = foreground::target_hwnd();
+    match target {
+        Some(t) if !foreground::is_excluded(t) => {
+            let app_id = foreground::app_for_hwnd(t);
+            show_over(app, mode, t, app_id);
+        }
+        // Desktop / taskbar / nothing: a tap-and-hold peek has nothing to show; the stay-open guide explains.
+        _ if mode == Mode::Palette => show_no_app(app),
+        _ => {}
     }
+}
+
+fn show_over(app: &AppHandle, mode: Mode, target: HWND, app_id: Option<String>) {
     let t = target.0 as isize;
-    let app_id = foreground::app_for_hwnd(target);
     let my_gen;
     {
         let mut s = SHARED.lock().unwrap();
@@ -269,6 +297,7 @@ pub fn show(app: &AppHandle, mode: Mode) {
 
 fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen: u64) {
     let name = app_id.as_deref().map(appkey::display_name);
+    let elevated = app_id.is_some() && foreground::is_elevated(HWND(t as _));
     let Some(w) = ensure_window(app) else { return };
     // Picture of the app for the blurred background. Take it while the guide is not on screen
     // (a tap shows a peek first; the stay-open guide then reuses the peek's picture).
@@ -294,7 +323,7 @@ fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen
                 SetWindowLongPtrW(h, GWLP_HWNDPARENT, t);
             }
         }
-        let _ = app2.emit_to(LABEL, "target-changed", serde_json::json!({ "app": app_id, "name": name, "hwnd": t }));
+        let _ = app2.emit_to(LABEL, "target-changed", serde_json::json!({ "app": app_id, "name": name, "hwnd": t, "elevated": elevated }));
         let _ = app2.emit_to(LABEL, "overlay-show", serde_json::json!({ "mode": mode, "app": app_id, "name": name, "hwnd": t, "backdrop": snap }));
         place(&w2, t, mode);
         match mode {

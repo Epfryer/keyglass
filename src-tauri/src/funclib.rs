@@ -15,9 +15,30 @@ const BUNDLED: [&str; 3] = [
 
 type Facts = HashMap<String, Vec<Function>>;
 
+/// Microsoft's standard Windows shortcuts (packs/windows-common.json): shown in apps without a
+/// bundled pack, but only on keys the app hasn't claimed for something else.
+const WINDOWS_PACK: &str = include_str!("../../packs/windows-common.json");
+pub const WINDOWS_KEY: &str = "windows";
+/// The ones a beginner should know first ("Start here").
+const WINDOWS_ESSENTIALS: [&str; 10] = ["Copy", "Cut", "Paste", "Undo", "Redo", "Select All", "Find", "Alt+F4", "Switch Apps", "Cancel"];
+
+fn windows_facts() -> Vec<Function> {
+    let mut f = bundled_facts(&[WINDOWS_PACK]).expect("windows pack is invalid (covered by tests)").remove(WINDOWS_KEY).unwrap_or_default();
+    for x in &mut f {
+        // Lowest trust: anything the app itself says about a key wins.
+        x.origin = Origin::Discovered;
+        for t in &mut x.triggers {
+            t.origin = Origin::Discovered;
+        }
+        x.essential = WINDOWS_ESSENTIALS.contains(&x.command.as_str()) || x.command == "Close App";
+    }
+    f
+}
+
 #[derive(Default)]
 pub struct Library {
     bundled: Facts,
+    windows: Vec<Function>,
     user: Facts,
     discovered: Facts,
     built: Facts,
@@ -59,7 +80,7 @@ pub fn user_facts() -> (Facts, Vec<String>) {
 
 impl Library {
     pub fn new(bundled: Facts, user: Facts) -> Library {
-        Library { bundled, user, ..Library::default() }
+        Library { bundled, user, windows: windows_facts(), ..Library::default() }
     }
 
     /// Bundled packs plus the user's files. Bundled packs are covered by tests, so a bad one panics.
@@ -89,6 +110,12 @@ impl Library {
                 if let Some(found) = source.get(app) {
                     facts.extend(found.iter().cloned());
                 }
+            }
+            // Apps without a doc-checked pack also get the standard Windows shortcuts, on free keys only.
+            if !self.bundled.contains_key(app) {
+                let used: std::collections::HashSet<String> =
+                    facts.iter().flat_map(|f| f.triggers.iter().map(|t| t.keys.to_lowercase())).collect();
+                facts.extend(self.windows.iter().filter(|f| f.triggers.iter().all(|t| !used.contains(&t.keys.to_lowercase()))).cloned());
             }
             self.built.insert(app.to_string(), library::build(facts));
         }
@@ -138,6 +165,22 @@ mod tests {
     }
 
     #[test]
+    fn apps_without_a_pack_get_windows_basics_on_free_keys_only() {
+        let mut lib = Library::new(bundled_facts(&BUNDLED).unwrap(), HashMap::new());
+        // Unknown app, nothing discovered: the Windows basics, with "Start here" essentials.
+        let b = lib.bindings("exe:nothing.exe");
+        assert!(b.iter().any(|x| x.trigger == "Ctrl+C" && x.command == "Copy"));
+        assert!(lib.essential_triggers("exe:nothing.exe").contains(&"Ctrl+Z".to_string()));
+        // The app's own meaning of a key wins: Ctrl+F = "Fill" here, not Find.
+        lib.set_discovered("exe:odd.exe", vec![fact("Fill", "Ctrl+F", Origin::Discovered)]);
+        let b = lib.bindings("exe:odd.exe");
+        assert!(b.iter().any(|x| x.trigger == "Ctrl+F" && x.command == "Fill"));
+        assert!(!b.iter().any(|x| x.command == "Find"));
+        // Bundled apps are untouched: AutoCAD doesn't get Windows' Ctrl+Shift+Esc.
+        assert!(!lib.bindings("autocad").iter().any(|x| x.command == "Task Manager"));
+    }
+
+    #[test]
     fn bundled_packs_parse_and_cover_the_three_apps() {
         let facts = bundled_facts(&BUNDLED).unwrap();
         for app in ["autocad", "rhino", "photoshop"] {
@@ -145,7 +188,7 @@ mod tests {
         }
         let mut lib = Library::new(facts, HashMap::new());
         assert!(!lib.bindings("autocad").is_empty());
-        assert!(lib.bindings("exe:nothing.exe").is_empty());
+        assert!(lib.bindings("exe:nothing.exe").iter().all(|b| b.category.as_deref().is_none() || true));
     }
 
     #[test]

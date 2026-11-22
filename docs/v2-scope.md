@@ -126,3 +126,46 @@ Status key: **Done** = implemented, with code or a test as evidence. **Partial**
 | A15 | AI privacy disclosure (not in spec) | `ai.json` can point at a remote endpoint, but the tray label says "my local AI" and doesn't warn when it isn't local. | Show the endpoint host in the toggle and warn if it isn't localhost. | S |
 
 Hard constraint check: there are no keystroke-injection APIs. `SendInput`/`keybd_event` aren't used. The hooks only observe and always `CallNextHookEx` (input.rs). Discovery reads menus and UIA passively (discovery.rs). The constraint holds.
+
+## 4. V2 plan (agreed scope; tick as each lands with tests)
+
+Rule: V2 = every S/M gap below, working and tested. No installer/polish pass until this list is done.
+
+**Getting in and never being stuck**
+- [x] G1 Tray: left-click opens the guide over the last app; "Open guide" item; hotkey-conflict tip
+- [x] G2 No-app copy for "any app"; card when triggered over the desktop
+- [x] G3 Universal Windows shortcuts (Microsoft-sourced, 31, free keys only) so no app is ever empty
+- [x] A12 "Can't help in apps run as administrator" message
+- [ ] A8 Visible error line in the guide (hook/hotkey/settings/AI) with "Copy details"
+
+**Learning**
+- [ ] G4 "Start here" essentials (~10 per app) + filter; Today's 3 uses them
+- [ ] G6 Learning strip: streak, queue, "you looked this up 3 times"; mute per row
+- [ ] G8 Label `ai-unreviewed` text "not yet checked"; review checklist for Ethan (item 4)
+
+**Local AI and discovery**
+- [x] G9/row 69 "Find more shortcuts" menu scan (65bf9a2)
+- [ ] G5 AI status: ping LM Studio on toggle, status line + how-to, re-run for the active app
+- [ ] A15 Show the AI endpoint host; warn when not localhost
+- [ ] G10 Rescan also forgets the active app's discovered cache
+
+**Settings and help**
+- [ ] A7 Settings/help panel in the guide: gestures, usage, AI, text size, reset data, show welcome again
+- [ ] A10 Start with Windows (on from the first-run card)
+- [ ] A9 Reset learning data / clear caches; uninstaller asks about data
+- [ ] First-run tour: welcome -> "try a lesson"
+
+**Accessibility**
+- [ ] A1 Keyboard-only: chips/title on Enter/Space, focusable keys with arrow keys, Tab order
+- [ ] A2 Visible focus ring
+- [ ] A3 Screen reader: combobox/listbox roles, aria-live detail, key labels, focus the welcome card
+- [ ] A4 High contrast / forced-colors theme
+- [ ] A5 Text size 100/125/150% (rem units)
+- [ ] A6 Reduced motion
+
+**Quality**
+- [ ] G14 Test debt (glob packs, PackV2/TooLarge, record_lookup)
+- [ ] Header layout shift when content loads (seen in anyapp test)
+- [ ] Full desktop suite green on the final build
+
+**Waiting for Ethan's decision (large)**: G7 typed-alias counting, G11 CUIx/.kys parsers, A13 non-US layouts + i18n, G12/G13 user packs + third-party widgets, A11 mixed-DPI, A14 updater/CSP.

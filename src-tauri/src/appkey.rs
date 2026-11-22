@@ -33,7 +33,12 @@ pub fn display_name(key: &str) -> String {
 
 /// Windows the overlay never opens over: the desktop/shell and windows without a title.
 pub fn is_excluded_window(class: &str, title: &str) -> bool {
-    matches!(class, "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd") || title.trim().is_empty()
+    // Desktop, taskbars, and the shell's pop-ups (hidden-icons tray, Start/Search) are not apps.
+    matches!(
+        class,
+        "Progman" | "WorkerW" | "Shell_TrayWnd" | "Shell_SecondaryTrayWnd" | "TopLevelWindowForOverflowXamlIsland"
+            | "NotifyIconOverflowWindow" | "XamlExplorerHostIslandWindow" | "Windows.UI.Core.CoreWindow"
+    ) || title.trim().is_empty()
 }
 
 /// Discovery runs for registry apps that list "menu" or "uia" as a source, and for every
@@ -45,6 +50,13 @@ pub fn should_discover(info: Option<&AppInfo>) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shell_popups_are_not_apps() {
+        assert!(is_excluded_window("TopLevelWindowForOverflowXamlIsland", "System tray overflow window."));
+        assert!(is_excluded_window("Windows.UI.Core.CoreWindow", "Start"));
+        assert!(!is_excluded_window("CabinetWClass", "Downloads - File Explorer"));
+    }
 
     #[test]
     fn exe_paths_map_to_app_keys() {
