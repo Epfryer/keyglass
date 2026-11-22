@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustSection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <FileVersion MajorVersion="0" MinorVersion="6" IncrementalVersion="1" UserVersion="0" />
+  <Header>
+    <CommonConfiguration>
+      <CommonItems>
+        <ModifiedRev MajorVersion="18" MinorVersion="0" UserVersion="0" />
+        <PartialMenuFile>custom.cuix</PartialMenuFile>
+        <PartialMenuFile>acetmain.cuix</PartialMenuFile>
+      </CommonItems>
+    </CommonConfiguration>
+  </Header>
+</CustSection>

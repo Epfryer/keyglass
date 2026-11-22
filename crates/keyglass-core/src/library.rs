@@ -51,6 +51,17 @@ pub fn function_id(command: &str) -> String {
         .to_ascii_lowercase()
 }
 
+/// Who owns a key when two sources bind it to different commands: Discovered < Pack < File < User.
+/// (Wording still follows `Origin` order, where Pack outranks File.)
+fn key_rank(origin: Origin) -> u8 {
+    match origin {
+        Origin::Discovered => 0,
+        Origin::Pack => 1,
+        Origin::File => 2,
+        Origin::User => 3,
+    }
+}
+
 fn trigger_key(trigger: &Trigger) -> (BindingKind, String) {
     (trigger.kind, trigger.keys.to_ascii_uppercase())
 }
@@ -95,19 +106,20 @@ pub fn build(mut facts: Vec<Function>) -> Vec<Function> {
         }
     }
 
-    // A higher-origin binding owns a key globally, so a lower-origin remapping
-    // cannot leave the old command trigger active.
-    let mut owners: HashMap<(BindingKind, String), Origin> = HashMap::new();
+    // A higher-ranked binding owns a key globally, so a lower-ranked remapping
+    // cannot leave the old command trigger active. For key ownership the user's own
+    // app files (File) outrank bundled packs: they are what the app really does on this PC.
+    let mut owners: HashMap<(BindingKind, String), u8> = HashMap::new();
     for function in merged.values() {
         for trigger in &function.triggers {
             owners.entry(trigger_key(trigger))
-                .and_modify(|origin| *origin = (*origin).max(trigger.origin))
-                .or_insert(trigger.origin);
+                .and_modify(|rank| *rank = (*rank).max(key_rank(trigger.origin)))
+                .or_insert(key_rank(trigger.origin));
         }
     }
     for function in merged.values_mut() {
         function.triggers.retain(|trigger| {
-            owners.get(&trigger_key(trigger)).is_some_and(|origin| *origin == trigger.origin)
+            owners.get(&trigger_key(trigger)).is_some_and(|rank| *rank == key_rank(trigger.origin))
         });
     }
 
@@ -172,6 +184,31 @@ mod tests {
         assert_eq!(save.title.as_deref(), Some("Save"));
         assert_eq!(save.triggers.len(), 2);
         assert!(result.iter().find(|f| f.id == "circle").unwrap().triggers.is_empty());
+    }
+
+    #[test]
+    fn users_file_remap_beats_the_bundled_pack_but_same_keys_stay_bundled() {
+        let mut levels = fact("Levels", Origin::Pack, Some("Levels"), "Ctrl+L");
+        levels.triggers[0].kind = BindingKind::Shortcut;
+        let mut mine = fact("Curves", Origin::File, None, "ctrl+l");
+        mine.triggers[0].kind = BindingKind::Shortcut;
+        let mut save = fact("Save", Origin::Pack, Some("Save"), "Ctrl+S");
+        save.triggers[0].kind = BindingKind::Shortcut;
+        let mut file_save = fact("Save", Origin::File, None, "Ctrl+S");
+        file_save.triggers[0].kind = BindingKind::Shortcut;
+        let result = build(vec![levels, mine, save, file_save]);
+        let get = |id: &str| result.iter().find(|f| f.id == id).unwrap();
+        assert!(get("levels").triggers.is_empty());
+        assert_eq!(get("curves").triggers[0].origin, Origin::File);
+        assert_eq!(get("save").triggers.len(), 1);
+        assert_eq!(get("save").triggers[0].origin, Origin::Pack);
+        // A user pack still beats the file.
+        let mut user = fact("Curves", Origin::User, None, "Ctrl+M");
+        user.triggers[0].kind = BindingKind::Shortcut;
+        let mut file_m = fact("Hue", Origin::File, None, "Ctrl+M");
+        file_m.triggers[0].kind = BindingKind::Shortcut;
+        let result = build(vec![file_m, user]);
+        assert!(result.iter().find(|f| f.id == "hue").unwrap().triggers.is_empty());
     }
 
     #[test]

@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!--
+Warning! Do not edit the contents of this file.
+-->
+<AcceleratorRoot xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <MenuAccelerator UID="MA_0001">
+    <ModifiedRev MajorVersion="16" MinorVersion="2" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="CTRL" AccelChar="K" bUseVirtual="false" />
+      <MenuItem>
+        <MacroRef MenuMacroID="ID_Hyperlink" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+  <MenuAccelerator UID="MA_0036">
+    <ModifiedRev MajorVersion="19" MinorVersion="0" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="CTRL" VirtualChar="F2" bUseVirtual="true" />
+      <MenuItem>
+        <MacroRef MenuMacroID="ID_Textscr" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+  <MenuAccelerator UID="MA_0002">
+    <ModifiedRev MajorVersion="16" MinorVersion="2" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="CTRL" AccelChar="L" bUseVirtual="false" />
+      <MenuItem>
+        <MacroRef MenuMacroID="MM_0005" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+  <MenuAccelerator UID="MA_0030">
+    <ModifiedRev MajorVersion="16" MinorVersion="2" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="CTRL" AccelChar="H" bUseVirtual="false" />
+      <MenuItem>
+        <MacroRef MenuMacroID="MM_1557" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+  <MenuAccelerator UID="MA_0021">
+    <ModifiedRev MajorVersion="16" MinorVersion="2" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="SHIFT+CTRL" AccelChar="S" bUseVirtual="false" />
+      <MenuItem>
+        <MacroRef MenuMacroID="ID_Saveas" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+  <MenuAccelerator UID="MA_0012">
+    <ModifiedRev MajorVersion="16" MinorVersion="2" UserVersion="0" />
+    <Accelerator>
+      <KeyCombo accKeys="CTRL" AccelChar="S" bUseVirtual="false" />
+      <MenuItem>
+        <MacroRef MenuMacroID="ID_Save" />
+      </MenuItem>
+    </Accelerator>
+  </MenuAccelerator>
+</AcceleratorRoot>

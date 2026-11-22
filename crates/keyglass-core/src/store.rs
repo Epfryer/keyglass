@@ -34,10 +34,19 @@ impl Library {
     }
 }
 
-/// Reads the user's own alias files. Never fails: problems are returned as warnings.
+/// Reads the user's own alias/shortcut files. Never fails: problems are returned as warnings.
 pub fn load_user_bindings(appdata: &Path) -> (Vec<(AppId, Vec<Binding>)>, Vec<String>) {
+    let program_files = std::env::var_os("ProgramFiles").map(std::path::PathBuf::from);
+    load_user_bindings_from(appdata, program_files.as_deref())
+}
+
+/// `program_files` locates the install's default CUIx/.kys so only the user's changes are kept
+/// (without it the whole user file is used). Files are only read, never written.
+pub fn load_user_bindings_from(appdata: &Path, program_files: Option<&Path>) -> (Vec<(AppId, Vec<Binding>)>, Vec<String>) {
     let mut found = Vec::new();
     let mut warnings = Vec::new();
+    load_acad_cuix(appdata, program_files, &mut found, &mut warnings);
+    load_photoshop_kys(appdata, program_files, &mut found, &mut warnings);
     if let Some(p) = discover::acad_pgp(appdata) {
         match std::fs::read(&p) {
             Ok(bytes) => found.push((AppId::AutoCad, parsers::acad_pgp::parse(&String::from_utf8_lossy(&bytes)))),
@@ -54,6 +63,85 @@ pub fn load_user_bindings(appdata: &Path) -> (Vec<(AppId, Vec<Binding>)>, Vec<St
         }
     }
     (found, warnings)
+}
+
+/// One CUIx minus what the install's default copy of the same file already has.
+fn read_cuix(path: &Path, program_files: Option<&Path>) -> Result<parsers::acad_cuix::Cuix, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut cuix = parsers::acad_cuix::parse(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+    let defaults = program_files
+        .and_then(|pf| discover::install_default(path, pf))
+        .and_then(|d| std::fs::read(d).ok())
+        .and_then(|b| parsers::acad_cuix::parse(&b).ok());
+    if let Some(d) = defaults {
+        cuix.bindings = parsers::acad_cuix::changed(&cuix.bindings, &d.bindings);
+    }
+    Ok(cuix)
+}
+
+/// Main acad.cuix/acadlt.cuix plus the partial CUIx files its Header lists.
+fn load_acad_cuix(appdata: &Path, program_files: Option<&Path>, found: &mut Vec<(AppId, Vec<Binding>)>, warnings: &mut Vec<String>) {
+    let Some(main) = discover::acad_cuix(appdata) else { return };
+    let mut bindings = Vec::new();
+    let partials = match read_cuix(&main, program_files) {
+        Ok(c) => {
+            bindings.extend(c.bindings);
+            c.partials
+        }
+        Err(w) => {
+            warnings.push(w);
+            Vec::new()
+        }
+    };
+    let dir = main.parent().unwrap_or(Path::new("."));
+    let mut seen = std::collections::HashSet::new();
+    for name in partials {
+        let path = dir.join(&name); // absolute names replace `dir`
+        if !path.is_file() || path == main || !seen.insert(name.to_ascii_lowercase()) {
+            continue;
+        }
+        match read_cuix(&path, program_files) {
+            Ok(c) => bindings.extend(c.bindings),
+            Err(w) => warnings.push(w),
+        }
+    }
+    if !bindings.is_empty() {
+        found.push((AppId::AutoCad, bindings));
+    }
+}
+
+/// The first readable Photoshop shortcut set (active set first), minus the install's default set.
+fn load_photoshop_kys(appdata: &Path, program_files: Option<&Path>, found: &mut Vec<(AppId, Vec<Binding>)>, warnings: &mut Vec<String>) {
+    use parsers::ps_kys;
+    for path in discover::photoshop_shortcut_files(appdata) {
+        let entries = match std::fs::read(&path) {
+            Ok(bytes) => ps_kys::parse(&ps_kys::decode(&bytes)),
+            Err(e) => Err(e.to_string()),
+        };
+        let entries = match entries {
+            Ok(e) => e,
+            Err(e) => {
+                // .psp files may use another format; only a broken .kys is worth a warning.
+                if path.extension().is_some_and(|x| x.eq_ignore_ascii_case("kys")) {
+                    warnings.push(format!("{}: {e}", path.display()));
+                }
+                continue;
+            }
+        };
+        let defaults = program_files
+            .and_then(|pf| discover::photoshop_default_kys(&path, pf))
+            .and_then(|d| std::fs::read(d).ok())
+            .and_then(|b| ps_kys::parse(&ps_kys::decode(&b)).ok());
+        let entries = match defaults {
+            Some(d) => ps_kys::changed(&entries, &d),
+            None => entries,
+        };
+        let bindings = ps_kys::to_bindings(&entries);
+        if !bindings.is_empty() {
+            found.push((AppId::Photoshop, bindings));
+        }
+        return;
+    }
 }
 
 #[cfg(test)]

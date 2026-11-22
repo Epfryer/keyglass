@@ -1,0 +1,39 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<photoshop-keyboard-shortcuts version="4" filename="$$$/FileName/Presets/KeyboardCustomization/DefaultKeyboardShortcuts=Default Keyboard Shortcuts" modified="0" multi-undo="1">
+	<command kind="dynamic" name="Vanishing Point">
+		<shortcut>Alt+Ctrl+V</shortcut>
+	</command>
+	<command kind="static" id="10" name="New...">
+		<shortcut>Ctrl+N</shortcut>
+	</command>
+	<command kind="static" id="30" name="Save">
+		<shortcut>Ctrl+S</shortcut>
+	</command>
+	<command kind="static" id="103" name="Cut">
+		<shortcut>Ctrl+X</shortcut>
+		<shortcut>F2</shortcut>
+	</command>
+	<command kind="static" id="1004" name="Zoom In">
+		<shortcut>Ctrl++</shortcut>
+		<shortcut>Ctrl+=</shortcut>
+	</command>
+	<command kind="static" id="1801" name="Levels...">
+		<shortcut>Ctrl+L</shortcut>
+	</command>
+	<command kind="static" id="5985" name="Quick Compare">
+		<shortcut></shortcut>
+	</command>
+	<command kind="static" id="1824" name="Black &amp; White...">
+		<shortcut>Alt+Shift+Ctrl+B</shortcut>
+	</command>
+  	<tool name="Move Tool" type="1" key="1819113074">V</tool>
+	<tool name="Lasso Tool" type="1" key="1818325871">L</tool>
+	<tool name="Polygonal Lasso Tool" type="1" key="1885826926">L</tool>
+	<tool name="Blur Tool" type="1" key="1651275122"></tool>
+	<tool name="Default Foreground/Background Colors" type="2">D</tool>
+	<tool name="First Brush" type="13">&lt;</tool>
+	<taskspace name="Select and Mask">
+		<taskspace-tool name="Quick Selection Tool" type="1" key="1902867308">W</taskspace-tool>
+		<taskspace-property name="Decontaminate Colors"></taskspace-property>
+	</taskspace>
+</photoshop-keyboard-shortcuts>
