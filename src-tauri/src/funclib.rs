@@ -160,6 +160,16 @@ impl Library {
             .collect()
     }
 
+    /// Typed command aliases of the app (AutoCAD acad.pgp, Rhino aliases): "L", "CO".
+    pub fn alias_triggers(&mut self, app: &str) -> Vec<String> {
+        self.functions(app)
+            .iter()
+            .flat_map(|f| f.triggers.iter())
+            .filter(|t| t.kind == BindingKind::Alias)
+            .map(|t| t.keys.clone())
+            .collect()
+    }
+
     /// Shortcut chords of the functions every beginner should learn first.
     pub fn essential_triggers(&mut self, app: &str) -> Vec<String> {
         self.functions(app)
@@ -215,6 +225,16 @@ mod tests {
         assert!(!b.iter().any(|x| x.command == "Find"));
         // Bundled apps are untouched: AutoCAD doesn't get Windows' Ctrl+Shift+Esc.
         assert!(!lib.bindings("autocad").iter().any(|x| x.command == "Task Manager"));
+    }
+
+    #[test]
+    fn alias_triggers_lists_only_typed_aliases() {
+        let mut alias = fact("LINE", "L", Origin::File);
+        alias.triggers[0].kind = BindingKind::Alias;
+        let user = HashMap::from([("autocad".to_string(), vec![alias])]);
+        let mut lib = Library::new(bundled_facts(&BUNDLED).unwrap(), user);
+        assert_eq!(lib.alias_triggers("autocad"), vec!["L".to_string()]);
+        assert!(!lib.shortcut_triggers("autocad").contains(&"L".to_string()));
     }
 
     #[test]

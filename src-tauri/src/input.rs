@@ -24,6 +24,8 @@ enum Ev {
     ButtonUp,
     /// A known shortcut of the active app was used (app key, canonical chord).
     Used(String, String),
+    /// A known typed command alias was entered (app key, alias). Never any other text.
+    Typed(String, String),
 }
 
 static TX: OnceLock<Sender<Ev>> = OnceLock::new();
@@ -59,6 +61,12 @@ unsafe extern "system" fn kb_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT 
         } else if down || up {
             let _ = usage::on_key(k.vkCode, down); // modifiers only update the matcher's state
         }
+        // Opt-in typed aliases (AutoCAD/Rhino): only a whole known alias ever leaves usage.rs.
+        if down || up {
+            if let Some((app, alias)) = usage::on_typed_key(k.vkCode, down) {
+                send(Ev::Typed(app, alias));
+            }
+        }
     }
     CallNextHookEx(None, code, wp, lp)
 }
@@ -68,7 +76,10 @@ unsafe extern "system" fn mouse_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESU
         let m = &*(lp.0 as *const MSLLHOOKSTRUCT);
         match wp.0 as u32 {
             WM_MOUSEMOVE => send(Ev::Move(m.pt.x, m.pt.y, m.time as u64)),
-            WM_LBUTTONDOWN | WM_RBUTTONDOWN | WM_MBUTTONDOWN | WM_XBUTTONDOWN => send(Ev::ButtonDown),
+            WM_LBUTTONDOWN | WM_RBUTTONDOWN | WM_MBUTTONDOWN | WM_XBUTTONDOWN => {
+                usage::on_click(); // a click ends any half-typed command
+                send(Ev::ButtonDown)
+            }
             WM_LBUTTONUP | WM_RBUTTONUP | WM_MBUTTONUP | WM_XBUTTONUP => send(Ev::ButtonUp),
             _ => {}
         }
@@ -116,6 +127,12 @@ pub fn spawn(app: AppHandle) {
                     // Shortcuts typed into KeyGlass's own search box are not use of the app.
                     if !keyglass_in_front() {
                         learning::record_use_and_notify(&app, &key, &chord);
+                    }
+                }
+                Ev::Typed(key, alias) => {
+                    if !keyglass_in_front() {
+                        debug(&format!("typed alias {alias}"));
+                        learning::record_use_and_notify(&app, &key, &alias);
                     }
                 }
                 Ev::ButtonDown => {

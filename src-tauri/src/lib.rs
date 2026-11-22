@@ -35,7 +35,12 @@ pub fn refresh_usage(app: &tauri::AppHandle) {
         Some(a) => usage::known_chords(&state.library.lock().unwrap().shortcut_triggers(&a.key)),
         None => Vec::new(),
     };
+    let aliases = match &active {
+        Some(a) => state.library.lock().unwrap().alias_triggers(&a.key),
+        None => Vec::new(),
+    };
     usage::set_context(active.map(|a| a.key), known);
+    usage::set_aliases(aliases);
 }
 
 /// Tray "Rescan shortcut files": re-read the user's own files, keep what was discovered.
