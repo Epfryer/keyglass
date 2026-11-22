@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "app": "autocad",
+  "writer": "openai/gpt-5.6-luna",
+  "checker": "anthropic/claude-haiku-5.5",
+  "lessons": [
+    {
+      "id": "start-and-save-a-drawing",
+      "title": "Start and save a drawing",
+      "goal": "You have a new drawing with suitable units and a saved file.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "new",
+          "say": "Start a new drawing using a template."
+        },
+        {
+          "command": "units",
+          "say": "Set the drawing units for your project."
+        },
+        {
+          "command": "qsave",
+          "say": "Save the drawing with a clear file name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "draw-a-simple-room",
+      "title": "Draw a simple room",
+      "goal": "You have a rectangular room outline with an inner wall line.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectang",
+          "say": "Draw a rectangle for the outside of the room."
+        },
+        {
+          "command": "offset",
+          "say": "Create a parallel inner line for the wall thickness."
+        },
+        {
+          "command": "qsave",
+          "say": "Save the room drawing."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "add-a-doorway-opening",
+      "title": "Add a doorway opening",
+      "goal": "You have a room outline with a clean doorway opening.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "line",
+          "say": "Draw lines across the wall where the doorway will be."
+        },
+        {
+          "command": "trim",
+          "say": "Cut away the wall lines to create the opening."
+        },
+        {
+          "command": "arc",
+          "say": "Draw a curved swing line from the doorway corner."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "add-repeated-windows",
+      "title": "Add repeated windows",
+      "goal": "You have one window symbol copied along a wall.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectang",
+          "say": "Draw a narrow rectangle as a window symbol."
+        },
+        {
+          "command": "copy",
+          "say": "Place another window on the same wall."
+        },
+        {
+          "command": "array",
+          "say": "Repeat the window symbols at regular spacing."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "measure-the-room",
+      "title": "Measure the room",
+      "goal": "You know the room area, a key distance, and one displayed dimension.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "area",
+          "say": "Select the room boundary to measure its area."
+        },
+        {
+          "command": "dist",
+          "say": "Measure the distance across one room wall."
+        },
+        {
+          "command": "dimlinear",
+          "say": "Place a linear dimension along that wall."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-and-reuse-a-block",
+      "title": "Create and reuse a block",
+      "goal": "You have a reusable block for a repeated drawing symbol.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "block",
+          "say": "Create a named block from the selected window symbol."
+        },
+        {
+          "command": "insert",
+          "say": "Open the Blocks palette and place another copy."
+        },
+        {
+          "command": "copy",
+          "say": "Copy the inserted block to another location."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "prepare-a-layout-for-printing",
+      "title": "Prepare a layout for printing",
+      "goal": "You have a layout viewport showing the model ready for PDF output.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "layout",
+          "say": "Create or switch to a drawing layout."
+        },
+        {
+          "command": "mview",
+          "say": "Create a viewport that displays the model."
+        },
+        {
+          "command": "exportpdf",
+          "say": "Create a PDF from the drawing layout."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "clean-up-a-floor-plan",
+      "title": "Clean up a floor plan",
+      "goal": "You have a cleaner plan with joined linework, rounded corners, and corrected lengths.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "join",
+          "say": "Join connected line segments into one object."
+        },
+        {
+          "command": "fillet",
+          "say": "Round a selected corner where two objects meet."
+        },
+        {
+          "command": "stretch",
+          "say": "Adjust a wall or room edge without moving the rest."
+        },
+        {
+          "command": "qsave",
+          "say": "Save the cleaned-up floor plan."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "label-rooms-and-features",
+      "title": "Label rooms and features",
+      "goal": "Your plan has room labels and a note pointing to a feature.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "text",
+          "say": "Place a short label inside the room."
+        },
+        {
+          "command": "mtext",
+          "say": "Add a larger note with several lines."
+        },
+        {
+          "command": "leader",
+          "say": "Connect a note to a doorway or other feature."
+        }
+      ],
+      "status": "ai-unreviewed",
+      "issue": "The leader step says to connect a note, but the leader explanation only supports attaching annotation created through its own Annotation options (Mtext creates a new note). It doesn't explain how to c"
+    },
+    {
+      "id": "hatch-a-floor-area",
+      "title": "Hatch a floor area",
+      "goal": "You have a visible hatch pattern inside a closed floor area.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "hatch",
+          "say": "Choose Internal Point, Select Objects, or Draw Boundary; specify the boundary, then press Enter twice to apply the hatch."
+        },
+        {
+          "command": "hatchedit",
+          "say": "Select the hatch and adjust its pattern, scale, or angle so it reads clearly."
+        },
+        {
+          "command": "hatchtoback",
+          "say": "Send the hatch behind the drawing lines."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "organize-drawing-layers",
+      "title": "Organize drawing layers",
+      "goal": "Your drawing objects are assigned to separate layers for walls, windows, and notes.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "layer",
+          "say": "Create layers named Walls, Windows, and Notes."
+        },
+        {
+          "command": "properties",
+          "say": "Select wall objects and set their Layer property to Walls."
+        },
+        {
+          "command": "properties",
+          "say": "Select window objects and set their Layer property to Windows."
+        },
+        {
+          "command": "properties",
+          "say": "Select note objects and set their Layer property to Notes."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "attach-a-reference-drawing",
+      "title": "Attach a reference drawing",
+      "goal": "You have another drawing linked into the current plan and cropped to the needed area.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "xattach",
+          "say": "Link another drawing file into the current drawing."
+        },
+        {
+          "command": "xref",
+          "say": "Open the external references palette to review the linked file."
+        },
+        {
+          "command": "xclip",
+          "say": "Crop the reference so only the useful area appears."
+        }
+      ],
+      "status": "ai-unreviewed",
+      "issue": "The xclip step omits selecting the external reference first, which the xclip explanation requires before choosing a boundary. The lesson has no step for that selection, so the crop can't be done as wr"
+    }
+  ]
+}

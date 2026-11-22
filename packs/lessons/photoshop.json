@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "app": "photoshop",
+  "writer": "openai/gpt-5.6-luna",
+  "checker": "anthropic/claude-haiku-5.5",
+  "lessons": [
+    {
+      "id": "view-and-save-a-photo",
+      "title": "View and save a photo",
+      "goal": "You have checked your photo at useful sizes and saved a working copy.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "fit on screen",
+          "say": "Fit the whole photo on screen so you can see it clearly."
+        },
+        {
+          "command": "zoom in",
+          "say": "Zoom in to inspect an important detail."
+        },
+        {
+          "command": "100% zoom",
+          "say": "View the photo at its most accurate pixel size."
+        },
+        {
+          "command": "save as",
+          "say": "Save a working copy with a new name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "crop-a-photo",
+      "title": "Crop a photo",
+      "goal": "You have a cleaner photo with unwanted edges removed.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "fit on screen",
+          "say": "Fit the photo on screen so you can judge its overall composition."
+        },
+        {
+          "command": "crop tools",
+          "say": "Frame the part of the photo you want to keep, then apply the crop."
+        },
+        {
+          "command": "save",
+          "say": "Save the cropped photo."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "brighten-a-dark-photo",
+      "title": "Brighten a dark photo",
+      "goal": "You have a photo with a more useful range of light and shadow.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "fit on screen",
+          "say": "Fit the photo on screen so you can judge its brightness."
+        },
+        {
+          "command": "levels",
+          "say": "Adjust the photo’s shadows, midtones, and highlights."
+        },
+        {
+          "command": "save",
+          "say": "Save the improved photo."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "improve-photo-colours",
+      "title": "Improve photo colours",
+      "goal": "You have a photo with stronger or more balanced colours.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "fit on screen",
+          "say": "Fit the photo on screen so you can judge its colours."
+        },
+        {
+          "command": "hue/saturation",
+          "say": "Adjust the photo’s hue, saturation, and lightness."
+        },
+        {
+          "command": "save",
+          "say": "Save the colour-adjusted photo."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "remove-a-small-blemish",
+      "title": "Remove a small blemish",
+      "goal": "You have a cleaner-looking photo with one small distraction removed.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "zoom in",
+          "say": "Zoom in until the blemish is easy to see."
+        },
+        {
+          "command": "clone stamp tools",
+          "say": "Copy nearby clean pixels over the blemish."
+        },
+        {
+          "command": "zoom out",
+          "say": "Zoom out and check the repaired area in the whole photo."
+        },
+        {
+          "command": "save",
+          "say": "Save the retouched photo."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-a-separate-object-layer",
+      "title": "Create a separate object layer",
+      "goal": "You have a selected object copied onto its own layer.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "zoom in",
+          "say": "Zoom in so you can trace the object more carefully."
+        },
+        {
+          "command": "lasso tools",
+          "say": "Draw around the object you want to separate."
+        },
+        {
+          "command": "layer via copy",
+          "say": "Copy the selected object into a new layer."
+        },
+        {
+          "command": "move tool",
+          "say": "Move the copied object slightly to check its separate layer."
+        },
+        {
+          "command": "save as",
+          "say": "Save this version with a new name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "add-a-simple-photo-caption",
+      "title": "Add a simple photo caption",
+      "goal": "You have a photo with editable text placed on top.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "fit on screen",
+          "say": "Fit the photo on screen so you can choose a clear caption area."
+        },
+        {
+          "command": "type tools",
+          "say": "Add a short caption to the photo."
+        },
+        {
+          "command": "move tool",
+          "say": "Move the caption to a suitable position."
+        },
+        {
+          "command": "save as",
+          "say": "Save the captioned photo with a new name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "draw-a-simple-floor-plan",
+      "title": "Draw a simple floor plan",
+      "goal": "You have a basic floor plan made from organized shapes.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "new layer",
+          "say": "Create a separate layer for the floor plan."
+        },
+        {
+          "command": "shape tools",
+          "say": "Draw the first room shape."
+        },
+        {
+          "command": "shape tools",
+          "say": "Draw more shapes for the remaining rooms."
+        },
+        {
+          "command": "group layers",
+          "say": "Group the floor plan layers to keep them organized."
+        },
+        {
+          "command": "save as",
+          "say": "Save the floor plan with a new name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "paint-a-sampled-colour",
+      "title": "Paint a sampled colour",
+      "goal": "You have added a small painted detail using a colour from the photo.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "eyedropper tools",
+          "say": "Sample a colour from the photo."
+        },
+        {
+          "command": "new layer",
+          "say": "Create a separate layer for your painted detail."
+        },
+        {
+          "command": "brush tools",
+          "say": "Paint a small detail with the sampled colour."
+        },
+        {
+          "command": "save as",
+          "say": "Save the result with a new name."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-an-inverted-colour-effect",
+      "title": "Create an inverted colour effect",
+      "goal": "You have a saved version of the photo with its colours reversed.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "save as",
+          "say": "Save a new copy before changing the photo."
+        },
+        {
+          "command": "select all",
+          "say": "Select all pixels on the current layer."
+        },
+        {
+          "command": "invert",
+          "say": "Invert the photo’s colours to create an opposite-colour effect."
+        },
+        {
+          "command": "save",
+          "say": "Save the inverted version."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "lighten-a-local-area",
+      "title": "Lighten a local area",
+      "goal": "You have painted over one area with Dodge to lighten it.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "zoom in",
+          "say": "Zoom in on the area you want to lighten."
+        },
+        {
+          "command": "dodge / burn / sponge",
+          "say": "Choose Dodge, then paint over the area to lighten it."
+        },
+        {
+          "command": "zoom out",
+          "say": "Zoom out and check the result in context."
+        },
+        {
+          "command": "save",
+          "say": "Save the adjusted photo."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "make-a-photo-collage",
+      "title": "Make a photo collage",
+      "goal": "You have created a small collage from copied parts of one photo.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "marquee tools",
+          "say": "Select a rectangular part of the photo."
+        },
+        {
+          "command": "layer via copy",
+          "say": "Copy that selected part into a new layer."
+        },
+        {
+          "command": "free transform",
+          "say": "Resize or rotate the copied part."
+        },
+        {
+          "command": "move tool",
+          "say": "Move it into a new collage position."
+        },
+        {
+          "command": "group layers",
+          "say": "Group the collage layers to keep them organized."
+        },
+        {
+          "command": "save as",
+          "say": "Save the collage with a new name."
+        }
+      ],
+      "status": "ai-unreviewed",
+      "issue": "The goal promises a collage from copied parts (plural), but the steps copy only one selection into one layer. The group step needs multiple layers, and the lesson has no step to repeat the select, cop"
+    }
+  ]
+}

@@ -121,3 +121,19 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 
 /* Steps and tip under the highlighted row in the list */
 #results .more { display: block; font-size: 12px; line-height: 1.35; color: rgba(255,255,255,0.62); margin-top: 2px; }
+
+/* Lessons: task-first cards and the step-by-step view */
+#results .lesson-card { display: flex; gap: 12px; align-items: center; padding: 8px; margin: 3px 0; border-radius: 10px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); }
+#results .lesson-card:hover { background: rgba(255, 255, 255, 0.10); }
+#results .lesson-tag { flex: none; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 7px; border-radius: 999px; background: rgba(110, 200, 255, 0.18); color: #9fdcff; }
+#results .lesson-head { display: flex; flex-direction: column; gap: 4px; padding: 6px 6px 10px; }
+#results .lesson-head .filter { align-self: flex-start; margin-bottom: 4px; }
+#results .lesson-head strong { font-size: 16px; }
+#results .step-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+  font-size: 12px; background: rgba(255, 255, 255, 0.12); }
+#results .lesson-step.done .step-n { background: #3fbf7f; color: #0b1a12; }
+#results .lesson-step .how { width: 170px; }
+#dropdown[data-lesson="1"] .filter-row { display: none; }
+#results .lesson-step .text strong { font-weight: 600; font-size: 14px; }

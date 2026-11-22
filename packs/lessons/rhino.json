@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "app": "rhino",
+  "writer": "openai/gpt-5.6-luna",
+  "checker": "anthropic/claude-haiku-5.5",
+  "lessons": [
+    {
+      "id": "stack-matching-blocks",
+      "title": "Stack matching blocks",
+      "goal": "You have two matching blocks arranged at different positions.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw a rectangle for the first block."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Create a surface from the rectangle."
+        },
+        {
+          "command": "extrudesrf",
+          "say": "Extend the surface into a solid block."
+        },
+        {
+          "command": "copy",
+          "say": "Duplicate the solid block."
+        },
+        {
+          "command": "move",
+          "say": "Move the duplicate beside the first block."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-a-room-outline",
+      "title": "Create a room outline",
+      "goal": "You have two matching rectangular outlines showing a simple room boundary.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw the outside boundary of a room."
+        },
+        {
+          "command": "offset",
+          "say": "Create a matching inner boundary."
+        },
+        {
+          "command": "zoom extents",
+          "say": "Show both room outlines clearly."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-a-solid-block",
+      "title": "Create a solid block",
+      "goal": "You have a simple rectangular solid.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw a closed rectangular footprint using two opposite corner points."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Select the rectangle and create a planar surface."
+        },
+        {
+          "command": "extrudesrf",
+          "say": "Select the surface, set a distance such as 10, and choose Solid=Yes."
+        },
+        {
+          "command": "save",
+          "say": "Save the block model."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-a-round-solid",
+      "title": "Create a round solid",
+      "goal": "You have a simple cylindrical solid.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "circle",
+          "say": "Draw a circle for the cylinder footprint."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Create a flat surface inside the circle."
+        },
+        {
+          "command": "extrudesrf",
+          "say": "Specify a positive distance, then choose Solid=Yes to create the solid."
+        },
+        {
+          "command": "zoom extents",
+          "say": "Show the complete cylinder."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "reshape-a-lofted-surface",
+      "title": "Reshape a lofted surface",
+      "goal": "You have rebuilt a lofted surface and moved a control point to change its shape.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "curve",
+          "say": "Draw the first profile curve."
+        },
+        {
+          "command": "curve",
+          "say": "Draw a second profile curve."
+        },
+        {
+          "command": "loft",
+          "say": "Create a surface through the profile curves."
+        },
+        {
+          "command": "rebuild",
+          "say": "Reconstruct the surface with editable control points."
+        },
+        {
+          "command": "pointson",
+          "say": "Show the surface control points."
+        },
+        {
+          "command": "move",
+          "say": "Select a control point and move it to reshape the surface."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "render-and-save-a-simple-study",
+      "title": "Render and save a simple study",
+      "goal": "You have rendered a simple solid model and saved the Rhino model; the render image remains unsaved.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw a rectangle for a small building mass."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Create a surface from the rectangle."
+        },
+        {
+          "command": "extrudesrf",
+          "say": "Extend the surface into a solid."
+        },
+        {
+          "command": "render",
+          "say": "Render the model; the image appears in the Render Window but is not saved here."
+        },
+        {
+          "command": "save",
+          "say": "Save the Rhino model."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "make-a-flat-panel",
+      "title": "Make a flat panel",
+      "goal": "You have a flat rectangular panel grouped as one object.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw a rectangle for the panel outline."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Select the rectangle and create a flat surface."
+        },
+        {
+          "command": "group",
+          "say": "Select the surface and group it."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "mirror-a-simple-emblem",
+      "title": "Mirror a simple emblem",
+      "goal": "You have matching shapes mirrored across a center line.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "circle",
+          "say": "Draw a circle for the emblem."
+        },
+        {
+          "command": "rectangle",
+          "say": "Draw a small rectangle beside it."
+        },
+        {
+          "command": "mirror",
+          "say": "Select both shapes and mirror them across a center line."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "reshape-a-curve",
+      "title": "Reshape a curve",
+      "goal": "You have a curve adjusted by moving one of its control points.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "curve",
+          "say": "Draw an open curve."
+        },
+        {
+          "command": "pointson",
+          "say": "Select the curve to show its control points."
+        },
+        {
+          "command": "move",
+          "say": "Select one control point and move it to reshape the curve."
+        },
+        {
+          "command": "pointsoff",
+          "say": "Hide the control points."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "create-a-loft-through-profiles",
+      "title": "Create a loft through profiles",
+      "goal": "Create a smooth surface passing through several profile curves in a controlled order.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "curve",
+          "say": "Draw the first profile curve, then press Enter to finish it."
+        },
+        {
+          "command": "curve",
+          "say": "Draw a second profile beside it, then press Enter to finish it."
+        },
+        {
+          "command": "curve",
+          "say": "Draw a third profile beside the others, then press Enter to finish it."
+        },
+        {
+          "command": "loft",
+          "say": "Select the three profiles in order, press Enter, then accept suitable Loft options to create the surface."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "sweep-a-profile-along-a-path",
+      "title": "Sweep a profile along a path",
+      "goal": "You have a surface following a curved path.",
+      "level": "next steps",
+      "steps": [
+        {
+          "command": "curve",
+          "say": "Draw a curved path, then press Enter to finish it."
+        },
+        {
+          "command": "circle",
+          "say": "Draw a circle centered at the path’s starting point."
+        },
+        {
+          "command": "sweep1",
+          "say": "Select the path, press Enter; select the circle, press Enter to complete the sweep."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "make-a-surface-opening",
+      "title": "Make a surface opening",
+      "goal": "You have a planar surface with a circular opening.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "rectangle",
+          "say": "Draw a rectangle for the outside boundary."
+        },
+        {
+          "command": "circle",
+          "say": "Draw a circle inside the rectangle."
+        },
+        {
+          "command": "curveboolean",
+          "say": "Select both curves, click the band between them, then press Enter to create its boundary curves."
+        },
+        {
+          "command": "planarsrf",
+          "say": "Select the outer and inner boundary curves, then create a planar surface with the circular opening."
+        }
+      ],
+      "status": "ai-checked"
+    },
+    {
+      "id": "organize-and-hide-objects",
+      "title": "Organize and hide objects",
+      "goal": "You have related objects grouped and temporarily hidden from view.",
+      "level": "first steps",
+      "steps": [
+        {
+          "command": "selwindow",
+          "say": "Select the objects by dragging a window around them."
+        },
+        {
+          "command": "group",
+          "say": "Group the selected objects together."
+        },
+        {
+          "command": "hide",
+          "say": "Hide the selected group."
+        },
+        {
+          "command": "show",
+          "say": "Show hidden objects again."
+        }
+      ],
+      "status": "ai-unreviewed",
+      "issue": "The hide step says \"Hide the selected group\", but the group command's explanation doesn't say the group stays selected, and the hide explanation requires selecting the objects. The lesson needs a step"
+    }
+  ]
+}

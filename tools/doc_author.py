@@ -183,7 +183,7 @@ def shortcuts_rows():
     return open(p, encoding="utf-8").read().splitlines()[1:] if os.path.exists(p) else []
 
 
-def chat(key, model, system, user, timeout=240):
+def chat(key, model, system, user, timeout=240, field="items"):
     body = {"model": model, "temperature": 0.2, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     req = urllib.request.Request(OR + "/chat/completions", data=json.dumps(body).encode(),
@@ -200,7 +200,8 @@ def chat(key, model, system, user, timeout=240):
             time.sleep(2 ** attempt + 1)
     c = (r["choices"][0]["message"].get("content") or "").strip()
     m = re.search(r"(?s)\{.*\}", c)
-    return (json.loads(m.group(0)).get("items", []) if m else []), float(r.get("usage", {}).get("cost") or 0)
+    obj = json.loads(m.group(0)) if m else {}
+    return (obj if field is None else obj.get(field, [])), float(r.get("usage", {}).get("cost") or 0)
 
 
 def atomic_json(path, data):

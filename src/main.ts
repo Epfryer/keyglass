@@ -8,6 +8,7 @@ import {
 } from "./keys";
 import { renderKeyboard } from "./keyboard";
 import { setupPalette } from "./palette";
+import { lessonsFor } from "./lessons";
 import { appName, appTitle, goldTriggerSet, widgetVisible } from "./ui";
 import { WidgetHost } from "./widgets/host";
 import { validateManifest } from "./widgets/manifest";
@@ -145,7 +146,7 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
   counts = layerCounts(bindings);
   layer = app ? pickLayer(app) : "none";
   explain = await loadExplain(app);
-  palette.setBindings(bindings, explain);
+  palette.setBindings(bindings, explain, lessonsFor(app));
   title.textContent = app ? appTitle(app, activeName) : "No supported app here";
   render();
 }
@@ -318,6 +319,7 @@ void me.listen<{ app: string | null; name?: string | null; hwnd: number }>("targ
   widgetHost.broadcast("app-changed");
   await refreshProgress();
 }));
+document.addEventListener("kg-lesson", (e) => void invoke("js_log", { msg: (e as CustomEvent<string>).detail }));
 void me.listen<OverlayState>("overlay-show", (e) => enqueue(() => apply(e.payload)));
 void me.listen<{ app: string }>("bindings-changed", (e) => enqueue(async () => {
   if (e.payload.app === activeApp) await loadApp(activeApp, activeName);

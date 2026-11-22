@@ -28,6 +28,13 @@ def shot(h, name):
     subprocess.run(["powershell", "-NoProfile", "-Command", ps])
 
 
+# Turn the opt-in on for this run only; put the user's settings back afterwards.
+SET = os.path.join(KG, "settings.json")
+_orig = open(SET, encoding="utf-8").read() if os.path.exists(SET) else None
+atexit.register(lambda: _orig is not None and open(SET, "w", encoding="utf-8").write(_orig))
+_s = json.loads(_orig or "{}"); _s["ai_explain"] = True
+open(SET, "w", encoding="utf-8").write(json.dumps(_s, indent=2))
+subprocess.run(["taskkill", "/IM", "keyglass.exe", "/F"], capture_output=True); time.sleep(0.5)
 if os.path.exists(t.LOG):
     os.remove(t.LOG)
 if not t.pids_of("keyglass.exe"):

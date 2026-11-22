@@ -3,12 +3,13 @@ import { layerColors, layerMods, PLAIN_COLOR, triggerParts, type Binding, type P
 import { browse, howCounts, topicCounts, toRows, type Filter, type How, type Row } from "./browse";
 import type { Topic, ExplainData } from "./plain";
 import { moreLines } from "./plain";
+import { lessonForEnter, matchLessons, showSteps, type Lesson } from "./lessons";
 
 const MAX_ROWS = 300;
 const TYPED_COLOR = "#ff7ab6";
 
 export interface Palette {
-  setBindings(b: Binding[], data?: ExplainData | null): void;
+  setBindings(b: Binding[], data?: ExplainData | null, lessons?: Lesson[]): void;
   open(): void;
   close(): void;
   toggle(): void;
@@ -66,6 +67,11 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   let shown: Row[] = [];
   let currentData: ExplainData | null | undefined = data;
   let cursor = -1;
+  let lessons: Lesson[] = [];
+  let bindings: Binding[] = [];
+  /** The lesson being followed; stays open while you try its steps, until Back or the guide closes. */
+  let lesson: Lesson | null = null;
+  const done = new Set<number>();
   const f: Filter = { how: "all", topic: "all", query: "" };
 
   const isOpen = () => document.body.dataset.dropdown === "1";
@@ -114,11 +120,115 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
     return li;
   }
 
+  let lessonHits: Lesson[] = [];
+  function openLesson(l: Lesson): void {
+    lesson = l;
+    done.clear();
+    renderList();
+    list.scrollTop = 0;
+    document.dispatchEvent(new CustomEvent("kg-lesson", { detail: `lesson open ${l.id} steps=${l.steps.length}` }));
+  }
+
+  /** Enter inside a lesson: show the next step you haven't tried. */
+  function nextStep(): void {
+    if (!lesson) return;
+    const i = lesson.steps.findIndex((_, k) => !done.has(k));
+    const el = list.querySelectorAll<HTMLElement>(".lesson-step")[i < 0 ? 0 : i];
+    el?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+  }
+
+  function lessonCard(l: Lesson): HTMLLIElement {
+    const li = document.createElement("li");
+    li.className = "lesson-card";
+    const t = document.createElement("strong");
+    t.textContent = l.title;
+    const g = document.createElement("span");
+    g.className = "plain";
+    g.textContent = `${l.goal} ${l.steps.length} steps.`;
+    const tag = document.createElement("span");
+    tag.className = "lesson-tag";
+    tag.textContent = l.level === "first steps" ? "First steps" : "Next steps";
+    const text = document.createElement("div");
+    text.className = "text";
+    text.append(t, g);
+    li.append(tag, text);
+    li.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      openLesson(l);
+    });
+    return li;
+  }
+
+  function renderLesson(l: Lesson): void {
+    const items: HTMLElement[] = [];
+    const head = document.createElement("li");
+    head.className = "lesson-head";
+    const back = document.createElement("button");
+    back.className = "filter";
+    back.textContent = "\u2190 All shortcuts";
+    back.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      lesson = null;
+      renderList();
+    });
+    const t = document.createElement("strong");
+    t.textContent = l.title;
+    const g = document.createElement("span");
+    g.className = "plain";
+    g.textContent = l.goal;
+    head.append(back, t, g);
+    items.push(head);
+    showSteps(l, bindings, currentData ?? null).forEach((s, i) => {
+      const li = document.createElement("li");
+      li.className = "row lesson-step" + (done.has(i) ? " done" : "");
+      const row = s.binding ? rows.find((r) => r.b === s.binding) : undefined;
+      li.style.setProperty("--c1", row ? howColor(row.how) : PLAIN_COLOR);
+      const n = document.createElement("span");
+      n.className = "step-n";
+      n.textContent = done.has(i) ? "\u2713" : String(i + 1);
+      const how = document.createElement("div");
+      how.className = "how";
+      if (s.binding) how.append(renderParts(triggerParts(s.binding)));
+      else how.textContent = "Find it in the menus";
+      const text = document.createElement("div");
+      text.className = "text";
+      const st = document.createElement("strong");
+      st.textContent = s.step.say;
+      const sp = document.createElement("span");
+      sp.className = "plain";
+      sp.textContent = s.title;
+      text.append(st, sp);
+      li.append(n, how, text);
+      li.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        done.add(i);
+        document.dispatchEvent(new CustomEvent("kg-lesson", { detail: `lesson step ${i + 1} ${s.step.command} keys=${s.binding?.trigger ?? "none"}` }));
+        if (row) pick(row);
+        else renderList();
+      });
+      items.push(li);
+    });
+    list.replaceChildren(...items);
+    summary.textContent = `${done.size} of ${l.steps.length} steps tried. Click a step to see its keys. KeyGlass only shows the keys; you press them in your app.`;
+  }
+
   function renderList(): void {
+    dropdown.dataset.lesson = lesson ? "1" : "";
+    if (lesson) {
+      renderLesson(lesson);
+      return;
+    }
     shown = browse(rows, f);
     const visible = shown.slice(0, MAX_ROWS);
     const items: HTMLLIElement[] = [];
     const grouped = !f.query.trim() && f.topic === "all";
+    lessonHits = f.how !== "all" || f.topic !== "all" ? [] : f.query.trim() ? matchLessons(lessons, f.query) : lessons;
+    if (lessonHits.length) {
+      const g = document.createElement("li");
+      g.className = "group";
+      g.textContent = f.query.trim() ? "Lessons" : "Start here: short lessons";
+      items.push(g, ...lessonHits.map(lessonCard));
+    }
     let lastTopic = "";
     visible.forEach((r, i) => {
       if (grouped && r.ex.topic !== lastTopic) {
@@ -130,7 +240,7 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
       }
       items.push(rowEl(r, i));
     });
-    if (!shown.length) {
+    if (!shown.length && !lessonHits.length) {
       const e = document.createElement("li");
       e.className = "empty";
       e.textContent = f.query.trim()
@@ -196,8 +306,15 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
       e.preventDefault();
       moveCursor(-1);
     } else if (e.key === "Enter" && isOpen()) {
+      if (lesson) return nextStep();
+      // A typed task that names a lesson ("floor plan") opens the lesson; arrow keys still pick shortcuts.
+      const task = cursor < 0 ? (lessonForEnter(lessons, f.query) ?? (!shown.length && lessonHits[0]) ?? null) : null;
+      if (task) return openLesson(task);
       const r = shown[cursor >= 0 ? cursor : 0];
       if (r) pick(r);
+    } else if (e.key === "Backspace" && lesson && !input.value) {
+      lesson = null;
+      renderList();
     }
   });
   // Clicking anywhere outside the search box, the list and the title closes the list.
@@ -207,8 +324,13 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   });
 
   return {
-    setBindings(b, nextData) {
+    setBindings(b, nextData, nextLessons) {
       currentData = nextData;
+      bindings = b;
+      if (nextLessons !== undefined && nextLessons !== lessons) {
+        lessons = nextLessons;
+        lesson = null;
+      }
       rows = toRows(b, currentData);
       if (isOpen()) render();
     },
