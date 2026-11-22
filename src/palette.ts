@@ -10,6 +10,8 @@ const TYPED_COLOR = "#ff7ab6";
 
 export interface Palette {
   setBindings(b: Binding[], data?: ExplainData | null, lessons?: Lesson[]): void;
+  /** The app's "Start here" keys (beginner essentials). */
+  setEssentials(triggers: string[]): void;
   open(): void;
   close(): void;
   toggle(): void;
@@ -72,14 +74,17 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   /** The lesson being followed; stays open while you try its steps, until Back or the guide closes. */
   let lesson: Lesson | null = null;
   const done = new Set<number>();
-  const f: Filter = { how: "all", topic: "all", query: "" };
+  const f: Filter = { how: "all", topic: "all", query: "", start: null };
+  let essentials = new Set<string>();
 
   const isOpen = () => document.body.dataset.dropdown === "1";
 
   function renderFilters(): void {
     const total = rows.length;
+    const startN = rows.filter((r) => essentials.has(r.b.trigger.toLowerCase())).length;
     howEl.replaceChildren(
-      chip("Everything", total, f.how === "all", howColor("all"), () => set({ how: "all" })),
+      ...(startN ? [chip("★ Start here", startN, !!f.start, "#f2c14e", () => set({ start: f.start ? null : essentials, how: "all", topic: "all" }))] : []),
+      chip("Everything", total, f.how === "all" && !f.start, howColor("all"), () => set({ how: "all", start: null })),
       ...howCounts(rows).map(([h, n]) => chip(howLabel(h), n, f.how === h, howColor(h), () => set({ how: h }))),
     );
     topicEl.replaceChildren(
@@ -324,6 +329,11 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   });
 
   return {
+    setEssentials(triggers) {
+      essentials = new Set(triggers.map((t) => t.toLowerCase()));
+      if (f.start) f.start = essentials;
+      if (isOpen()) render();
+    },
     setBindings(b, nextData, nextLessons) {
       currentData = nextData;
       bindings = b;
@@ -340,7 +350,7 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
     isOpen,
     reset() {
       input.value = "";
-      Object.assign(f, { how: "all", topic: "all", query: "" });
+      Object.assign(f, { how: "all", topic: "all", query: "", start: null });
       close();
     },
   };

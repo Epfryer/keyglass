@@ -52,6 +52,12 @@ pub fn rescan(app: &tauri::AppHandle) {
     }
 }
 
+/// "Start here": the keys a beginner should learn first in this app.
+#[tauri::command]
+fn get_essentials(app: String, state: State<'_, AppState>) -> Vec<String> {
+    state.library.lock().unwrap().essential_triggers(&app)
+}
+
 #[tauri::command]
 fn get_active(state: State<'_, AppState>) -> Option<ActiveApp> {
     state.active.lock().unwrap().clone()
@@ -233,7 +239,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus])
+        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus, get_essentials])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

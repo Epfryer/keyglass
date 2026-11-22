@@ -22,6 +22,24 @@ pub const WINDOWS_KEY: &str = "windows";
 /// The ones a beginner should know first ("Start here").
 const WINDOWS_ESSENTIALS: [&str; 10] = ["Copy", "Cut", "Paste", "Undo", "Redo", "Select All", "Find", "Alt+F4", "Switch Apps", "Cancel"];
 
+/// "Start here" for the bundled apps: the ~10 keys a beginner should learn first, by trigger.
+/// Picked for first-day work (undo/save/copy, the drawing aids people toggle by accident, the main tools).
+const BUNDLED_ESSENTIALS: [(&str, &[&str]); 3] = [
+    ("autocad", &["Esc", "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "Ctrl+C", "Ctrl+V", "Ctrl+A", "Ctrl+1", "F3", "F8"]),
+    ("rhino", &["Ctrl+Z", "Ctrl+Y", "Ctrl+S", "Ctrl+C", "Ctrl+V", "Ctrl+A", "Ctrl+G", "Ctrl+J", "F3", "F8"]),
+    ("photoshop", &["V", "B", "E", "Ctrl+Z", "Ctrl+S", "Ctrl+T", "Ctrl+J", "Ctrl+D", "Ctrl+0", "]"]),
+];
+
+fn mark_essentials(facts: &mut Facts) {
+    for (app, keys) in BUNDLED_ESSENTIALS {
+        for f in facts.get_mut(app).into_iter().flatten() {
+            if f.triggers.iter().any(|t| keys.iter().any(|k| k.eq_ignore_ascii_case(&t.keys))) {
+                f.essential = true;
+            }
+        }
+    }
+}
+
 fn windows_facts() -> Vec<Function> {
     let mut f = bundled_facts(&[WINDOWS_PACK]).expect("windows pack is invalid (covered by tests)").remove(WINDOWS_KEY).unwrap_or_default();
     for x in &mut f {
@@ -85,7 +103,8 @@ impl Library {
 
     /// Bundled packs plus the user's files. Bundled packs are covered by tests, so a bad one panics.
     pub fn load() -> Library {
-        let bundled = bundled_facts(&BUNDLED).expect("bundled pack is invalid (covered by tests)");
+        let mut bundled = bundled_facts(&BUNDLED).expect("bundled pack is invalid (covered by tests)");
+        mark_essentials(&mut bundled);
         let (user, warnings) = user_facts();
         for w in warnings {
             crate::log(&w);
@@ -161,6 +180,19 @@ mod tests {
             triggers: vec![Trigger { kind: BindingKind::Shortcut, keys: keys.into(), origin }],
             origin,
             ..Function::default()
+        }
+    }
+
+    #[test]
+    fn every_bundled_essential_exists_in_its_pack() {
+        let mut facts = bundled_facts(&BUNDLED).unwrap();
+        mark_essentials(&mut facts);
+        let mut lib = Library::new(facts, HashMap::new());
+        for (app, keys) in BUNDLED_ESSENTIALS {
+            let got = lib.essential_triggers(app);
+            for k in keys {
+                assert!(got.iter().any(|g| g.eq_ignore_ascii_case(k)), "{app}: essential {k} is not a key in its pack");
+            }
         }
     }
 

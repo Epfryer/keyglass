@@ -33,6 +33,8 @@ export function topicCounts(rows: Row[]): [Topic, number][] {
 }
 
 export interface Filter {
+  /** "Start here": only the app's beginner essentials (triggers, as in Binding.trigger). */
+  start?: Set<string> | null;
   how: How | "all";
   topic: Topic | "all";
   query: string;
@@ -59,7 +61,7 @@ function score(r: Row, words: string[], raw: string): number {
 
 /** Rows to show for a filter. With a query: best matches first. Without: grouped by topic. */
 export function browse(rows: Row[], f: Filter): Row[] {
-  let out = rows.filter((r) => (f.how === "all" || r.how === f.how) && (f.topic === "all" || r.ex.topic === f.topic));
+  let out = rows.filter((r) => (!f.start || f.start.has(r.b.trigger.toLowerCase())) && (f.how === "all" || r.how === f.how) && (f.topic === "all" || r.ex.topic === f.topic));
   const raw = norm(f.query);
   if (raw) {
     let words = raw.split(" ").filter((w) => !STOP.has(w));

@@ -139,7 +139,7 @@ Rule: V2 = every S/M gap below, working and tested. No installer/polish pass unt
 - [ ] A8 Visible error line in the guide (hook/hotkey/settings/AI) with "Copy details"
 
 **Learning**
-- [ ] G4 "Start here" essentials (~10 per app) + filter; Today's 3 uses them
+- [x] G4 "Start here" essentials (~10 per app) + filter; Today's 3 uses them
 - [ ] G6 Learning strip: streak, queue, "you looked this up 3 times"; mute per row
 - [ ] G8 Label `ai-unreviewed` text "not yet checked"; review checklist for Ethan (item 4)
 
@@ -168,4 +168,10 @@ Rule: V2 = every S/M gap below, working and tested. No installer/polish pass unt
 - [ ] Header layout shift when content loads (seen in anyapp test)
 - [ ] Full desktop suite green on the final build
 
-**Waiting for Ethan's decision (large)**: G7 typed-alias counting, G11 CUIx/.kys parsers, A13 non-US layouts + i18n, G12/G13 user packs + third-party widgets, A11 mixed-DPI, A14 updater/CSP.
+**Large items: Ethan's decision (2026-11-22)**
+- [ ] G7 Count typed commands (AutoCAD/Rhino aliases like L, C) for learning. Privacy-safe: only whole command words that match the app's alias list, typed while that app is in front; never other text, never stored as raw keystrokes.
+- [ ] G11 Read the user's own shortcut files: AutoCAD `.cuix` (custom keys) and Photoshop `.kys`.
+- [ ] G12 User shortcut packs: make/import/export your own pack; shown as "yours" and winning over bundled.
+- Deferred past V2: A13 non-US layouts + translations, G13 third-party widgets, A11 mixed-DPI, A14 updater/CSP.
+
+**Item 4 (content review): second-AI pass.** A different model re-checks every flagged/unreviewed explanation and hidden lesson against the official docs; only disagreements go to Ethan (docs/review-disagreements.md). Agreed items become `ai-checked`; disputed ones stay labelled "not yet checked".

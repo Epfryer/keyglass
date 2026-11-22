@@ -132,3 +132,13 @@ describe("everyday search over docs-based explanations", () => {
     expect(hits.slice(0, 5).map((r) => r.b.command.toLowerCase().replace(/^_/, ""))).toContain("fillet");
   });
 });
+
+describe("Start here", () => {
+  it("shows only the app's beginner essentials, in any case", () => {
+    const rows = toRows(pack(rhino));
+    const start = new Set(["ctrl+z", "ctrl+s", "f3"]);
+    const got = browse(rows, { how: "all", topic: "all", query: "", start }).map((r) => r.b.trigger);
+    expect(got.sort()).toEqual(["Ctrl+S", "Ctrl+Z", "F3"]);
+    expect(browse(rows, { how: "all", topic: "all", query: "", start: null }).length).toBe(rows.length);
+  });
+});

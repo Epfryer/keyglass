@@ -181,7 +181,8 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
   layer = app ? pickLayer(app) : "none";
   explain = await loadExplain(app);
   palette.setBindings(bindings, explain, lessonsFor(app));
-  title.textContent = app ? appTitle(app, activeName) : "No supported app here";
+  palette.setEssentials(app ? await invoke<string[]>("get_essentials", { app }).catch(() => []) : []);
+  title.textContent = app ? appTitle(app, activeName) : "No app here";
   scanBtn.hidden = !app || BUNDLED_APPS.includes(app);
   if (!scanning) scanBtn.textContent = "Find more shortcuts";
   if (!scanBtn.hidden) requestAnimationFrame(() => {
