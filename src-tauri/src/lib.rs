@@ -49,11 +49,19 @@ pub fn rescan(app: &tauri::AppHandle) {
     for w in warnings {
         log(&w);
     }
-    app.state::<AppState>().library.lock().unwrap().replace_user(user);
+    app.state::<AppState>()
+        .library
+        .lock()
+        .unwrap()
+        .replace_user(user);
     refresh_usage(app);
     let active = app.state::<AppState>().active.lock().unwrap().clone();
     if let Some(a) = active {
-        let _ = app.emit_to(overlay::LABEL, "bindings-changed", serde_json::json!({ "app": a.key }));
+        let _ = app.emit_to(
+            overlay::LABEL,
+            "bindings-changed",
+            serde_json::json!({ "app": a.key }),
+        );
     }
 }
 
@@ -110,10 +118,17 @@ fn reset_progress(handle: tauri::AppHandle, learner: State<'_, Learner>) {
 }
 
 #[tauri::command]
-fn get_progress(app: String, state: State<'_, AppState>, learner: State<'_, Learner>) -> ProgressView {
+fn get_progress(
+    app: String,
+    state: State<'_, AppState>,
+    learner: State<'_, Learner>,
+) -> ProgressView {
     let (shortcuts, essentials) = {
         let mut library = state.library.lock().unwrap();
-        (library.shortcut_triggers(&app), library.essential_triggers(&app))
+        (
+            library.shortcut_triggers(&app),
+            library.essential_triggers(&app),
+        )
     };
     learner.view(&app, learning::today(), &shortcuts, &essentials)
 }
@@ -137,7 +152,9 @@ async fn scan_menus(app: tauri::AppHandle, key: String) -> Result<usize, String>
     if hwnd == 0 {
         return Err("no app window".into());
     }
-    tauri::async_runtime::spawn_blocking(move || livedisc::deep_scan(&app, &key, hwnd)).await.map_err(|e| e.to_string())?
+    tauri::async_runtime::spawn_blocking(move || livedisc::deep_scan(&app, &key, hwnd))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 /// The blurred-background picture: u32 width, u32 height (little-endian), then BGRA pixels.
@@ -161,6 +178,35 @@ fn js_log(msg: String) {
 #[tauri::command]
 fn get_user_explain(app: String) -> Option<serde_json::Value> {
     autoexplain::user_file(&app)
+}
+
+fn appdata_path() -> Result<std::path::PathBuf, String> {
+    std::env::var_os("APPDATA")
+        .map(std::path::PathBuf::from)
+        .ok_or_else(|| "APPDATA is not set".to_string())
+}
+
+#[tauri::command]
+fn list_user_packs() -> Result<Vec<funclib::UserPack>, String> {
+    let (packs, warnings) = funclib::list_user_packs(&appdata_path()?);
+    for warning in warnings {
+        log(&warning);
+    }
+    Ok(packs)
+}
+
+#[tauri::command]
+fn save_user_pack(app: tauri::AppHandle, json: String) -> Result<funclib::UserPack, String> {
+    let pack = funclib::save_user_pack(&appdata_path()?, json)?;
+    rescan(&app);
+    Ok(pack)
+}
+
+#[tauri::command]
+fn delete_user_pack(app: tauri::AppHandle, id: String) -> Result<(), String> {
+    funclib::delete_user_pack(&appdata_path()?, &id)?;
+    rescan(&app);
+    Ok(())
 }
 
 #[tauri::command]
@@ -207,7 +253,8 @@ pub fn log(msg: &str) {
 
 /// Verbose trace, only when KEYGLASS_DEBUG=1 (used by tests/e2e.py).
 pub fn debug(msg: &str) {
-    static ON: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| std::env::var("KEYGLASS_DEBUG").is_ok_and(|v| v == "1"));
+    static ON: std::sync::LazyLock<bool> =
+        std::sync::LazyLock::new(|| std::env::var("KEYGLASS_DEBUG").is_ok_and(|v| v == "1"));
     if *ON {
         log(&format!("debug: {msg}"));
     }
@@ -236,7 +283,8 @@ pub fn run() {
                                 } else {
                                     overlay::show(app, overlay::Mode::Peek);
                                 }
-                                *PEEK_PRESS.lock().unwrap() = Some((std::time::Instant::now(), closed));
+                                *PEEK_PRESS.lock().unwrap() =
+                                    Some((std::time::Instant::now(), closed));
                             }
                             ShortcutState::Released => {
                                 let press = PEEK_PRESS.lock().unwrap().take();
@@ -262,7 +310,9 @@ pub fn run() {
             // Open with: tap/hold Ctrl+Shift+/, double-tap Ctrl, or draw a star with the mouse.
             // (Ctrl+Shift+Space and Ctrl+Alt+Space are owned by other apps on Ethan's PC.)
             if let Err(e) = app.global_shortcut().register(peek) {
-                log(&format!("could not register hotkey Ctrl+Shift+/: {e} (another app owns it)"));
+                log(&format!(
+                    "could not register hotkey Ctrl+Shift+/: {e} (another app owns it)"
+                ));
             }
             settings::init();
             foreground::spawn(app.handle().clone());
@@ -270,7 +320,29 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus, get_essentials, get_ai_status, reset_progress])
+        .invoke_handler(tauri::generate_handler![
+            get_backdrop,
+            get_active,
+            get_bindings,
+            search_bindings,
+            hide_overlay,
+            overlay_state,
+            js_log,
+            discover_app,
+            get_settings,
+            set_settings,
+            record_lookup,
+            mute_item,
+            get_progress,
+            get_user_explain,
+            list_user_packs,
+            save_user_pack,
+            delete_user_pack,
+            scan_menus,
+            get_essentials,
+            get_ai_status,
+            reset_progress
+        ])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

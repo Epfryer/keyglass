@@ -205,6 +205,8 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 #kg-settings input { accent-color: #5aa0ff; width: 1rem; height: 1rem; vertical-align: -0.1875rem; }
 #kg-settings .kg-check { margin-bottom: 0.5rem; }
 #kg-settings .kg-check .kg-hint { margin-left: 1.5rem; }
+#kg-settings .kg-pack-list, #kg-settings .kg-pack-json { width: 100%; box-sizing: border-box; margin: 0.35rem 0; background: #17191d; color: inherit; border: 1px solid #50545e; border-radius: 6px; padding: 0.45rem; }
+#kg-settings .kg-pack-json { font: 0.8rem ui-monospace, monospace; resize: vertical; }
 #kg-settings .kg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 #kg-settings .kg-btn { padding: 0.375rem 0.875rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: inherit; font: inherit; cursor: pointer; }
 #kg-settings .kg-btn:hover { background: rgba(255, 255, 255, 0.16); }

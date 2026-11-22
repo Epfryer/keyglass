@@ -384,6 +384,10 @@ const settingsPanel = setupSettingsPanel($<HTMLButtonElement>("help"), {
   showWelcome: () => enqueue(maybeShowFirstRun),
   onTextSize: () => render(),
   log: (msg) => void invoke("js_log", { msg }),
+  packs: {
+    list: () => invoke("list_user_packs"),
+    save: (json) => invoke("save_user_pack", { json }),
+  },
 });
 void settingsPanel.sync().catch(() => undefined);
 
