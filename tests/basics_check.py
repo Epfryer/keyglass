@@ -64,16 +64,23 @@ t.check("desktop: 'no app here' card", bool(t.wait_for(lambda: "no-app card show
 t.tap(0x1B); time.sleep(0.6)
 
 # 2. Notepad (no pack): Windows basics are there before any menu scan.
+# Notepad, or (Windows Sandbox has none) a small window with a real menu bar.
+HAS_NOTEPAD = os.path.exists(os.path.join(os.environ["WINDIR"], "System32", "notepad.exe")) or os.path.exists(os.path.join(os.environ["WINDIR"], "notepad.exe"))
 before = set(t.pids_of("notepad.exe"))
-subprocess.Popen(["notepad.exe"])
-win = t.wait_for(lambda: next((h for p in t.pids_of("notepad.exe") for h in t.windows_of(p) if t.visible(h) and p not in before), None), 8) \
-    or t.wait_for(lambda: next((h for p in t.pids_of("notepad.exe") for h in t.windows_of(p) if t.visible(h)), None), 4)
-t.check("notepad opened", bool(win))
+if HAS_NOTEPAD:
+    subprocess.Popen(["notepad.exe"])
+    win = t.wait_for(lambda: next((h for p in t.pids_of("notepad.exe") for h in t.windows_of(p) if t.visible(h) and p not in before), None), 8) \
+        or t.wait_for(lambda: next((h for p in t.pids_of("notepad.exe") for h in t.windows_of(p) if t.visible(h)), None), 4)
+else:
+    fixture = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), "menuapp.py"), "KG Menu App"])
+    atexit.register(fixture.kill)
+    win = t.wait_for(lambda: t.find_title("KG Menu App"), 10)
+t.check("test app opened", bool(win))
 time.sleep(1.5); t.focus(win); time.sleep(0.6); t.ctrl_double_tap()
 ov = t.wait_for(lambda: (t.visible_overlays() or [None])[0], 3)
 rows = t.wait_for(lambda: [int(x) for x in re.findall(r"scan-button at \d+,\d+ rows=(\d+)", log())], 4)
 print("   rows:", rows)
-t.check("notepad: Windows basics listed (>= 25 shortcuts before any menu scan)", bool(rows) and max(rows) >= 25)
+t.check("app without a pack: Windows basics listed (>= 25 shortcuts before any menu scan)", bool(rows) and max(rows) >= 25)
 t.tap(0x1B); time.sleep(0.6)
 
 # 3. Tray icon: opens the guide over the last app (Notepad), from anywhere.
@@ -83,7 +90,7 @@ how = click_tray(); print("   tray:", how)
 t.check("tray: icon found", how in ("invoked", "clicked"))
 t.check("tray: guide opens", bool(t.wait_for(lambda: log().count("show Palette") > n0, 3)))
 last = re.findall(r"show Palette .*app=(\S+)", log())[n0:]
-t.check("tray: opened over Notepad (the last app used)", bool(last) and "notepad" in last[-1], last[-1:] )
+t.check("tray: opened over the last app used", bool(last) and last[-1] not in ("None",) and "explorer" not in last[-1], last[-1:])
 t.tap(0x1B); time.sleep(0.4)
 
 bad = [l for l in log().splitlines() if ("js:" in l and "error" in l.lower()) or "panicked" in l]

@@ -187,6 +187,18 @@ def has_content(h, min_colors=6):
     return len(colors) >= min_colors
 
 
+def centred_on(app, ov, tol=6):
+    """The guide is centred on the app, or pushed in just enough to stay on screen (small screens)."""
+    a, o = rect(app), rect(ov)
+    sw, sh = u32.GetSystemMetrics(0), u32.GetSystemMetrics(1)
+    ow, oh = o.right - o.left, o.bottom - o.top
+    ax, ay = (a.left + a.right) / 2, (a.top + a.bottom) / 2
+    ex = min(max(ax, ow / 2), sw - ow / 2)
+    ey = min(max(ay, oh / 2), sh - oh / 2)
+    ox, oy = (o.left + o.right) / 2, (o.top + o.bottom) / 2
+    return abs(ex - ox) < tol and abs(ey - oy) < tol
+
+
 def owner(h):
     return u32.GetWindow(h, GW_OWNER)
 
@@ -236,8 +248,12 @@ def main():
     kg = subprocess.Popen([EXE], env={**os.environ, "KEYGLASS_DEBUG": "1"}); time.sleep(2.5)
     check("app starts and stays running", bool(pids_of("keyglass.exe")))
 
-    pa, A = spawn_target("KG-TEST-A", "900x700+100+100")
-    pb, B = spawn_target("KG-TEST-B", "900x700+900+250")
+    # Sized to the screen (the Windows Sandbox screen is smaller than Ethan's): two windows side by side.
+    sw, sh = u32.GetSystemMetrics(0), u32.GetSystemMetrics(1)
+    w, h = min(900, sw // 2 - 40), min(700, sh - 200)
+    pa, A = spawn_target("KG-TEST-A", f"{w}x{h}+{20}+{60}")
+    pb, B = spawn_target("KG-TEST-B", f"{w}x{h}+{sw // 2 + 20}+{min(250, sh - h - 80)}")
+    print(f"   screen {sw}x{sh}, test windows {w}x{h}")
     check("test windows created", bool(A and B))
 
     # 1. Peek: shows while held, does not steal focus, hides on release.
@@ -268,7 +284,7 @@ def main():
     if oa:
         check("search: overlay is owned by its app (A)", owner(oa) == A, f"owner={owner(oa)} A={A}")
         ca, co = center(A), center(oa)
-        check("search: centered over app A", abs(ca[0] - co[0]) < 6 and abs(ca[1] - co[1]) < 6, f"A={ca} ov={co}")
+        check("search: centered over app A", centred_on(A, oa), f"A={ca} ov={co}")
     tap(VK_ESC)
     check("search: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
     check("search: focus returns to app A", wait_for(lambda: fg() == A, 2), f"fg={fg()}")
@@ -276,11 +292,11 @@ def main():
     # 4. Follow: overlay follows A when A moves.
     focus(A); time.sleep(0.5); double_tap()
     oa = wait_for(lambda: (visible_overlays() or [None])[0], 3)
-    u32.MoveWindow(A, 300, 200, 900, 700, True)
+    u32.MoveWindow(A, 300, 120, w, h, True)
     time.sleep(0.4)
     if oa:
         ca, co = center(A), center(oa)
-        check("follow: overlay moved with app A", abs(ca[0] - co[0]) < 6 and abs(ca[1] - co[1]) < 6, f"A={ca} ov={co}")
+        check("follow: overlay moved with app A", centred_on(A, oa), f"A={ca} ov={co}")
 
     # 5. Pinned: click into B, A's overlay stays with A (does not jump to B).
     focus(B); time.sleep(0.5)
@@ -295,7 +311,7 @@ def main():
     if ob:
         check("second app: same single window (no new overlay)", len(overlays()) == 1, f"overlays={len(overlays())}")
         check("second app: now owned by B", owner(ob) == B, f"owner={owner(ob)} B={B}")
-        check("second app: centred over B", abs(center(B)[0] - center(ob)[0]) < 6, f"B={center(B)} ov={center(ob)}")
+        check("second app: centred over B", centred_on(B, ob), f"B={center(B)} ov={center(ob)}")
         check("second app: has focus", wait_for(lambda: fg() == ob, 2), f"fg={fg()}")
         tap(VK_ESC)
         check("second app: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
