@@ -298,16 +298,24 @@
           "say": "Move it into a new collage position."
         },
         {
+          "command": "marquee tools",
+          "say": "Click the photo layer in the Layers panel, then select another part of the photo."
+        },
+        {
+          "command": "layer via copy",
+          "say": "Copy that part into its own new layer too, then resize and move it the same way."
+        },
+        {
           "command": "group layers",
-          "say": "Group the collage layers to keep them organized."
+          "say": "Select the copied layers in the Layers panel, then group them to keep the collage organized."
         },
         {
           "command": "save as",
           "say": "Save the collage with a new name."
         }
       ],
-      "status": "ai-unreviewed",
-      "issue": "The goal promises a collage from copied parts (plural), but the steps copy only one selection into one layer. The group step needs multiple layers, and the lesson has no step to repeat the select, cop"
+      "status": "ai-checked",
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     }
   ]
 }

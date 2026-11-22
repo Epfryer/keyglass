@@ -11,11 +11,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "duplicate",
     "clipboard"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "cut": {
    "title": "Cut",
@@ -25,11 +26,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "move",
     "clipboard"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "paste": {
    "title": "Paste",
@@ -39,11 +41,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "insert",
     "clipboard"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "undo": {
    "title": "Undo",
@@ -53,12 +56,13 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "mistake",
     "revert",
     "back"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "redo": {
    "title": "Redo",
@@ -68,11 +72,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "again",
     "forward"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "select all": {
    "title": "Select everything",
@@ -82,11 +87,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "all",
     "highlight"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "find": {
    "title": "Find",
@@ -96,25 +102,27 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "search",
     "look",
     "for"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "new window": {
-   "title": "Open a new window",
-   "plain": "Opens a new window in many apps.",
+   "title": "Open a new File Explorer window",
+   "plain": "In File Explorer, opens another File Explorer window.",
    "topic": "Files & saving",
    "steps": [],
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "another"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
   },
   "close tab": {
    "title": "Close the tab",
@@ -124,10 +132,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "shut"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "next tab": {
    "title": "Go to the next tab",
@@ -137,10 +146,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "switch"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "previous tab": {
    "title": "Go to the previous tab",
@@ -150,11 +160,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "switch",
     "back"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "close document": {
    "title": "Close this document",
@@ -164,10 +175,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "shut"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "close app": {
    "title": "Close the app",
@@ -177,12 +189,13 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "quit",
     "exit",
     "shut"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "switch apps": {
    "title": "Switch to another app",
@@ -192,11 +205,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "change",
     "window"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "refresh": {
    "title": "Refresh",
@@ -206,11 +220,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "reload",
     "update"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "menu bar": {
    "title": "Go to the menu bar",
@@ -220,11 +235,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "menus",
     "keyboard"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "context menu": {
    "title": "Open the right-click menu",
@@ -234,27 +250,29 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "right",
     "click",
     "options"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "window menu": {
    "title": "Open the window menu",
-   "plain": "Opens the menu to move, resize, minimise or close this window.",
+   "plain": "Opens the context menu for the window you are using.",
    "topic": "Panels & help",
    "steps": [],
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "minimize",
     "maximize",
     "move"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
   },
   "delete word left": {
    "title": "Delete the word before",
@@ -264,10 +282,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "erase"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "delete word right": {
    "title": "Delete the word after",
@@ -277,10 +296,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "erase"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "previous word": {
    "title": "Jump back a word",
@@ -290,10 +310,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "cursor"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "next word": {
    "title": "Jump forward a word",
@@ -303,10 +324,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "cursor"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "start of document": {
    "title": "Go to the very start",
@@ -316,11 +338,12 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "top",
     "beginning"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "end of document": {
    "title": "Go to the very end",
@@ -330,10 +353,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "bottom"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "select to line start": {
    "title": "Select to the start of the line",
@@ -343,10 +367,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "highlight"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "select to line end": {
    "title": "Select to the end of the line",
@@ -356,10 +381,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "highlight"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "select word left": {
    "title": "Select a word back",
@@ -369,10 +395,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "highlight"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "select word right": {
    "title": "Select a word forward",
@@ -382,10 +409,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "highlight"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "task manager": {
    "title": "Open Task Manager",
@@ -395,13 +423,14 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "frozen",
     "stuck",
     "not",
     "responding"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "start menu": {
    "title": "Open Start",
@@ -411,10 +440,11 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "windows"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   },
   "cancel": {
    "title": "Cancel",
@@ -424,12 +454,13 @@
    "kind": "command",
    "basis": "docs",
    "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-   "status": "ai-unreviewed",
+   "status": "ai-checked",
    "words": [
     "stop",
     "close",
     "dismiss"
-   ]
+   ],
+   "review": "second-model openai/gpt-5.6-terra 2026-11-22"
   }
  },
  "source": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"

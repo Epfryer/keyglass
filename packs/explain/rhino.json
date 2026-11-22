@@ -5,22 +5,22 @@
   "entries": {
     "arrowhead": {
       "title": "Add an arrowhead",
-      "plain": "Change one end of a curve into an arrowhead for marking direction.",
+      "plain": "Change one end of a curve into an arrowhead shape.",
       "topic": "Drawing",
       "steps": [
-        "Pick the curve near the end where you want the arrowhead."
+        "Pick the curve near the end where you want to place an arrowhead."
       ],
       "tip": "This command is not on a toolbar or menu.",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/leader.htm#Arrowhead",
-      "issue": "Checker: 'for marking direction' is an added purpose not stated in the source.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Adds an arrowhead to the end of a curve.",
         "Arrowhead"
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "boundingbox": {
       "title": "Create a bounding box",
@@ -149,25 +149,27 @@
       ]
     },
     "copytoclipboard paste invert hide": {
-      "title": "Paste objects",
-      "plain": "Inserts objects from the Clipboard into your model.",
+      "title": "Copy, paste, then hide everything else",
+      "plain": "Runs several commands in a row: CopyToClipboard copies the selected objects, Paste puts a copy back in the same place, Invert selects all the other visible objects, and Hide hides them. You are left looking at only the pasted copy.",
       "topic": "Undo, copy & paste",
       "steps": [
-        "Paste Rhino objects from the Clipboard.",
-        "Restore their properties and location.",
-        "Create their original layer if it does not exist."
+        "Select the objects first.",
+        "CopyToClipboard copies them to the Clipboard.",
+        "Paste inserts the copy, with its properties and location restored.",
+        "Invert deselects the copy and selects every other visible object.",
+        "Hide conceals those objects from view."
       ],
-      "tip": "Right-click the Paste toolbar button to paste objects on the current layer.",
+      "tip": "Run Show to bring the hidden objects back.",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cut.htm#CopyToClipboard",
-      "issue": "The ID includes “invert” and “hide,” but the provided documentation covers copying and pasting.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Your combo",
         "Your own shortcut that does several steps in a row: copy to clipboard → paste → invert → hide."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "cplane object": {
       "title": "Set the construction plane",
@@ -567,23 +569,23 @@
       ]
     },
     "grid showgrid toggle": {
-      "title": "Set grid properties",
-      "plain": "Set grid spacing, visibility, axes, and viewport settings for the construction grid.",
+      "title": "Toggle the construction grid",
+      "plain": "Show or hide the construction-plane grid in the viewport.",
       "topic": "Drawing helpers",
       "steps": [
-        "Click Options."
+        "Press F7."
       ],
-      "tip": "ShowGrid toggles construction-plane grid visibility.",
+      "tip": "This shortcut runs Grid's ShowGrid option with Toggle.",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/documentproperties/grid.htm#Grid",
-      "issue": "The supplied documentation describes Grid and its ShowGrid option, but not the other names in the ID.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Brings back everything you hid.",
         "Grid"
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "group": {
       "title": "Group objects",
@@ -605,21 +607,28 @@
       ]
     },
     "group explode join dupborder planarsrf delete": {
-      "title": "Group objects",
-      "plain": "Make selected objects act as one named unit so you can select and apply commands to them together.",
+      "title": "Group, rebuild edges and fill flat",
+      "plain": "Runs several commands in a row: Group, Explode, Join, DupBorder, PlanarSrf, then Delete. Each command works on the objects that are selected at that moment.",
       "topic": "Layers & groups",
-      "steps": [],
-      "tip": "Each new group receives a unique name such as Group<number>.",
+      "steps": [
+        "Group makes the selected objects one named unit.",
+        "Explode breaks objects into their parts (a group stays grouped).",
+        "Join connects touching pieces into a single object.",
+        "DupBorder makes curves from the outer edges of the selected objects.",
+        "PlanarSrf makes a flat surface from flat curves that lie in the same plane.",
+        "Delete removes the selected objects from the model."
+      ],
+      "tip": "Because it ends with Delete, check what is selected before you run it. Use Undo if it removes something you wanted.",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/group.htm",
-      "issue": "The supplied documentation covers Group and related group commands, but not explode, join, dupborder, planarsrf, or delete.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Your combo",
         "Your own shortcut that does several steps in a row: group → explode → join → dupborder → planarsrf → delete."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "help": {
       "title": "Open command help",
@@ -696,38 +705,38 @@
       ]
     },
     "invert hide": {
-      "title": "Select the opposite objects",
-      "plain": "Deselect selected objects and select all visible objects that were not selected.",
+      "title": "Hide the opposite objects",
+      "plain": "Selects the visible objects that were not selected, then hides them. The objects you originally selected remain visible.",
       "topic": "Picking things",
       "steps": [],
       "tip": "",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#Invert",
-      "issue": "The ID mentions hiding, but the documentation describes the Invert selection command.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Hide everything else",
         "Hides everything except what you picked."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "invert lock": {
-      "title": "Select the opposite objects",
-      "plain": "Deselect selected objects and select all visible objects that were not selected.",
+      "title": "Lock the opposite objects",
+      "plain": "Selects the visible objects that were not selected, then locks them. The objects you originally selected stay unlocked.",
       "topic": "Picking things",
       "steps": [],
       "tip": "",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#Invert",
-      "issue": "The ID mentions locking, but the documentation describes the Invert selection command.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Lock everything else",
         "Locks everything except what you picked."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "join": {
       "title": "Join objects",
@@ -793,72 +802,72 @@
       ]
     },
     "maximize front viewport": {
-      "title": "Maximize the Rhino window",
-      "plain": "Maximize the Rhino application window to use more screen space.",
+      "title": "Maximize the Front viewport",
+      "plain": "Maximize the Front viewport inside the Rhino window to give that view more space.",
       "topic": "Looking around",
       "steps": [],
       "tip": "",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
-      "issue": "The documentation describes the application window, not a front viewport.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Front view",
         "Looks at your model straight from the front."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "maximize perspective viewport": {
-      "title": "Maximize the Rhino window",
-      "plain": "Maximize the Rhino application window to use more screen space.",
+      "title": "Maximize the Perspective viewport",
+      "plain": "Maximize the Perspective viewport inside the Rhino window to give that view more space.",
       "topic": "Looking around",
       "steps": [],
       "tip": "",
       "kind": "command",
       "basis": "docs",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
-      "issue": "The documentation describes the application window, not a perspective viewport.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Persp view",
         "Shows your model in 3D, the way your eye sees it."
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "maximize right viewport": {
-      "title": "Maximize the Rhino window",
-      "plain": "Maximize the Rhino application window to use more available space.",
+      "title": "Maximize the Right viewport",
+      "plain": "Make the Right viewport fill the Rhino window so you can focus on that view.",
       "topic": "Looking around",
       "steps": [],
-      "tip": "Restore returns the Rhino window from maximized.",
+      "tip": "The Right viewport is maximized inside Rhino; it does not maximize the whole Rhino application window.",
       "kind": "command",
       "basis": "guess",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
-      "issue": "The documentation describes maximizing the Rhino application window, not a right viewport.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Looks at your model straight from the right side.",
         "Right view"
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "maximize top viewport": {
-      "title": "Maximize the Rhino window",
-      "plain": "Maximize the Rhino application window to use more available space.",
+      "title": "Maximize the Top viewport",
+      "plain": "Make the Top viewport fill the Rhino window so you can focus on that view.",
       "topic": "Looking around",
       "steps": [],
-      "tip": "Restore returns the Rhino window from maximized.",
+      "tip": "The Top viewport is maximized inside Rhino; it does not maximize the whole Rhino application window.",
       "kind": "command",
       "basis": "guess",
       "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
-      "issue": "The documentation describes maximizing the Rhino application window, not a top viewport.",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "words": [
         "Looks straight down at your model from above, like a floor plan.",
         "Top view"
-      ]
+      ],
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "mirror": {
       "title": "Mirror objects",

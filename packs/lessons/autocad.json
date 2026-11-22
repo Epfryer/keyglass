@@ -195,8 +195,9 @@
           "say": "Connect a note to a doorway or other feature."
         }
       ],
-      "status": "ai-unreviewed",
-      "issue": "The leader step says to connect a note, but the leader explanation only supports attaching annotation created through its own Annotation options (Mtext creates a new note). It doesn't explain how to c"
+      "status": "ai-checked",
+      "issue": "The leader step says to connect a note, but the leader explanation only supports attaching annotation created through its own Annotation options (Mtext creates a new note). It doesn't explain how to c",
+      "review": "second-model openai/gpt-5.6-terra 2026-11-22"
     },
     {
       "id": "hatch-a-floor-area",
@@ -260,11 +261,11 @@
         },
         {
           "command": "xclip",
-          "say": "Crop the reference so only the useful area appears."
+          "say": "Select the attached reference, then use XCLIP to create a boundary so only the useful area appears."
         }
       ],
-      "status": "ai-unreviewed",
-      "issue": "The xclip step omits selecting the external reference first, which the xclip explanation requires before choosing a boundary. The lesson has no step for that selection, so the crop can't be done as wr"
+      "status": "ai-checked",
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     }
   ]
 }

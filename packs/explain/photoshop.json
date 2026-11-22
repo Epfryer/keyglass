@@ -152,8 +152,9 @@
       "basis": "guess",
       "source": "https://helpx.adobe.com/photoshop/using/painting-tools.html",
       "issue": "",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra 2026-11-22"
     },
     "default colors": {
       "title": "Restore default colors",
@@ -200,8 +201,9 @@
       "basis": "guess",
       "source": "https://helpx.adobe.com/photoshop/using/adjusting-pixel-selections.html",
       "issue": "",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra 2026-11-22"
     },
     "dodge / burn / sponge": {
       "title": "Lighten, darken, or recolor",
@@ -393,8 +395,8 @@
       "writer": "openai/gpt-5.6-luna"
     },
     "healing brush tools": {
-      "title": "Use healing brush tools",
-      "plain": "The provided documentation explains the Clone Stamp tool, not the healing brush tools.",
+      "title": "Select a healing or repair tool",
+      "plain": "Press J to select a healing or repair tool, such as Spot Healing Brush, Healing Brush, Patch, Red Eye, or Content-Aware Move.",
       "words": [
         "Choose healing tools",
         "Copy pixels from one image area to another for retouching.",
@@ -411,9 +413,9 @@
       "kind": "command",
       "basis": "guess",
       "source": "https://helpx.adobe.com/photoshop/using/retouching-repairing-images.html",
-      "issue": "The provided documentation covers Clone Stamp instead.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "history brush tools": {
       "title": "Paint from history",
@@ -484,12 +486,13 @@
       "basis": "guess",
       "source": "https://helpx.adobe.com/photoshop/using/painting-tools.html",
       "issue": "The supplied documentation discusses changing brush size but does not document this command.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra 2026-11-22"
     },
     "inverse selection": {
       "title": "Invert a selection",
-      "plain": "This command is not described in the supplied documentation.",
+      "plain": "Reverse the current selection so the areas that were not selected become selected, and the area that was selected is deselected.",
       "words": [
         "Apply Inverse Selection to the current selection.",
         "Inverse sel",
@@ -500,14 +503,16 @@
         "Use the Inverse Selection command with Shift+F7."
       ],
       "topic": "Picking things",
-      "steps": [],
+      "steps": [
+        "Select an area, then press Ctrl+Shift+I to invert the selection."
+      ],
       "tip": "",
       "kind": "command",
       "basis": "guess",
       "source": "https://helpx.adobe.com/photoshop/using/adjusting-pixel-selections.html",
-      "issue": "The supplied document covers moving selections, not inverting them.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "invert": {
       "title": "Invert image colors",
@@ -740,8 +745,9 @@
       "basis": "docs",
       "source": "https://helpx.adobe.com/photoshop/using/making-quick-selections.html",
       "issue": "The provided documentation covers Object Selection, not Quick Selection or Magic Wand.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra 2026-11-22"
     },
     "path / direct selection": {
       "title": "Select or edit a path",
@@ -962,8 +968,8 @@
       "status": "rules"
     },
     "toggle last state": {
-      "title": "Undo your last action",
-      "plain": "Reverse your last action so you can correct a mistake or try something else.",
+      "title": "Toggle last state",
+      "plain": "Flips back and forth between your image now and how it looked just before your last change, so you can compare.",
       "words": [
         "Flips between before and after your last change, so you can compare.",
         "Toggle a layer lock",
@@ -976,17 +982,16 @@
       ],
       "topic": "Undo, copy & paste",
       "steps": [
-        "Choose Edit > Undo to reverse the last action.",
-        "Choose Edit > Redo to reapply an action you just undid.",
-        "Choose File > Revert to undo all changes since your last save."
+        "Press Ctrl+Alt+Z to see the image as it was before your last change.",
+        "Press Ctrl+Alt+Z again to go back to your latest version."
       ],
-      "tip": "Edit > Undo shows the specific action name, such as Undo Typing.",
+      "tip": "This is Edit > Toggle Last State. To undo several steps in a row, press Ctrl+Z instead.",
       "kind": "command",
       "basis": "docs",
       "source": "https://helpx.adobe.com/photoshop/using/undo-history.html",
-      "issue": "The documentation describes Undo and Redo rather than a command named Toggle Last State.; Checker: Source gives Ctrl+Alt+Z as Filter Gallery 'Step backward', not a toggle. Text describes Undo, Redo and Revert instead.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna",
+      "review": "second-model openai/gpt-5.6-terra fix accepted by Ethan 2026-11-22"
     },
     "type tools": {
       "title": "Add text",
