@@ -203,6 +203,11 @@ fn save_user_pack(app: tauri::AppHandle, json: String) -> Result<funclib::UserPa
 }
 
 #[tauri::command]
+fn export_user_pack(json: String) -> Result<String, String> {
+    funclib::export_user_pack(&appdata_path()?, json).map(|p| p.to_string_lossy().into_owned())
+}
+
+#[tauri::command]
 fn delete_user_pack(app: tauri::AppHandle, id: String) -> Result<(), String> {
     funclib::delete_user_pack(&appdata_path()?, &id)?;
     rescan(&app);
@@ -337,6 +342,7 @@ pub fn run() {
             get_user_explain,
             list_user_packs,
             save_user_pack,
+            export_user_pack,
             delete_user_pack,
             scan_menus,
             get_essentials,

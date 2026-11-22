@@ -5,6 +5,7 @@
  * to the "?" button.
  */
 import { tabStops, wrapIndex } from "./focus";
+import { setupUserPacks, type PackStore } from "./userpacks";
 import { HELP, openWays } from "./helptext";
 import { applyTextSize, normalizeSettings, normalizeTextSize, TEXT_SIZES, textSizeLabel, type Settings, type TextSize } from "./textsize";
 
@@ -17,13 +18,8 @@ export interface PanelDeps {
   /** The text size changed (re-fit the on-screen keyboard). */
   onTextSize?(n: TextSize): void;
   log?(msg: string): void;
-  packs?: {
-    list(): Promise<UserPack[]>;
-    save(json: string): Promise<UserPack>;
-  };
+  packs?: PackStore;
 }
-
-export interface UserPack { id: string; name: string; apps: string[]; author: string; version: string; json: string; }
 
 export interface SettingsPanel {
   open(): Promise<void>;
@@ -95,40 +91,8 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
   const startOver = el("section", {}, el("h3", { id: "kg-start-title" }, HELP.startOverTitle), el("div", { cls: "kg-row" }, welcome, reset), confirm, status);
   startOver.setAttribute("aria-labelledby", "kg-start-title");
 
-  const packList = el("select", { cls: "kg-pack-list", "aria-label": "Your shortcut packs" } as never);
-  const packJson = el("textarea", { cls: "kg-pack-json", rows: 8, spellcheck: false, "aria-label": "Pack JSON" } as never);
-  const packStatus = el("p", { cls: "kg-status", role: "status" });
-  const packNew = el("button", { type: "button", cls: "kg-btn" }, "New pack");
-  const packSave = el("button", { type: "button", cls: "kg-btn" }, "Save / import");
-  const packExport = el("button", { type: "button", cls: "kg-btn" }, "Export");
-  const packsSec = el("section", {}, el("h3", {}, "Your shortcut packs"), el("p", { cls: "kg-hint" }, "Packs marked yours override bundled shortcuts. Edit or import JSON here; export saves a shareable file."), packList, packJson, el("div", { cls: "kg-row" }, packNew, packSave, packExport), packStatus);
-  async function fillPacks(): Promise<void> {
-    if (!deps.packs) { packsSec.hidden = true; return; }
-    const packs = await deps.packs.list();
-    packList.replaceChildren(...packs.map((p) => el("option", { value: p.id }, `${p.name} — yours`)));
-    if (packs.length) packJson.value = packs[0].json;
-  }
-  packList.addEventListener("change", async () => {
-    if (!deps.packs || !packList.value) return;
-    const pack = (await deps.packs.list()).find((p) => p.id === packList.value);
-    if (pack) packJson.value = pack.json;
-  });
-  packNew.addEventListener("click", () => {
-    packList.value = "";
-    packJson.value = '{\n  "schema": 1, "id": "my-pack", "app": "notepad",\n  "name": "My shortcut pack", "version": "1.0.0", "author": "Me",\n  "bindings": []\n}';
-  });
-  packSave.addEventListener("click", () => {
-    if (!deps.packs) return;
-    void deps.packs.save(packJson.value).then((p) => { packStatus.textContent = `Saved ${p.name} — yours`; return fillPacks(); }).catch((e) => { packStatus.textContent = String(e); });
-  });
-  packExport.addEventListener("click", () => {
-    const blob = new Blob([packJson.value], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "keyglass-pack.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
+  const packsSec = el("section", { hidden: !deps.packs });
+  const packEditor = deps.packs ? setupUserPacks(packsSec, deps.packs) : null;
 
   const done = el("button", { type: "button", cls: "kg-btn kg-done" }, HELP.done);
   done.dataset.act = "done";
@@ -178,7 +142,7 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
   async function open(): Promise<void> {
     if (!isOpen()) opener = document.activeElement as HTMLElement | null;
     fill(await sync());
-    await fillPacks();
+    await packEditor?.reload();
     showConfirm(false, false);
     status.textContent = "";
     root.hidden = false;

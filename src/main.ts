@@ -387,6 +387,7 @@ const settingsPanel = setupSettingsPanel($<HTMLButtonElement>("help"), {
   packs: {
     list: () => invoke("list_user_packs"),
     save: (json) => invoke("save_user_pack", { json }),
+    export: (json) => invoke("export_user_pack", { json }),
   },
 });
 void settingsPanel.sync().catch(() => undefined);

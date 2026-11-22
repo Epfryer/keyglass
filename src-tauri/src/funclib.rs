@@ -224,6 +224,25 @@ pub fn save_user_pack(appdata: &Path, json: String) -> Result<UserPack, String> 
     Ok(pack)
 }
 
+pub fn export_user_pack(appdata: &Path, json: String) -> Result<PathBuf, String> {
+    use std::io::Write;
+    if json.len() > 2 * 1024 * 1024 { return Err("Maximum pack size is 2 MB".into()); }
+    let pack = user_pack_info(json.clone())?;
+    let id = safe_pack_id(&pack.id).ok_or("Invalid pack ID")?;
+    let dir = appdata.join("KeyGlass").join("exports");
+    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    for suffix in 0..10000 {
+        // The prefix also avoids Windows reserved device filenames such as CON.
+        let path = dir.join(format!("keyglass-{id}-{suffix}.json"));
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+            Ok(mut file) => { file.write_all(json.as_bytes()).map_err(|e| e.to_string())?; file.sync_all().map_err(|e| e.to_string())?; return Ok(path); }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.to_string()),
+        }
+    }
+    Err("Too many exports with this pack ID".into())
+}
+
 pub fn delete_user_pack(appdata: &Path, id: &str) -> Result<(), String> {
     let id = safe_pack_id(id).ok_or_else(|| "invalid pack id".to_string())?;
     match std::fs::remove_file(user_pack_dir(appdata).join(format!("{id}.json"))) {
@@ -579,6 +598,21 @@ mod tests {
         assert_eq!(packs[0].json, json);
         delete_user_pack(&root, "mine").unwrap();
         assert!(list_user_packs(&root).0.is_empty());
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn exports_pack_losslessly_without_overwriting_or_installing_it() {
+        let root = std::env::temp_dir().join(format!("kg-export-{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
+        let json = r#"{"schema":1,"id":"mine","app":"rhino","name":"Mine","version":"1","author":"Me","bindings":[]}"#;
+        let first = export_user_pack(&root, json.into()).unwrap();
+        let second = export_user_pack(&root, json.into()).unwrap();
+        assert_ne!(first, second);
+        assert_eq!(std::fs::read_to_string(first).unwrap(), json);
+        assert_eq!(std::fs::read_to_string(second).unwrap(), json);
+        assert!(list_user_packs(&root).0.is_empty());
+        assert!(export_user_pack(&root, json.replace("\"mine\"", "\"../escape\"")).is_err());
+        assert!(export_user_pack(&root, "not json".into()).is_err());
         let _ = std::fs::remove_dir_all(root);
     }
 
