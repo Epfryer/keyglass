@@ -28,7 +28,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
     let open = MenuItem::with_id(app, "open", "Open the guide", true, None::<&str>)?;
     let star = CheckMenuItem::with_id(app, "star", "Open by drawing a star", true, s.star_gesture, None::<&str>)?;
     let ctrl = CheckMenuItem::with_id(app, "ctrl", "Open by double-tapping Ctrl", true, s.double_tap_ctrl, None::<&str>)?;
-    let usage = CheckMenuItem::with_id(app, "usage", "Count which shortcuts I use (stays on this PC)", true, s.track_usage, None::<&str>)?;
+    let usage = CheckMenuItem::with_id(app, "usage", "Count which shortcuts I use (stays on this PC; in AutoCAD and Rhino also typed commands like L or C)", true, s.track_usage, None::<&str>)?;
     let ai = CheckMenuItem::with_id(app, "ai", "Explain other apps with my local AI (best guesses)", true, s.ai_explain, None::<&str>)?;
     let rescan = MenuItem::with_id(app, "rescan", "Rescan shortcut files", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quit KeyGlass", true, None::<&str>)?;

@@ -178,6 +178,7 @@ pub fn spawn(app: AppHandle) {
                 note_app(if root.0.is_null() { HWND(hwnd as _) } else { root });
             }
             let current = if is_excluded(HWND(hwnd as _)) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
+            crate::usage::focus_changed(); // a half-typed command never carries across windows
             if last.as_ref() == Some(&current) {
                 continue;
             }
