@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Warning! Do not edit the contents of this file.
+-->
+<MenuGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="ACAD" DisplayName="AutoCAD">
+  <MacroGroup Name="ACADMacros" Citizen="A">
+    <MenuMacro UID="MM_0005">
+      <Macro type="Any">
+        <Revision MajorVersion="16" MinorVersion="2" UserVersion="0" />
+        <Name xlate="true" UID="XLS_0009">Toggle Ortho</Name>
+        <Command>^O </Command>
+        <HelpString xlate="true" UID="XLS_0010" />
+        <CLICommand xlate="true" UID="XLS_CLICMD_MM_0005" />
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="MM_1557">
+      <Macro type="Any">
+        <Name xlate="true" UID="XLS_0911">CTRL+H</Name>
+        <Command>'_setvar;pickstyle;$M=$(if,$(eq,$(getvar,pickstyle),0),1,$(if,$(eq,$(getvar,pickstyle),1),0,$(if,$(eq,$(getvar,pickstyle),2),3,2))) </Command>
+        <HelpString xlate="true" UID="XLS_0912" />
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ID_Hyperlink">
+      <Macro type="Insert">
+        <Name xlate="true" UID="ACAD_2112">Hyperlink...</Name>
+        <Command>^C^C_hyperlink </Command>
+        <HelpString xlate="true" UID="ACAD_2113">Attaches a hyperlink to an object or modifies an existing hyperlink</HelpString>
+        <CLICommand xlate="true" UID="XLS_CLICMD_ID_Hyperlink">HYPERLINK</CLICommand>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ID_Textscr">
+      <Macro type="Any">
+        <Name xlate="true" UID="ACAD_1">Text Window</Name>
+        <Command>^P'_textscr </Command>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ID_Saveas">
+      <Macro type="File">
+        <Name xlate="true" UID="ACAD_2">Save As...</Name>
+        <Command>^C^C_saveas </Command>
+      </Macro>
+    </MenuMacro>
+    <MenuMacro UID="ID_Save">
+      <Macro type="File">
+        <Name xlate="true" UID="ACAD_3">Save</Name>
+        <Command>^C^C_qsave </Command>
+      </Macro>
+    </MenuMacro>
+  </MacroGroup>
+</MenuGroup>
