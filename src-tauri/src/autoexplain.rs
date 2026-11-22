@@ -313,6 +313,12 @@ pub fn explain_app(cfg: &AiConfig, path: &Path, key: &str, app_name: &str, funct
 
 static STARTED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 
+/// New shortcuts arrived (menu scan): explain the ones not explained yet, even if this app ran before.
+pub fn restart(app: &tauri::AppHandle, key: &str, functions: Vec<Function>) {
+    STARTED.lock().unwrap().remove(key);
+    maybe_start(app, key, functions);
+}
+
 /// Called after discovery found shortcuts. Never blocks; once per app key per session.
 pub fn maybe_start(app: &tauri::AppHandle, key: &str, functions: Vec<Function>) {
     use tauri::Emitter;

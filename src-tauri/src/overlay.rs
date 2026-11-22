@@ -228,6 +228,15 @@ fn force_focus(h: HWND) {
     }
 }
 
+/// Take the keyboard back after something (the menu scan) let the target app grab it.
+pub fn refocus(app: &AppHandle) {
+    let Some(w) = app.get_webview_window(LABEL) else { return };
+    if let Ok(h) = w.hwnd() {
+        force_focus(HWND(h.0 as _));
+        let _ = w.set_focus();
+    }
+}
+
 /// Show the overlay over the app window currently in front. The one window is re-owned to it.
 pub fn show(app: &AppHandle, mode: Mode) {
     let Some(target) = foreground::target_hwnd() else { return };
@@ -394,6 +403,11 @@ pub fn hide_peeks(app: &AppHandle) {
 }
 
 /// Is a guide (search mode) open over the app in front?
+/// The app window the guide is over right now (0 = none).
+pub fn target_now() -> isize {
+    current().target
+}
+
 pub fn palette_open_here() -> bool {
     let o = current();
     o.mode == Mode::Palette && foreground::target_hwnd().is_some_and(|t| t.0 as isize == o.target)

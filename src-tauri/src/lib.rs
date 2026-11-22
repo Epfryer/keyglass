@@ -8,6 +8,7 @@ mod funclib;
 mod input;
 mod learning;
 mod livedisc;
+mod menuscan;
 pub(crate) mod overlay;
 pub(crate) mod settings;
 mod tray;
@@ -98,6 +99,17 @@ async fn discover_app(hwnd: isize) -> discovery::Report {
     })
     .await
     .unwrap_or_default()
+}
+
+/// "Scan this app's menus": opens each menu of the app briefly and reads its shortcuts.
+#[tauri::command]
+async fn scan_menus(app: tauri::AppHandle, key: String) -> Result<usize, String> {
+    // The window the guide is covering right now (the frontend may not have heard of it yet).
+    let hwnd = overlay::target_now();
+    if hwnd == 0 {
+        return Err("no app window".into());
+    }
+    tauri::async_runtime::spawn_blocking(move || livedisc::deep_scan(&app, &key, hwnd)).await.map_err(|e| e.to_string())?
 }
 
 /// The blurred-background picture: u32 width, u32 height (little-endian), then BGRA pixels.
@@ -221,7 +233,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain])
+        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

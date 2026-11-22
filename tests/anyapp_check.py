@@ -40,7 +40,7 @@ if os.path.exists(t.LOG):
 if not t.pids_of("keyglass.exe"):
     subprocess.Popen([t.EXE], env={**os.environ, "KEYGLASS_DEBUG": "1"}); time.sleep(2.5)
 
-for exe in sys.argv[1:] or ["notepad.exe"]:
+for exe in [a for a in sys.argv[1:] if not a.startswith("--")] or ["notepad.exe"]:
     name = exe.lower()
     before = set(t.pids_of(exe))
     for f in (os.path.join(KG, "explain", EXPL.get(name, f"exe_{name}") + ".json"),):
@@ -56,6 +56,23 @@ for exe in sys.argv[1:] or ["notepad.exe"]:
     t.check(f"{exe}: guide opens", bool(ov))
     disc = os.path.join(KG, "discovered", f"{name}.json")
     t.check(f"{exe}: menus discovered", bool(t.wait_for(lambda: os.path.exists(disc) and json.load(open(disc, encoding="utf-8")).get("found"), 20)))
+    # "Find more shortcuts": the guide reads every menu; the shortcut count must go up.
+    if "--menus" in sys.argv:
+        import re as _re
+        t.wait_for(lambda: _re.findall(r"scan-button at", log()), 4); time.sleep(1.5)  # let the layout settle
+        pos = _re.findall(r"scan-button at (\d+),(\d+) rows=(\d+)", log())
+        t.check(f"{exe}: 'Find more shortcuts' button shown", bool(pos))
+        if pos:
+            for _attempt in range(3):  # the guide may re-lay out (explanations arriving) just as we click
+                x, y, n0 = map(int, _re.findall(r"scan-button at (\d+),(\d+) rows=(\d+)", log())[-1]); sc = t.u32.GetDpiForWindow(ov) / 96 or 1; r = t.rect(ov)
+                t.move_to(int(r.left + x * sc), int(r.top + y * sc)); time.sleep(0.1)
+                t.u32.mouse_event(0x0002, 0, 0, 0, 0); time.sleep(0.03); t.u32.mouse_event(0x0004, 0, 0, 0, 0)
+                if t.wait_for(lambda: "menuscan" in log().replace("menuscan: ", ""), 2.5): break
+            done = t.wait_for(lambda: _re.findall(r"menuscan (done before=(\d+) after=(\d+)|failed.*)", log()), 50)
+            print("   menuscan:", done[-1][0] if done else None)
+            t.check(f"{exe}: menu scan finds many more shortcuts", bool(done) and done[-1][2] != "" and int(done[-1][2]) >= int(done[-1][1]) + 8)
+            time.sleep(1.0)
+            shot(ov, f"kg_menus_{name}.png")
     ef = os.path.join(KG, "explain", EXPL.get(name, f"exe_{name}") + ".json")
     got = t.wait_for(lambda: os.path.exists(ef) and json.load(open(ef, encoding="utf-8")).get("entries"), 240)
     n = len(got or {})
@@ -71,5 +88,5 @@ for exe in sys.argv[1:] or ["notepad.exe"]:
     for p in set(t.pids_of(exe)) - before:  # close only what we opened
         subprocess.run(["taskkill", "/PID", str(p), "/F"], capture_output=True)
 
-t.check("no js errors / panics", "PANIC" not in log() and "js: " not in log().replace("js: dropdown", "").replace("js: flash", ""), [l for l in log().splitlines() if "js:" in l or "PANIC" in l][-3:])
+t.check("no js errors / panics", "PANIC" not in log() and "js: " not in log().replace("js: dropdown", "").replace("js: flash", "").replace("js: menuscan", "").replace("js: scan-button", ""), [l for l in log().splitlines() if "js:" in l or "PANIC" in l][-3:])
 print(f"{sum(ok for _, ok in t.results)}/{len(t.results)} passed")

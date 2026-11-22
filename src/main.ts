@@ -131,13 +131,40 @@ function render(): void {
     instruction.append(chip);
   } else if (legend) legend.remove();
   if (activeApp && !bindings.length) {
-    kb.replaceChildren(`KeyGlass hasn't found shortcuts for ${appName(activeApp, activeName)} yet. It looks in the app's menus the first time you open it.`);
+    kb.replaceChildren(`KeyGlass hasn't found shortcuts for ${appName(activeApp, activeName)} yet. Click “Find more shortcuts” at the top to read its menus.`);
     kb.style.width = "auto";
     kb.style.height = "auto";
   } else {
     renderKeyboard(kb, bindings, layer, (b) => { hoverBinding(b); detail.textContent = b ? sentence(b) : DETAIL_HINT; }, gold);
   }
 }
+
+// Apps with a bundled, doc-checked pack; every other app can have its menus read on request.
+const BUNDLED_APPS = ["autocad", "rhino", "photoshop"];
+const scanBtn = document.getElementById("scan-menus") as HTMLButtonElement;
+let scanning = false;
+scanBtn.addEventListener("click", async () => {
+  if (!activeApp || scanning) return;
+  const app = activeApp;
+  const before = bindings.length;
+  scanning = true;
+  scanBtn.disabled = true;
+  scanBtn.textContent = "Reading menus…";
+  detail.textContent = `Reading ${appName(app, activeName)}'s menus. They'll flash open for a few seconds; nothing is clicked.`;
+  try {
+    const n = await invoke<number>("scan_menus", { key: app });
+    if (activeApp === app) await loadApp(app, activeName);
+    detail.textContent = n > before ? `Found ${n - before} more shortcuts (${n} in total).` : `No new shortcuts found. ${n} in total.`;
+    void invoke("js_log", { msg: `menuscan done before=${before} after=${n}` });
+  } catch (err) {
+    detail.textContent = "Couldn't read this app's menus. Some apps don't allow it.";
+    void invoke("js_log", { msg: `menuscan failed ${String(err)}` });
+  } finally {
+    scanning = false;
+    scanBtn.disabled = false;
+    scanBtn.textContent = "Find more shortcuts";
+  }
+});
 
 async function loadApp(app: string | null, name?: string | null): Promise<void> {
   activeApp = app;
@@ -148,6 +175,12 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
   explain = await loadExplain(app);
   palette.setBindings(bindings, explain, lessonsFor(app));
   title.textContent = app ? appTitle(app, activeName) : "No supported app here";
+  scanBtn.hidden = !app || BUNDLED_APPS.includes(app);
+  if (!scanning) scanBtn.textContent = "Find more shortcuts";
+  if (!scanBtn.hidden) requestAnimationFrame(() => {
+    const r = scanBtn.getBoundingClientRect(); // for the desktop test, which clicks it
+    void invoke("js_log", { msg: `scan-button at ${Math.round(r.left + r.width / 2)},${Math.round(r.top + r.height / 2)} rows=${bindings.length}` });
+  });
   render();
 }
 

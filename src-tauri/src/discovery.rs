@@ -37,11 +37,15 @@ pub struct Report {
     pub found: Vec<Found>,
     pub millis: u64,
     pub error: Option<String>,
+    /// Menus were opened and read on request (menuscan.rs); kept longer, never replaced by a passive scan.
+    #[serde(default)]
+    pub deep: bool,
 }
 
 const MAX_MENU_DEPTH: usize = 6;
 const MAX_UIA_ELEMENTS: i32 = 5000;
 const CACHE_MAX_AGE: Duration = Duration::from_secs(7 * 24 * 3600);
+const DEEP_CACHE_MAX_AGE: Duration = Duration::from_secs(90 * 24 * 3600);
 
 // ---------- pure text parsing ----------
 
@@ -374,15 +378,32 @@ fn report_from_json(text: &str) -> Option<Report> {
         found,
         millis: v["millis"].as_u64().unwrap_or(0),
         error: None,
+        deep: v["deep"].as_bool().unwrap_or(false),
     })
 }
 
 fn read_cache(path: &std::path::Path) -> Option<Report> {
     let age = SystemTime::now().duration_since(std::fs::metadata(path).ok()?.modified().ok()?).unwrap_or_default();
-    if age >= CACHE_MAX_AGE {
-        return None;
+    let r = report_from_json(&std::fs::read_to_string(path).ok()?)?;
+    (age < if r.deep { DEEP_CACHE_MAX_AGE } else { CACHE_MAX_AGE }).then_some(r)
+}
+
+/// Add menu-scan results to the app's cached report (passive scan first if there is none) and save it.
+pub fn merge_deep(hwnd: isize, exe: &str, extra: Vec<Found>) -> Report {
+    let mut r = scan_cached(hwnd, exe);
+    r.found.extend(extra);
+    r.found = dedup(std::mem::take(&mut r.found));
+    r.deep = true;
+    r.error = None;
+    if let Some(p) = cache_path(exe) {
+        if let Some(dir) = p.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        if let Ok(json) = serde_json::to_string(&r) {
+            let _ = std::fs::write(p, json);
+        }
     }
-    report_from_json(&std::fs::read_to_string(path).ok()?)
+    r
 }
 
 /// `scan`, but a result younger than 7 days is reused. Failed scans are never cached.
@@ -525,8 +546,10 @@ mod tests {
             found: vec![Found { path: "File > Save".into(), keys: "Ctrl+S".into(), kind: "menu" }],
             millis: 5,
             error: None,
+            deep: true,
         };
         let back = report_from_json(&serde_json::to_string(&r).unwrap()).unwrap();
+        assert!(back.deep, "menu-scan results stay marked as deep");
         assert_eq!(back.found, r.found);
         assert_eq!(back.menu_items, 2);
     }
