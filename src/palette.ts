@@ -110,7 +110,7 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
     const text = document.createElement("div");
     text.className = "text";
     const t = document.createElement("strong");
-    t.textContent = r.ex.title;
+    t.textContent = r.b.source === "user" ? `${r.ex.title} — yours` : r.ex.title;
     const p = document.createElement("span");
     p.className = "plain";
     p.textContent = r.ex.plain;

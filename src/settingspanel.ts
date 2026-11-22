@@ -5,6 +5,7 @@
  * to the "?" button.
  */
 import { tabStops, wrapIndex } from "./focus";
+import { setupUserPacks, type PackStore } from "./userpacks";
 import { HELP, openWays } from "./helptext";
 import { applyTextSize, normalizeSettings, normalizeTextSize, TEXT_SIZES, textSizeLabel, type Settings, type TextSize } from "./textsize";
 
@@ -17,6 +18,7 @@ export interface PanelDeps {
   /** The text size changed (re-fit the on-screen keyboard). */
   onTextSize?(n: TextSize): void;
   log?(msg: string): void;
+  packs?: PackStore;
 }
 
 export interface SettingsPanel {
@@ -89,11 +91,14 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
   const startOver = el("section", {}, el("h3", { id: "kg-start-title" }, HELP.startOverTitle), el("div", { cls: "kg-row" }, welcome, reset), confirm, status);
   startOver.setAttribute("aria-labelledby", "kg-start-title");
 
+  const packsSec = el("section", { hidden: !deps.packs });
+  const packEditor = deps.packs ? setupUserPacks(packsSec, deps.packs) : null;
+
   const done = el("button", { type: "button", cls: "kg-btn kg-done" }, HELP.done);
   done.dataset.act = "done";
 
   const dialog = el("div", { cls: "kg-card", tabIndex: -1 },
-    el("div", { cls: "kg-head" }, title, x), intro, openSec, sizes, choices, startOver, done);
+    el("div", { cls: "kg-head" }, title, x), intro, openSec, sizes, choices, startOver, packsSec, done);
   dialog.setAttribute("role", "dialog");
   dialog.setAttribute("aria-modal", "true");
   dialog.setAttribute("aria-labelledby", title.id);
@@ -137,6 +142,7 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
   async function open(): Promise<void> {
     if (!isOpen()) opener = document.activeElement as HTMLElement | null;
     fill(await sync());
+    await packEditor?.reload();
     showConfirm(false, false);
     status.textContent = "";
     root.hidden = false;
