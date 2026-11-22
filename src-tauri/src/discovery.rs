@@ -408,8 +408,16 @@ pub fn merge_deep(hwnd: isize, exe: &str, extra: Vec<Found>) -> Report {
 
 /// `scan`, but a result younger than 7 days is reused. Failed scans are never cached.
 pub fn scan_cached(hwnd: isize, exe: &str) -> Report {
+    scan_with_cache(hwnd, exe, false)
+}
+
+pub fn scan_refresh(hwnd: isize, exe: &str) -> Report {
+    scan_with_cache(hwnd, exe, true)
+}
+
+fn scan_with_cache(hwnd: isize, exe: &str, refresh: bool) -> Report {
     let path = cache_path(exe);
-    if let Some(r) = path.as_deref().and_then(read_cache) {
+    if let Some(r) = path.as_deref().filter(|_| !refresh).and_then(read_cache) {
         return r;
     }
     let mut report = scan(hwnd, Duration::from_secs(3));

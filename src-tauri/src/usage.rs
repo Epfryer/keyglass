@@ -43,6 +43,9 @@ impl Usage {
     }
 
     pub fn set_context(&mut self, app: Option<String>, known: Vec<String>) {
+        self.typed.set_aliases(Vec::<String>::new());
+        self.reset_typed();
+        self.was_on = false;
         self.matcher.set_known(known.clone());
         self.known = known;
         self.app = app;
@@ -57,7 +60,8 @@ impl Usage {
 
     /// Foreground window changed or a mouse button was pressed: forget the current word.
     pub fn reset_typed(&mut self) {
-        self.typed.reset();
+        self.typed.reset_all();
+        self.typed_was_on = false;
     }
 
     /// One keyboard event for typed aliases. Returns (app, alias) when a known alias was entered.
@@ -226,6 +230,14 @@ mod tests {
         u.set_context(Some("autocad".into()), vec![]);
         u.set_aliases(vec!["L".into(), "LA".into()]); // focus came back: fresh buffer
         assert!(type_keys(&mut u, true, &[0x41, 0x0D]).is_empty());
+    }
+
+    #[test]
+    fn changing_context_without_reloading_aliases_drops_partial_word() {
+        let mut u = acad(&["L"]);
+        type_keys(&mut u, true, &[0x4C]);
+        u.set_context(Some("rhino".into()), vec![]);
+        assert!(type_keys(&mut u, true, &[0x0D]).is_empty());
     }
 
     #[test]

@@ -145,23 +145,23 @@ Rule: V2 = every S/M gap below, working and tested. No installer/polish pass unt
 
 **Local AI and discovery**
 - [x] G9/row 69 "Find more shortcuts" menu scan (65bf9a2)
-- [ ] G5 AI status: ping LM Studio on toggle, status line + how-to, re-run for the active app
-- [ ] A15 Show the AI endpoint host; warn when not localhost
+- [x] G5 AI status: ping LM Studio on toggle, status line + how-to, re-run for the active app; normal-build AI notice 4/4
+- [x] A15 Show the AI endpoint host; warn when not localhost; normal-build AI notice regression
 - [ ] G10 Rescan also forgets the active app's discovered cache
 
 **Settings and help**
-- [ ] A7 Settings/help panel in the guide: gestures, usage, AI, text size, reset data, show welcome again
+- [x] A7 Settings/help panel in the guide: gestures/help, usage, AI, text size, reset data, show welcome again; frontend tests (gesture toggles remain in tray)
 - [ ] A10 Start with Windows (on from the first-run card)
 - [ ] A9 Reset learning data / clear caches; uninstaller asks about data
-- [ ] First-run tour: welcome -> "try a lesson"
+- [x] First-run tour: welcome -> "try a lesson"; wired to palette.startLesson and frontend regression
 
 **Accessibility**
-- [ ] A1 Keyboard-only: chips/title on Enter/Space, focusable keys with arrow keys, Tab order
-- [ ] A2 Visible focus ring
-- [ ] A3 Screen reader: combobox/listbox roles, aria-live detail, key labels, focus the welcome card
-- [ ] A4 High contrast / forced-colors theme
-- [ ] A5 Text size 100/125/150% (rem units)
-- [ ] A6 Reduced motion
+- [x] A1 Keyboard-only: chips/title on Enter/Space, focusable keys with arrow keys, Tab order; normal-build a11y 12/12 at each text size
+- [x] A2 Visible focus ring; CSS and regression coverage
+- [x] A3 Screen reader: combobox/listbox roles, aria-live detail, key labels, focus the welcome card; semantic tests, not a full screen-reader usability certification
+- [x] A4 High contrast / forced-colors theme; implemented CSS, OS-mode visual acceptance not claimed
+- [x] A5 Text size 100/125/150% (rem units); normal-build keyboard acceptance 12/12 each
+- [x] A6 Reduced motion; implemented media query and frontend coverage
 
 **Quality**
 - [ ] G14 Test debt (glob packs, PackV2/TooLarge, record_lookup)
@@ -171,7 +171,33 @@ Rule: V2 = every S/M gap below, working and tested. No installer/polish pass unt
 **Large items: Ethan's decision (2026-11-22)**
 - [ ] G7 Count typed commands (AutoCAD/Rhino aliases like L, C) for learning. Privacy-safe: only whole command words that match the app's alias list, typed while that app is in front; never other text, never stored as raw keystrokes.
 - [ ] G11 Read the user's own shortcut files: AutoCAD `.cuix` (custom keys) and Photoshop `.kys`.
-- [ ] G12 User shortcut packs: make/import/export your own pack; shown as "yours" and winning over bundled.
+- [x] G12 User shortcut packs: make/import/export your own pack; shown as "yours" and winning over bundled. Implemented `7a7278f` + `a8f8900`, QA integration `cde5102`; real WebView-to-Rust-to-disk workflow 15/15 in `sandbox-out-user-packs-qa-final/user_packs_check.log` (dedicated Sandbox-only QA build). Normal-release full regression and other V2 gates remain separate.
 - Deferred past V2: A13 non-US layouts + translations, G13 third-party widgets, A11 mixed-DPI, A14 updater/CSP.
+
+## 5. Current reconciliation — 2026-11-22 normal-build acceptance
+
+The tables above are the **original baseline**, not the current implementation inventory. Unchecked baseline items must not be described as absent without reading the current code.
+
+| Area | Current disposition | Evidence / remaining boundary |
+|---|---|---|
+| G1–G4, G6, G8 | Implemented | Tray entry/fallback, essentials, learning strip, explicit unreviewed label; retained from prior reviewed work. |
+| G5 / A15 | Implemented, regression covered | `autoexplain.rs`, `ui.ts`, guide notice; server check and non-local endpoint warning. |
+| G10 | Implemented; normal-release UI acceptance separate | `livedisc::refresh` bypasses disk/session cache, replaces discovered facts, emits bindings change and restarts explanations; `refresh_shortcuts` also reloads user files. |
+| A7 | Implemented | Guide help/settings modal, text-size choices, usage/AI, welcome reopening, confirmed learning reset. Gesture enable/disable remains available through the tray. |
+| A8 | Implemented; normal-release UI acceptance separate | Bounded diagnostics in `maintenance.rs`; visible guide problem line, settings errors, Copy details; failed saves and refresh errors remain visible. |
+| A10 | Implemented as **explicit opt-in** | Per-user Windows Run registration, quoted exact executable path, post-write read-back, visible checkbox. Nothing enabled on Ethan's host by this work. |
+| First-run lesson handoff | Implemented | `first-run-lesson`, `palette.startLesson`; frontend regression test. |
+| A1–A6 | Implemented; acceptance matrix records tested sizes | Keyboard access/focus/roles/contrast/reduced motion; app-controlled 100/125/150% text sizes. No claim of mixed-DPI, non-US layouts, or Windows text-scale integration. |
+| A9 | Partial | Confirmed learning reset exists; active-app refresh replaces the discovered cache. A full clear-all-caches/forget-app action and uninstall data prompt are not complete. Installer/uninstall polish remains outside this functionality pass. |
+| G7 typed commands | **Partial — privacy intent gate open** | Exact recognized aliases only; bounded temporary matcher; no raw text persisted. Reproduced/fixed context carry-over. A known alias entered in an ordinary text control inside CAD can still match; actual command-line submission is not established. Do not claim otherwise. |
+| G11 custom files | Parser/store/library verified; real-app acceptance open | CUIx/KYS fixtures, actual temporary-file loading, changes/default handling, override precedence; File-origin shortcut source labeling fixed. Installed-app behavior needs the separately approved real-app session. |
+| G12 packs | Previously accepted on dedicated QA build | See retained 15/15 workflow evidence above. Do not substitute generic normal-build tests for this workflow's evidence. |
+| G14 test debt | Improved, not wholly closed | Bundled pack test now enumerates every pack JSON; schema-2 facts/unknown-field/2-MiB boundary tests added. Mocked frontend lookup contract and original widget dimension decision remain distinct audit items. |
+| VS Code trust | Resolved conservatively in its isolated worktree | `tools/test_explanation_provenance.py` passes. 126 ai-unreviewed, 1 unknown; no unsupported checked labels. VS Code worktree has not been merged into integration/master. |
+| Header layout shift | No causal closure claimed | Retain layout checks; passing generic regression is not proof every content-arrival shift is eliminated. |
+| Final acceptance | Rerunning on `2d4f1c13be277e63a35491d234447e36b16b8b6ac67e16601d8b06c924488a15` | Prior EXE `3d2437d7…`: 8/9 (two consecutive E2E 48/48; dropdown fixture 12/13 from an over-strict log filter, since fixed). Final claim waits for the current matrix including maintenance UI. |
+| Deferred platform items | Still deferred by prior decision | G13 third-party widgets, A11 mixed-DPI, A13 translations/non-US layouts, A14 updater/CSP. |
+
+The normal build and full frontend/Rust suites passed after the production fixes. Added tests do not change the executable. Neither V2 as a whole nor master integration is declared complete by this reconciliation.
 
 **Item 4 (content review): second-AI pass.** A different model re-checks every flagged/unreviewed explanation and hidden lesson against the official docs; only disagreements go to Ethan (docs/review-disagreements.md). Agreed items become `ai-checked`; disputed ones stay labelled "not yet checked".

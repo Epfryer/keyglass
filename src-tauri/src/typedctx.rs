@@ -1,0 +1,48 @@
+//! Where keyboard focus is when a typed alias completes, for `typed::context_allows`.
+//! Runs on the input worker thread (never in the hook) and only after a whole known alias was
+//! entered, so it costs one UI Automation lookup per counted command. It reads control identity
+//! only: window class, owner, UIA control type and automation id. Never the control's text.
+use keyglass_core::typed::FocusContext;
+use std::cell::OnceCell;
+use windows::Win32::Foundation::HWND;
+use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED};
+use windows::Win32::UI::Accessibility::{CUIAutomation, IUIAutomation, UIA_DocumentControlTypeId, UIA_EditControlTypeId};
+use windows::Win32::UI::WindowsAndMessaging::{
+    GetClassNameW, GetForegroundWindow, GetGUIThreadInfo, GetWindow, GetWindowThreadProcessId, GUITHREADINFO, GW_OWNER,
+};
+
+thread_local! {
+    static UIA: OnceCell<Option<IUIAutomation>> = const { OnceCell::new() };
+}
+
+fn class_of(h: HWND) -> String {
+    let mut buf = [0u16; 128];
+    let n = unsafe { GetClassNameW(h, &mut buf) };
+    String::from_utf16_lossy(&buf[..n.max(0) as usize])
+}
+
+/// Focus identity right now. Any failure yields a context that does not count (text entry),
+/// because guessing "command line" would risk counting ordinary words.
+pub fn capture() -> FocusContext {
+    unsafe {
+        let fg = GetForegroundWindow();
+        let in_owned_window = GetWindow(fg, GW_OWNER).is_ok_and(|o| !o.0.is_null());
+        let thread = GetWindowThreadProcessId(fg, None);
+        let mut gui = GUITHREADINFO { cbSize: std::mem::size_of::<GUITHREADINFO>() as u32, ..Default::default() };
+        let focus = if GetGUIThreadInfo(thread, &mut gui).is_ok() && !gui.hwndFocus.0.is_null() { gui.hwndFocus } else { fg };
+        let mut ctx = FocusContext { in_owned_window, focus_is_text_entry: true, focus_class: class_of(focus), focus_automation_id: String::new() };
+        let uia = UIA.with(|c| {
+            c.get_or_init(|| {
+                let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
+                CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER).ok()
+            })
+            .clone()
+        });
+        let Some(uia) = uia else { return ctx };
+        let Ok(el) = uia.GetFocusedElement() else { return ctx };
+        let kind = el.CurrentControlType().unwrap_or_default();
+        ctx.focus_is_text_entry = kind == UIA_EditControlTypeId || kind == UIA_DocumentControlTypeId;
+        ctx.focus_automation_id = el.CurrentAutomationId().map(|b| b.to_string()).unwrap_or_default();
+        ctx
+    }
+}

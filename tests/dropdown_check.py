@@ -95,5 +95,7 @@ if t.fg() == ov:
 t.tap(t.VK_ESC); time.sleep(0.4)
 t.check("Esc closes the guide", t.wait_for(lambda: not t.visible_overlays(), 2))
 t.check("focus back to Rhino", t.wait_for(lambda: t.fg() == R or t.u32.GetAncestor(t.fg(), 3) == R, 2))
-t.check("no js errors / panics", "PANIC" not in log() and "js: " not in log().replace("js: dropdown", "").replace("js: flash", "").replace("js: lesson", ""), [l for l in log().splitlines() if "js:" in l][-3:])
+from logcheck import unexpected_js_or_panics
+bad = unexpected_js_or_panics(log())
+t.check("no js errors / panics", not bad, bad[:3])
 print(f"{sum(ok for _, ok in t.results)}/{len(t.results)} passed")

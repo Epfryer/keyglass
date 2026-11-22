@@ -45,11 +45,14 @@ impl Default for Settings {
 }
 
 pub fn load_from(path: &Path) -> Settings {
-    std::fs::read_to_string(path)
-        .ok()
-        .and_then(|t| serde_json::from_str::<Settings>(&t).ok())
-        .unwrap_or_default()
-        .normalized()
+    match std::fs::read_to_string(path) {
+        Ok(text) => match serde_json::from_str::<Settings>(&text) {
+            Ok(s) => s.normalized(),
+            Err(_) => { crate::log("corrupt settings file: using safe defaults; open Help and settings to choose again"); Settings::default() }
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Settings::default(),
+        Err(_) => { crate::log("could not read settings: using safe defaults"); Settings::default() }
+    }
 }
 
 pub fn save_to(path: &Path, s: &Settings) -> std::io::Result<()> {
@@ -83,6 +86,8 @@ static CTRL_ON: AtomicBool = AtomicBool::new(true);
 static TRACK_ON: AtomicBool = AtomicBool::new(false);
 
 fn publish(s: Settings) {
+    // Settings may go off and on without an intervening key: never retain a partial alias.
+    if CURRENT.lock().unwrap().track_usage != s.track_usage { crate::usage::focus_changed(); }
     *CURRENT.lock().unwrap() = s;
     STAR_ON.store(s.star_gesture, Relaxed);
     CTRL_ON.store(s.double_tap_ctrl, Relaxed);
@@ -115,16 +120,18 @@ pub fn track_usage_enabled() -> bool {
 
 /// Apply new settings immediately and persist them. A failed save is logged, never fatal.
 pub fn update(s: Settings) {
+    if let Err(e) = try_update(s) { crate::log(&format!("could not save settings: {e}")); }
+}
+
+pub fn try_update(s: Settings) -> Result<(), String> {
     let s = s.normalized();
+    let p = path().ok_or("The settings folder isn't available")?;
+    save_to(&p, &s).map_err(|e| {
+        crate::log(&format!("could not save settings: {e}"));
+        "Couldn't save settings. Check that your user folder is writable.".to_string()
+    })?;
     publish(s);
-    match path() {
-        Some(p) => {
-            if let Err(e) = save_to(&p, &s) {
-                crate::log(&format!("could not save settings to {}: {e}", p.display()));
-            }
-        }
-        None => crate::log("could not save settings: APPDATA not set"),
-    }
+    Ok(())
 }
 
 #[cfg(test)]

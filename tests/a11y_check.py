@@ -24,6 +24,7 @@ _orig = open(SET, encoding="utf-8").read() if os.path.exists(SET) else None
 atexit.register(lambda: open(SET, "w", encoding="utf-8").write(_orig) if _orig is not None else os.path.exists(SET) and os.remove(SET))
 FIRST_RUN = "--welcome" in sys.argv
 st = json.loads(_orig or "{}"); st["first_run_done"] = not FIRST_RUN
+st["text_size"] = int(os.environ.get("KG_A11Y_SIZE", "100"))
 open(SET, "w", encoding="utf-8").write(json.dumps(st, indent=2))
 
 subprocess.run(["taskkill", "/IM", "keyglass.exe", "/F"], capture_output=True); time.sleep(0.5)

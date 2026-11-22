@@ -16,6 +16,42 @@ pub fn applies_to(app: &str) -> bool {
     TYPED_APPS.contains(&app)
 }
 
+/// Where keyboard focus was when a typed alias was completed. Only control *identity*
+/// (window class, UI Automation id, role) — never any text the control holds.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct FocusContext {
+    /// The foreground window is owned by another window (a dialog or floating editor).
+    pub in_owned_window: bool,
+    /// The focused control is a text-entry control (UIA Edit/Document, or a Win32 Edit/RichEdit).
+    pub focus_is_text_entry: bool,
+    pub focus_class: String,
+    pub focus_automation_id: String,
+}
+
+/// Known command-line controls, as (app, class name, automation id); an empty field matches any.
+/// Typing straight into the drawing/viewport goes to the command line without the command
+/// line taking focus, so that case already counts. These entries cover clicking into the
+/// command line itself; they must be captured from the real apps before they are added.
+pub const COMMAND_LINE_CONTROLS: [(&str, &str, &str); 0] = [];
+
+fn win32_text_class(class: &str) -> bool {
+    let c = class.to_ascii_lowercase();
+    c == "edit" || c.starts_with("richedit") || c.starts_with("windowsforms10.edit") || c.starts_with("windowsforms10.richedit")
+}
+
+/// Should a completed alias count? Conservative: when focus is in a dialog or in an ordinary
+/// text box (layer name, MText, a search field), letters are probably words, not commands,
+/// so nothing is counted unless that control is a known command line.
+pub fn context_allows(app: &str, ctx: &FocusContext) -> bool {
+    let command_line = COMMAND_LINE_CONTROLS.iter().any(|(a, class, id)| {
+        *a == app && (class.is_empty() || *class == ctx.focus_class) && (id.is_empty() || *id == ctx.focus_automation_id)
+    });
+    if command_line {
+        return true;
+    }
+    !ctx.in_owned_window && !ctx.focus_is_text_entry && !win32_text_class(&ctx.focus_class)
+}
+
 const VK_BACK: u32 = 0x08;
 const VK_RETURN: u32 = 0x0D;
 const VK_ESCAPE: u32 = 0x1B;
@@ -326,5 +362,33 @@ mod tests {
         assert!(applies_to("rhino"));
         assert!(!applies_to("photoshop"));
         assert!(!applies_to("exe:notepad.exe"));
+    }
+
+    fn ctx(owned: bool, text: bool, class: &str) -> FocusContext {
+        FocusContext { in_owned_window: owned, focus_is_text_entry: text, focus_class: class.into(), focus_automation_id: String::new() }
+    }
+
+    #[test]
+    fn alias_typed_into_the_drawing_area_counts() {
+        assert!(context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")));
+        assert!(context_allows("rhino", &ctx(false, false, "Afx:viewport")));
+    }
+
+    #[test]
+    fn alias_typed_into_a_text_box_or_dialog_does_not_count() {
+        for c in [
+            ctx(false, true, "HwndWrapper[acad;;x]"), // UIA says text entry (WPF box)
+            ctx(false, false, "Edit"),                // classic Win32 text box
+            ctx(false, false, "RichEdit20W"),         // in-place MText-style editor
+            ctx(false, false, "WindowsForms10.EDIT.app.0.1"),
+            ctx(true, false, "Button"),               // a dialog is in front
+        ] {
+            assert!(!context_allows("autocad", &c), "{c:?}");
+        }
+    }
+
+    #[test]
+    fn no_command_line_controls_are_assumed_before_real_app_capture() {
+        assert!(COMMAND_LINE_CONTROLS.is_empty());
     }
 }

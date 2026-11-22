@@ -3,7 +3,7 @@ rem Runs inside Windows Sandbox (see run_sandbox.py). Results go to the shared s
 set OUT=C:\Users\epf20\AppData\Local\hermes\cache\scratch
 set PY=%PYDIR%\python.exe
 set KG_OUT=%OUT%
-cd /d C:\Users\epf20\dev\keyglass\tests
+cd /d %KG_TEST_ROOT%\tests
 echo started %date% %time% > "%OUT%\status.txt"
 rem A fresh Sandbox has no WebView2 (the guide's web engine): install it silently first.
 C:\kgtools\MicrosoftEdgeWebview2Setup.exe /silent /install

@@ -80,6 +80,19 @@ describe("help and settings panel", () => {
     expect(calls).toContain("size 150");
   });
 
+  it("quick consecutive changes retain both settings", async () => {
+    const { panel, dialog, saved } = mount();
+    await panel.open();
+    for (const name of ['track_usage', 'ai_explain']) {
+      const input = dialog.querySelector<HTMLInputElement>(`input[data-setting=${name}]`)!;
+      input.checked = true;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    await flush();
+    expect(saved().track_usage).toBe(true);
+    expect(saved().ai_explain).toBe(true);
+  });
+
   it("keeps Tab inside the panel (both directions)", async () => {
     const { panel, dialog } = mount();
     await panel.open();

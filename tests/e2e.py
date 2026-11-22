@@ -8,7 +8,7 @@ import ctypes, ctypes.wintypes as W, subprocess, sys, time, os
 
 u32 = ctypes.WinDLL("user32", use_last_error=True)
 k32 = ctypes.WinDLL("kernel32", use_last_error=True)
-EXE = r"C:\Users\epf20\dev\keyglass\target\release\keyglass.exe"
+EXE = os.environ.get("KEYGLASS_EXE", r"C:\Users\epf20\dev\keyglass\target\release\keyglass.exe")
 LOG = os.path.join(os.environ["LOCALAPPDATA"], "Temp", "keyglass.log")
 
 VK_CONTROL, VK_SHIFT, VK_MENU, VK_ESC, VK_SLASH = 0x11, 0x10, 0x12, 0x1B, 0xBF
@@ -107,18 +107,29 @@ SETTINGS = os.path.join(os.environ.get("APPDATA", ""), "KeyGlass", "settings.jso
 class skip_welcome:
     """Tests can't click the first-run card; mark it seen while testing, then restore the user's real settings."""
     def __enter__(self):
-        self.orig = open(SETTINGS, encoding="utf-8").read() if os.path.exists(SETTINGS) else None
+        self.orig = None
+        if os.path.exists(SETTINGS):
+            with open(SETTINGS, encoding="utf-8") as f:
+                self.orig = f.read()
         data = json.loads(self.orig) if self.orig else {}
         data["first_run_done"] = True
         os.makedirs(os.path.dirname(SETTINGS), exist_ok=True)
-        open(SETTINGS, "w", encoding="utf-8").write(json.dumps(data))
+        with open(SETTINGS, "w", encoding="utf-8") as f:
+            json.dump(data, f)
         return self
 
     def __exit__(self, *a):
         if self.orig is None:
             os.remove(SETTINGS)
         else:
-            open(SETTINGS, "w", encoding="utf-8").write(self.orig)
+            with open(SETTINGS, "w", encoding="utf-8") as f:
+                f.write(self.orig)
+
+
+def run_with_welcome_suppressed(run):
+    """Run a test without the first-run card, restoring the user's setting afterward."""
+    with skip_welcome():
+        run()
 
 def pids_of(name):
     out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {name}", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout
@@ -175,16 +186,60 @@ def center(h):
 gdi = ctypes.WinDLL("gdi32")
 
 
-def has_content(h, min_colors=6):
-    """True if the overlay actually draws something (not an empty/transparent window).
-    Samples a grid of screen pixels inside it and counts distinct colors."""
-    time.sleep(0.6)  # let it paint
+def sample_content(h):
+    """Keep the original grid/threshold unchanged; expose diagnostic evidence."""
     r = rect(h); dc = u32.GetDC(0); colors = set()
-    for i in range(1, 25):
-        for j in range(1, 13):
-            colors.add(gdi.GetPixel(dc, r.left + (r.right - r.left) * i // 25, r.top + (r.bottom - r.top) * j // 13))
-    u32.ReleaseDC(0, dc)
-    return len(colors) >= min_colors
+    try:
+        for i in range(1, 25):
+            for j in range(1, 13):
+                colors.add(gdi.GetPixel(dc, r.left + (r.right - r.left) * i // 25, r.top + (r.bottom - r.top) * j // 13))
+    finally:
+        u32.ReleaseDC(0, dc)
+    return r, colors
+
+
+_content_calls = 0
+
+
+def has_content(h, min_colors=6):
+    """Original 0.6-second pixel assertion, with observational first-open probes."""
+    global _content_calls
+    _content_calls += 1
+    start = time.monotonic()
+    time.sleep(0.6)
+    r, colors = sample_content(h)
+    passed = len(colors) >= min_colors
+    def report(label, bounds, values):
+        print(f"[PIXELS] call={_content_calls} phase={label} elapsed={time.monotonic()-start:.3f} "
+              f"epoch={time.time():.3f} hwnd={h} rect={(bounds.left,bounds.top,bounds.right,bounds.bottom)} "
+              f"distinct={len(values)} colors={sorted(values)[:16]}", flush=True)
+    report("assertion", r, colors)
+    if _content_calls == 1 or not passed:
+        # Capture observed occlusion; do not replace the original assertion outcome.
+        print(f"[PIXELS] foreground={fg()} owner={owner(h)} above={u32.GetWindow(h, 3)}", flush=True)
+        u32.WindowFromPoint.argtypes = [W.POINT]
+        u32.WindowFromPoint.restype = W.HWND
+        point = W.POINT((r.left+r.right)//2, (r.top+r.bottom)//2)
+        hit = u32.WindowFromPoint(point)
+        chain = []
+        cursor = u32.GetTopWindow(0)
+        for _ in range(40):
+            if not cursor:
+                break
+            if visible(cursor):
+                title = ctypes.create_unicode_buffer(256)
+                u32.GetWindowTextW(cursor, title, 256)
+                bounds = rect(cursor)
+                chain.append((cursor, title.value, (bounds.left,bounds.top,bounds.right,bounds.bottom)))
+            cursor = u32.GetWindow(cursor, 2)
+        print(f"[PIXELS] center_hit={hit} zorder={chain}", flush=True)
+        out = os.environ.get("KG_OUT")
+        if out:
+            path = os.path.join(out, f"peek-pixel-call-{_content_calls}.png")
+            ps = f'''Add-Type -AssemblyName System.Drawing; $b=New-Object System.Drawing.Bitmap({r.right-r.left},{r.bottom-r.top});
+$g=[System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen({r.left},{r.top},0,0,$b.Size); $b.Save('{path}'); $g.Dispose(); $b.Dispose()'''
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps], timeout=20)
+    return passed
 
 
 def centred_on(app, ov, tol=6):
@@ -240,7 +295,7 @@ def spawn_target(title, geom):
     return p, h
 
 
-def main():
+def _run_e2e():
     if pids_of("keyglass.exe"):
         print("keyglass.exe already running; stop it first"); sys.exit(2)
     if os.path.exists(LOG):
@@ -315,6 +370,10 @@ def main():
         check("second app: has focus", wait_for(lambda: fg() == ob, 2), f"fg={fg()}")
         tap(VK_ESC)
         check("second app: Esc closes it", wait_for(lambda: not visible_overlays(), 2))
+        # hide_overlay restores B asynchronously after hiding the guide. Do not
+        # race that restoration by immediately focusing A for the next gesture.
+        if not wait_for(lambda: fg() == B, 2):
+            raise RuntimeError(f"fixture: Esc did not restore B before switching to A (fg={fg()} B={B})")
 
     # 7. Double-tap in A opens it over A again; double-tap again closes (toggle).
     focus(A); time.sleep(0.5)
@@ -415,6 +474,10 @@ def main():
     failed = [n for n, ok in results if not ok]
     print(f"\n{len(results) - len(failed)}/{len(results)} passed")
     sys.exit(1 if failed else 0)
+
+
+def main():
+    run_with_welcome_suppressed(_run_e2e)
 
 
 if __name__ == "__main__":

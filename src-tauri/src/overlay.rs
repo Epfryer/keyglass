@@ -15,7 +15,8 @@ use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromWindow, MONITORI
 use windows::Win32::System::Threading::{AttachThreadInput, GetCurrentThreadId};
 use windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, GetForegroundWindow, GetWindowRect, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible,
-    SetForegroundWindow, SetWindowLongPtrW, ShowWindow, GWLP_HWNDPARENT, SW_HIDE, SW_SHOW, SW_SHOWNOACTIVATE,
+    SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, ShowWindow, GWLP_HWNDPARENT, HWND_TOP,
+    SW_HIDE, SW_SHOW, SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
 };
 
 /// Label of the single overlay window.
@@ -343,6 +344,7 @@ fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen
             return;
         }
         debug(&format!("present {mode:?} {LABEL} target={t}"));
+        crate::webmem::set_low(&w2, false); // full speed while visible
         let h = own_hwnd(&w2);
         if let Some(h) = h {
             // Owned by the target app window: above that app only, behind any other app you switch to.
@@ -359,6 +361,10 @@ fn present(app: &AppHandle, t: isize, app_id: Option<String>, mode: Mode, my_gen
                 if let Some(h) = h {
                     unsafe {
                         let _ = ShowWindow(h, SW_SHOWNOACTIVATE);
+                        // First-use SW_SHOWNOACTIVATE can leave the new window below its
+                        // owner. Raise it without focus or a persistent topmost flag.
+                        let _ = SetWindowPos(h, HWND_TOP, 0, 0, 0, 0,
+                            SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE);
                     }
                 }
             }
@@ -424,6 +430,7 @@ pub fn hide(app: &AppHandle) {
                 let _ = ShowWindow(h, SW_HIDE);
             }
         }
+        crate::webmem::set_low(&w, true); // hidden: let Edge trim its helper processes
     }
     let _ = app.emit_to(LABEL, "overlay-hide", ());
     if was == Mode::Palette && target_alive(target) {

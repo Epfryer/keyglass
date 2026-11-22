@@ -152,7 +152,7 @@ pub fn to_bindings(fs: &[Function]) -> Vec<Binding> {
         command: function.command.clone(),
         description: function.title.clone(),
         category: function.topics.first().cloned(),
-        source: if trigger.origin == Origin::User { crate::pack::Source::User } else { crate::pack::Source::Bundled },
+        source: if matches!(trigger.origin, Origin::User | Origin::File) { crate::pack::Source::User } else { crate::pack::Source::Bundled },
     })).collect()
 }
 

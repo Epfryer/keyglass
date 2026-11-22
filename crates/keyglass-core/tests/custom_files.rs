@@ -224,6 +224,25 @@ fn store_loads_only_the_users_changes_from_cuix_and_kys() {
 }
 
 #[test]
+fn parsed_custom_keys_override_conflicting_pack_keys_in_the_final_library() {
+    use keyglass_core::library::{self, Origin};
+    let accel = ACCEL.replacen("AccelChar=\"S\"", "AccelChar=\"Q\"", 1);
+    let cuix_user = acad_cuix::parse(&cuix(&[("AcceleratorRoot.cui", &accel), ("MenuGroup.cui", MENU)])).unwrap().bindings;
+    let kys_user = ps_kys::to_bindings(&ps_kys::changed(&ps_kys::parse(KYS_USER).unwrap(), &ps_kys::parse(KYS_DEFAULT).unwrap()));
+    for (app, bindings, key) in [("autocad", cuix_user, "Ctrl+Shift+Q"), ("photoshop", kys_user, "F5")] {
+        let custom = bindings.iter().find(|b| b.trigger == key).expect("fixture custom key").clone();
+        let bundled = Binding { command: "Wrong bundled command".into(), source: Source::Bundled, ..custom.clone() };
+        let mut facts = library::from_bindings(&[bundled], Origin::Pack);
+        facts.extend(library::from_bindings(&[custom.clone()], Origin::File));
+        let final_bindings = library::to_bindings(&library::build(facts));
+        let owners: Vec<_> = final_bindings.iter().filter(|b| b.trigger == key).collect();
+        assert_eq!(owners.len(), 1, "{app}: one owner of the key");
+        assert_eq!(owners[0].command, custom.command, "{app}: file wins over pack");
+        assert_eq!(owners[0].source, Source::User);
+    }
+}
+
+#[test]
 fn store_without_install_defaults_uses_the_whole_user_file_and_skips_non_kys_psp() {
     let d = tempfile::tempdir().unwrap();
     let settings = "Adobe/Adobe Photoshop 2027/Adobe Photoshop 2027 Settings";

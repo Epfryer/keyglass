@@ -63,6 +63,15 @@ if ($chev) { $p=$null; if ($chev.TryGetCurrentPattern([System.Windows.Automation
 subprocess.run(["taskkill", "/IM", "keyglass.exe", "/F"], capture_output=True); time.sleep(0.5)
 if os.path.exists(t.LOG):
     os.remove(t.LOG)
+# "New user" means no saved learning progress: earlier suites' lookups must not leak in.
+# Back the file up and restore it on exit so a developer's real progress is never lost.
+import atexit, shutil
+PROGRESS = os.path.join(os.environ.get("APPDATA", ""), "KeyGlass", "progress.json")
+if os.path.exists(PROGRESS):
+    shutil.move(PROGRESS, PROGRESS + ".basics-backup")
+    atexit.register(lambda: shutil.move(PROGRESS + ".basics-backup", PROGRESS))
+else:
+    atexit.register(lambda: os.path.exists(PROGRESS) and os.remove(PROGRESS))
 subprocess.Popen([t.EXE], env={**os.environ, "KEYGLASS_DEBUG": "1"}); time.sleep(2.5)
 
 # 1. Over the desktop: the "no app here" card, not silence.

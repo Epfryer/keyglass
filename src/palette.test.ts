@@ -27,6 +27,13 @@ const down = (el: Element) => el.dispatchEvent(new MouseEvent("mousedown", { bub
 describe("lessons in the guide", () => {
   beforeEach(() => { document.body.innerHTML = ""; });
 
+  it("welcome action starts the first lesson without typing a search", () => {
+    const { p, results } = mount();
+    expect(p.startLesson()).toBe(true);
+    expect(p.isOpen()).toBe(true);
+    expect(results().querySelectorAll('.lesson-step')).toHaveLength(3);
+  });
+
   it("shows lesson cards first when nothing is typed", () => {
     const { p, results } = mount();
     p.open();

@@ -5,6 +5,7 @@
  * to the "?" button.
  */
 import { tabStops, wrapIndex } from "./focus";
+import { setupMaintenance, type MaintenanceDeps } from "./maintenance";
 import { setupUserPacks, type PackStore } from "./userpacks";
 import { HELP, openWays } from "./helptext";
 import { applyTextSize, normalizeSettings, normalizeTextSize, TEXT_SIZES, textSizeLabel, type Settings, type TextSize } from "./textsize";
@@ -19,6 +20,7 @@ export interface PanelDeps {
   onTextSize?(n: TextSize): void;
   log?(msg: string): void;
   packs?: PackStore;
+  maintenance?: MaintenanceDeps;
 }
 
 export interface SettingsPanel {
@@ -93,12 +95,14 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
 
   const packsSec = el("section", { hidden: !deps.packs });
   const packEditor = deps.packs ? setupUserPacks(packsSec, deps.packs) : null;
+  const maintenanceSec = el("section", { hidden: !deps.maintenance });
+  const maintenance = deps.maintenance ? setupMaintenance(maintenanceSec, deps.maintenance) : null;
 
   const done = el("button", { type: "button", cls: "kg-btn kg-done" }, HELP.done);
   done.dataset.act = "done";
 
   const dialog = el("div", { cls: "kg-card", tabIndex: -1 },
-    el("div", { cls: "kg-head" }, title, x), intro, openSec, sizes, choices, startOver, packsSec, done);
+    el("div", { cls: "kg-head" }, title, x), intro, openSec, sizes, choices, startOver, maintenanceSec, packsSec, done);
   dialog.setAttribute("role", "dialog");
   dialog.setAttribute("aria-modal", "true");
   dialog.setAttribute("aria-labelledby", title.id);
@@ -122,10 +126,15 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
   }
 
   /** Save one change on top of the latest settings (the tray may have changed others meanwhile). */
-  async function save(patch: Partial<Settings>): Promise<void> {
-    const latest = normalizeSettings(await deps.getSettings());
-    current = { ...latest, ...patch };
-    await deps.setSettings(current);
+  let saves: Promise<void> = Promise.resolve();
+  function save(patch: Partial<Settings>): Promise<void> {
+    const next = saves.then(async () => {
+      const latest = normalizeSettings(await deps.getSettings());
+      current = { ...latest, ...patch };
+      await deps.setSettings(current);
+    });
+    saves = next.catch(() => undefined);
+    return next;
   }
 
   function showConfirm(on: boolean, focusBack = true): void {
@@ -143,6 +152,7 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
     if (!isOpen()) opener = document.activeElement as HTMLElement | null;
     fill(await sync());
     await packEditor?.reload();
+    await maintenance?.reload();
     showConfirm(false, false);
     status.textContent = "";
     root.hidden = false;
@@ -160,7 +170,8 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
     log("settings panel closed");
   }
 
-  button.addEventListener("click", () => void (isOpen() ? close() : open()));
+  const saveFailed = (err: unknown) => { status.textContent = "Couldn't save that change. Please try again."; log(`settings failed: ${String(err)}`); };
+  button.addEventListener("click", () => { if (isOpen()) close(); else void open().catch(saveFailed); });
   x.addEventListener("click", () => close());
   done.addEventListener("click", () => close());
   // A click on the dimmed area around the card closes the panel (not the guide).
@@ -175,7 +186,7 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
     const n = normalizeTextSize(Number((e.target as HTMLInputElement).value));
     applyTextSize(n);
     deps.onTextSize?.(n);
-    void save({ text_size: n }).then(() => log(`text size ${n}`));
+    void save({ text_size: n }).then(() => log(`text size ${n}`)).catch(saveFailed);
   });
   choices.addEventListener("change", (e) => {
     const c = e.target as HTMLInputElement;
@@ -184,13 +195,13 @@ export function setupSettingsPanel(button: HTMLButtonElement, deps: PanelDeps): 
     void save({ [key]: c.checked }).then(() => {
       status.textContent = HELP.saved;
       log(`setting ${key}=${c.checked}`);
-    });
+    }).catch(saveFailed);
   });
   welcome.addEventListener("click", () => {
     void save({ first_run_done: false }).then(() => {
       close(false);
       return deps.showWelcome();
-    });
+    }).catch(saveFailed);
   });
   reset.addEventListener("click", () => showConfirm(confirm.hidden !== false));
   no.addEventListener("click", () => showConfirm(false));

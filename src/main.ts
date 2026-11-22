@@ -331,6 +331,10 @@ async function apply(s: OverlayState): Promise<void> {
   if (s.mode !== "hidden") {
     await maybeShowFirstRun();
     await refreshProgress();
+    const problems = await invoke<string[]>("get_diagnostics").catch(() => []);
+    const line = $("problems");
+    line.hidden = problems.length === 0;
+    line.textContent = problems.length ? 'Something isn’t working. Open ? → Startup and troubleshooting to read or copy details.' : '';
   }
   widgetSlot.hidden = !widgetVisible(palette.isOpen());
   // The awaits above re-draw the guide; make sure the open still ends with focus in the search box
@@ -363,6 +367,7 @@ async function maybeShowFirstRun(): Promise<void> {
   firstRun.hidden = s.first_run_done;
   if (!firstRun.hidden) ($("first-run-ok") as HTMLButtonElement).focus(); // keyboard and screen-reader users start on the card
   ($("track-usage") as HTMLInputElement).checked = s.track_usage === true;
+  $("first-run-lesson").hidden = !activeApp || lessonsFor(activeApp).length === 0;
 }
 $("first-run-ok").addEventListener("click", () => {
   void invoke<Settings>("get_settings")
@@ -371,6 +376,13 @@ $("first-run-ok").addEventListener("click", () => {
       firstRun.hidden = true;
       if (document.body.dataset.mode === "palette") search.focus(); // don't leave keyboard users on nothing
     });
+});
+
+$("first-run-lesson").addEventListener("click", () => {
+  void invoke<Settings>("get_settings")
+    .then(s => invoke("set_settings", { s: { ...s, first_run_done: true, track_usage: ($("track-usage") as HTMLInputElement).checked } }))
+    .then(() => { firstRun.hidden = true; palette.startLesson(); })
+    .catch(err => { detail.textContent = "Couldn't start the lesson. Please try again."; void invoke("js_log", { msg: `welcome failed: ${String(err)}` }); });
 });
 
 // "?" in the guide: help (how to open KeyGlass) and settings (text size, usage, AI, welcome, reset).
@@ -388,6 +400,13 @@ const settingsPanel = setupSettingsPanel($<HTMLButtonElement>("help"), {
     list: () => invoke("list_user_packs"),
     save: (json) => invoke("save_user_pack", { json }),
     export: (json) => invoke("export_user_pack", { json }),
+  },
+  maintenance: {
+    startupEnabled: () => invoke<boolean>("get_startup"),
+    setStartup: (enabled) => invoke("set_startup", { enabled }),
+    refresh: () => invoke("refresh_shortcuts"),
+    diagnostics: () => invoke<string[]>("get_diagnostics"),
+    copy: (text) => navigator.clipboard.writeText(text),
   },
 });
 void settingsPanel.sync().catch(() => undefined);

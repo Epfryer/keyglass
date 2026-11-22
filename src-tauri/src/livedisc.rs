@@ -7,6 +7,20 @@ use tauri::{AppHandle, Emitter, Manager};
 
 static STARTED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 
+/// Explicit passive refresh bypasses disk age and the once-per-session guard.
+pub fn refresh(app: &AppHandle, key: &str, hwnd: isize) -> Result<usize, String> {
+    let report = discovery::scan_refresh(hwnd, &discovery::exe_of_hwnd(hwnd));
+    if let Some(error) = report.error { return Err(format!("Couldn't refresh this app: {error}")); }
+    let facts = chord::facts_from_found(&report.found);
+    let count = facts.len();
+    app.state::<AppState>().library.lock().unwrap().set_discovered(key, facts.clone());
+    STARTED.lock().unwrap().insert(key.to_string());
+    crate::refresh_usage(app);
+    let _ = app.emit_to(overlay::LABEL, "bindings-changed", serde_json::json!({ "app": key }));
+    crate::autoexplain::restart(app, key, facts);
+    Ok(count)
+}
+
 /// "Scan this app's menus" (user asked): open and read every menu, merge into the cache and the
 /// library, explain new items. Returns how many shortcuts the app has now. Blocks; call off the UI thread.
 pub fn deep_scan(app: &AppHandle, key: &str, hwnd: isize) -> Result<usize, String> {

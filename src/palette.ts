@@ -12,6 +12,7 @@ export interface Palette {
   setBindings(b: Binding[], data?: ExplainData | null, lessons?: Lesson[]): void;
   /** The app's "Start here" keys (beginner essentials). */
   setEssentials(triggers: string[]): void;
+  startLesson(): boolean;
   open(): void;
   close(): void;
   toggle(): void;
@@ -345,6 +346,13 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   });
 
   return {
+    startLesson() {
+      if (!lessons.length) return false;
+      open();
+      openLesson(lessons[0]);
+      input.focus();
+      return true;
+    },
     setEssentials(triggers) {
       essentials = new Set(triggers.map((t) => t.toLowerCase()));
       if (f.start) f.start = essentials;

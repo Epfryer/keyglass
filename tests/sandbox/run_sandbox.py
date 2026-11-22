@@ -6,9 +6,10 @@ Only one Sandbox can run at a time. Apps not in the Sandbox (Rhino, AutoCAD, Pho
 """
 import os, shutil, subprocess, sys, time
 
-ROOT = r"C:\Users\epf20\dev\keyglass"
-OUT = r"C:\Users\epf20\dev\keyglass-runner\sandbox-out"
+ROOT = os.environ.get("KG_TEST_ROOT", r"C:\Users\epf20\dev\keyglass")
+OUT = os.environ.get("KG_TEST_OUT", r"C:\Users\epf20\dev\keyglass-runner\sandbox-out")
 PY = os.path.dirname(sys.executable)
+EXE = os.environ.get("KG_TEST_EXE", ROOT + r"\target\release\keyglass.exe")
 tests = sys.argv[1:] or ["e2e.py", "basics_check.py", "dropdown_check.py"]
 
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
@@ -23,7 +24,7 @@ wsb = f"""<Configuration>
     <MappedFolder><HostFolder>{os.path.join(os.path.dirname(OUT), "sandbox-tools")}</HostFolder><SandboxFolder>C:\\kgtools</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>
     <MappedFolder><HostFolder>{OUT}</HostFolder><SandboxFolder>C:\\Users\\epf20\\AppData\\Local\\hermes\\cache\\scratch</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>
   </MappedFolders>
-  <LogonCommand><Command>cmd /c "set PYDIR={PY}&amp;&amp; set KG_TESTS={' '.join(tests)}&amp;&amp; {ROOT}\\tests\\sandbox\\run.cmd"</Command></LogonCommand>
+  <LogonCommand><Command>cmd /c "set KG_TEST_ROOT={ROOT}&amp;&amp; set KEYGLASS_EXE={EXE}&amp;&amp; set PYDIR={PY}&amp;&amp; set KG_TESTS={' '.join(tests)}&amp;&amp; {ROOT}\\tests\\sandbox\\run.cmd"</Command></LogonCommand>
 </Configuration>"""
 cfg = os.path.join(os.path.dirname(OUT), "kg.wsb"); open(cfg, "w").write(wsb)
 subprocess.Popen(["cmd", "/c", "start", "", cfg])

@@ -28,6 +28,7 @@
         </div>
       </section>
       <p id="notice" role="status" hidden></p>
+      <p id="problems" role="status" hidden></p>
       <p id="instruction"></p>
       <nav id="layers"></nav>
       <div id="keyboard"></div>
@@ -37,15 +38,16 @@
     </div>
     <div id="widgets" aria-label="Widgets"></div>
     <div id="first-run" hidden>
-      <div class="card" role="dialog" aria-labelledby="first-run-title">
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="first-run-title">
         <h2 id="first-run-title">Welcome to KeyGlass</h2>
         <p>Double-tap Ctrl to open this guide anytime.</p>
         <p>Or draw a star with your mouse.</p>
-        <p>Or hold Ctrl + Shift + /, or click the KeyGlass icon by the clock.</p>
+        <p>Or hold Ctrl + Shift + /, or click the KeyGlass icon by the clock. If it’s hidden, open “Show hidden icons” by the clock.</p>
         <p>Press Esc to close it.</p>
         <p>The ? button in the guide has help and a bigger text size.</p>
         <label><input id="track-usage" type="checkbox" /> Count which shortcuts I use, so KeyGlass can help me learn. Stays on this PC; it never records what you type. In AutoCAD and Rhino it also counts typed command names like L or C, nothing else.</label>
         <button id="first-run-ok">Got it</button>
+        <button id="first-run-lesson">Try a short lesson</button>
       </div>
     </div>
   </body>

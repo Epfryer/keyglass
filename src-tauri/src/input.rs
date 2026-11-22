@@ -54,15 +54,15 @@ unsafe extern "system" fn kb_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT 
             _ => {}
         }
         // Opt-in usage counting: cheap matching here, bookkeeping on the worker thread.
-        if (down || up) && !is_ctrl {
+        if (down || up) && !is_ctrl && !keyglass_in_front() {
             if let Some((app, chord)) = usage::on_key(k.vkCode, down) {
                 send(Ev::Used(app, chord));
             }
-        } else if down || up {
+        } else if (down || up) && !keyglass_in_front() {
             let _ = usage::on_key(k.vkCode, down); // modifiers only update the matcher's state
         }
         // Opt-in typed aliases (AutoCAD/Rhino): only a whole known alias ever leaves usage.rs.
-        if down || up {
+        if (down || up) && !keyglass_in_front() {
             if let Some((app, alias)) = usage::on_typed_key(k.vkCode, down) {
                 send(Ev::Typed(app, alias));
             }
@@ -131,8 +131,16 @@ pub fn spawn(app: AppHandle) {
                 }
                 Ev::Typed(key, alias) => {
                     if !keyglass_in_front() {
-                        debug(&format!("typed alias {alias}"));
-                        learning::record_use_and_notify(&app, &key, &alias);
+                        // Only control identity is logged (class/id/role), never text.
+                        let ctx = crate::typedctx::capture();
+                        let ok = keyglass_core::typed::context_allows(&key, &ctx);
+                        debug(&format!(
+                            "typed alias {alias} counted={ok} owned={} text_entry={} class={} id={}",
+                            ctx.in_owned_window, ctx.focus_is_text_entry, ctx.focus_class, ctx.focus_automation_id
+                        ));
+                        if ok {
+                            learning::record_use_and_notify(&app, &key, &alias);
+                        }
                     }
                 }
                 Ev::ButtonDown => {

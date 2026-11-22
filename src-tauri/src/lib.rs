@@ -8,11 +8,14 @@ mod funclib;
 mod input;
 mod learning;
 mod livedisc;
+mod maintenance;
 mod menuscan;
 pub(crate) mod overlay;
 pub(crate) mod settings;
 mod tray;
+mod typedctx;
 mod usage;
+mod webmem;
 
 use appkey::ActiveApp;
 use funclib::Library;
@@ -220,9 +223,26 @@ fn get_settings() -> settings::Settings {
 }
 
 #[tauri::command]
-fn set_settings(app: tauri::AppHandle, s: settings::Settings) {
+fn get_diagnostics() -> Vec<String> { maintenance::diagnostics() }
+#[tauri::command]
+fn get_startup() -> Result<bool, String> { maintenance::startup_enabled() }
+#[tauri::command]
+fn set_startup(enabled: bool) -> Result<(), String> { maintenance::set_startup(enabled) }
+#[tauri::command]
+async fn refresh_shortcuts(app: tauri::AppHandle) -> Result<usize, String> {
+    let key = overlay::current_app().ok_or("Click into an app before refreshing its shortcuts")?;
+    let hwnd = overlay::target_now();
+    if hwnd == 0 { return Err("Click into an app before refreshing its shortcuts".into()); }
+    tauri::async_runtime::spawn_blocking(move || {
+        rescan(&app);
+        livedisc::refresh(&app, &key, hwnd)
+    }).await.map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+fn set_settings(app: tauri::AppHandle, s: settings::Settings) -> Result<(), String> {
     let before = settings::current();
-    settings::update(s);
+    settings::try_update(s)?;
     let s = settings::current();
     tray::sync(&app, &s);
     // Same follow-ups as the tray switches: the help panel can change these too.
@@ -232,6 +252,7 @@ fn set_settings(app: tauri::AppHandle, s: settings::Settings) {
     if s.text_size != before.text_size {
         overlay::relayout(&app);
     }
+    Ok(())
 }
 
 #[tauri::command]
@@ -246,6 +267,7 @@ static PEEK_PRESS: Mutex<Option<(std::time::Instant, bool)>> = Mutex::new(None);
 const TAP_MS: u128 = 350;
 
 pub fn log(msg: &str) {
+    maintenance::record(msg);
     use std::io::Write;
     if let Ok(mut f) = std::fs::OpenOptions::new()
         .create(true)
@@ -335,6 +357,10 @@ pub fn run() {
             js_log,
             discover_app,
             get_settings,
+            get_diagnostics,
+            get_startup,
+            set_startup,
+            refresh_shortcuts,
             set_settings,
             record_lookup,
             mute_item,
