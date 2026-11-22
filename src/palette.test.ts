@@ -101,3 +101,14 @@ describe("bundled lesson files", () => {
     }
   });
 });
+
+describe("search box by keyboard", () => {
+  it("Enter with the list closed opens the full list", () => {
+    const { p, input } = mount();
+    expect(p.isOpen()).toBe(false);
+    const e = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    input.dispatchEvent(e);
+    expect(p.isOpen()).toBe(true);
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+  });
+});

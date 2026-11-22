@@ -110,6 +110,11 @@ impl Learner {
         self.change(|p| p.mute(app, &canonical(keys)));
     }
 
+    /// Forget all learning progress (saved in the background like every other change).
+    pub fn reset(&self) {
+        self.change(Progress::clear);
+    }
+
     pub fn view(&self, app: &str, day: u32, shortcuts: &[String], essentials: &[String]) -> ProgressView {
         progress_view(&self.progress.lock().unwrap(), app, day, shortcuts, essentials)
     }
@@ -174,6 +179,29 @@ mod tests {
         let v = progress_view(&Progress::default(), "a", 0, &[], &[]);
         let json = serde_json::to_value(&v).unwrap();
         assert!(json.get("streakWeeks").is_some() && json.get("today").is_some());
+    }
+
+    #[test]
+    fn reset_clears_progress_in_memory_and_on_disk() {
+        let dir = std::env::temp_dir().join(format!("keyglass-learning-reset-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let path = dir.join("progress.json");
+        let learner = Learner::new(Some(path.clone()));
+        learner.record_lookup("notepad", "Ctrl+F", 10);
+        learner.record_use("notepad", "Ctrl+F", 10);
+        learner.reset();
+        assert!(learner.view("notepad", 10, &strings(&["Ctrl+F"]), &[]).queue.is_empty());
+        let mut on_disk = Progress::load(&path);
+        for _ in 0..100 {
+            on_disk = Progress::load(&path);
+            if path.exists() && on_disk.apps.is_empty() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        assert!(path.exists() && on_disk.apps.is_empty(), "the saved file is emptied too");
+        drop(learner);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

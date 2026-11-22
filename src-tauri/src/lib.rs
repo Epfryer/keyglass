@@ -94,6 +94,16 @@ fn mute_item(handle: tauri::AppHandle, app: String, keys: String, learner: State
     learning::notify(&handle, &app);
 }
 
+/// "Reset my learning progress" in the guide's help panel: clears progress for every app.
+#[tauri::command]
+fn reset_progress(handle: tauri::AppHandle, learner: State<'_, Learner>) {
+    learner.reset();
+    log("learning progress reset by the user");
+    if let Some(app) = overlay::current_app() {
+        learning::notify(&handle, &app);
+    }
+}
+
 #[tauri::command]
 fn get_progress(app: String, state: State<'_, AppState>, learner: State<'_, Learner>) -> ProgressView {
     let (shortcuts, essentials) = {
@@ -155,8 +165,17 @@ fn get_settings() -> settings::Settings {
 
 #[tauri::command]
 fn set_settings(app: tauri::AppHandle, s: settings::Settings) {
+    let before = settings::current();
     settings::update(s);
+    let s = settings::current();
     tray::sync(&app, &s);
+    // Same follow-ups as the tray switches: the help panel can change these too.
+    if s.ai_explain && !before.ai_explain {
+        autoexplain::on_enabled(&app);
+    }
+    if s.text_size != before.text_size {
+        overlay::relayout(&app);
+    }
 }
 
 #[tauri::command]
@@ -246,7 +265,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus, get_essentials, get_ai_status])
+        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain, scan_menus, get_essentials, get_ai_status, reset_progress])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

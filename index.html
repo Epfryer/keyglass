@@ -14,14 +14,10 @@
         <h1><button id="app-name" title="Show every shortcut">Loading…</button></h1>
         <span id="hint"></span>
         <button id="scan-menus" class="filter" hidden title="Opens each of this app's menus for a moment to read its shortcuts. Nothing is clicked.">Find more shortcuts</button>
+        <button id="help" title="Help and settings" aria-label="Help and settings">?</button>
         <button id="close" title="Close (Esc)" aria-label="Close">×</button>
       </header>
-      <p id="notice" role="status" hidden></p>
-      <p id="instruction"></p>
-      <nav id="layers"></nav>
-      <div id="keyboard"></div>
-      <p id="detail" aria-live="polite"></p>
-      <div id="learning" hidden aria-label="Your learning"></div>
+      <!-- First in the page so Tab order matches what you see (the search sits right under the title). -->
       <section id="palette">
         <input id="search" role="combobox" aria-label="Search shortcuts: what do you want to do?" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="What do you want to do? Try “save”, “zoom”, “copy”…" autocomplete="off" spellcheck="false" />
         <div id="dropdown">
@@ -31,6 +27,12 @@
           <p id="summary"></p>
         </div>
       </section>
+      <p id="notice" role="status" hidden></p>
+      <p id="instruction"></p>
+      <nav id="layers"></nav>
+      <div id="keyboard"></div>
+      <p id="detail" aria-live="polite"></p>
+      <div id="learning" hidden aria-label="Your learning"></div>
     </div>
     </div>
     <div id="widgets" aria-label="Widgets"></div>
@@ -39,7 +41,9 @@
         <h2 id="first-run-title">Welcome to KeyGlass</h2>
         <p>Double-tap Ctrl to open this guide anytime.</p>
         <p>Or draw a star with your mouse.</p>
+        <p>Or hold Ctrl + Shift + /, or click the KeyGlass icon by the clock.</p>
         <p>Press Esc to close it.</p>
+        <p>The ? button in the guide has help and a bigger text size.</p>
         <label><input id="track-usage" type="checkbox" /> Count which shortcuts I use, so KeyGlass can help me learn. Stays on this PC; it never records what you type.</label>
         <button id="first-run-ok">Got it</button>
       </div>

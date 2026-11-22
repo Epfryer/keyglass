@@ -63,19 +63,27 @@ after = log()
 errs = [l for l in after.splitlines() if "error" in l.lower() and "js:" in l]
 t.check("Down arrow keeps focus on a lit key (no error, guide stays open)", not errs and bool(t.visible_overlays()), re.findall(r"key focus (.+)", after)[-1:])
 
-# Close, reopen (focus starts in the search box), Shift+Tab is the app-name button, Enter opens the list.
+# Close, reopen: focus starts in the search box (logged by the guide), Enter there opens the list,
+# Shift+Tab walks back through the header (close, ?, ...) to the app-name button, Enter opens the list.
 t.tap(VK_ESC); time.sleep(0.5)
+n_opens = len(re.findall(r"guide open: focus on", log()))
 t.focus(win); time.sleep(0.5); t.ctrl_double_tap(); time.sleep(1.0)
+opens = re.findall(r"guide open: focus on (.+)", log())
+t.check("after reopening, focus starts in the search box", len(opens) > n_opens and opens[-1].strip() == "#search", opens[-1:])
 n_open = len(re.findall(r"dropdown open", log()))
-n_focus = log().count("focus app-name")
-n_search = log().count("focus search")
-t.tap(VK_TAB); time.sleep(0.3)
-t.check("first Tab after opening goes to the search box", log().count("focus search") > n_search)
-shift_tab(); time.sleep(0.2)
-focused = log().count("focus app-name") > n_focus
 t.tap(VK_RETURN); time.sleep(0.6)
-t.check("Shift+Tab from the search reaches the app-name button", focused)
+t.check("Enter in the search box opens the list", len(re.findall(r"dropdown open", log())) > n_open)
+t.tap(VK_ESC); time.sleep(0.4)  # closes the list only
+n_focus = log().count("focus app-name")
+for _ in range(6):
+    shift_tab()
+    if log().count("focus app-name") > n_focus:
+        break
+t.check("Shift+Tab from the search reaches the app-name button", log().count("focus app-name") > n_focus)
+n_open = len(re.findall(r"dropdown open", log()))
+t.tap(VK_RETURN); time.sleep(0.6)
 t.check("Enter on the app-name button opens the list without a mouse", len(re.findall(r"dropdown open", log())) > n_open)
+t.check("focus never fell back to nothing", "focus search" not in log().split("guide open: focus on")[-1], "fallback 'focus search' logged after reopen")
 t.tap(VK_ESC); time.sleep(0.4)
 t.tap(VK_ESC); time.sleep(0.4)
 t.check("Esc closes the guide", not t.visible_overlays())
