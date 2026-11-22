@@ -52,6 +52,10 @@ function chip(label: Part[] | string, count: number, active: boolean, color: str
     e.preventDefault();
     onClick();
   });
+  b.addEventListener("click", (e) => {
+    if (e.detail === 0) onClick(); // Enter/Space on a focused chip (a mouse click already ran on mousedown)
+  });
+  b.setAttribute("aria-pressed", String(active));
   return b;
 }
 
@@ -96,6 +100,9 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   function rowEl(r: Row, i: number): HTMLLIElement {
     const li = document.createElement("li");
     li.className = "row" + (i === cursor ? " cursor" : "");
+    li.id = `kg-opt-${i}`;
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", String(i === cursor));
     li.style.setProperty("--c1", howColor(r.how));
     const how = document.createElement("div");
     how.className = "how";
@@ -214,6 +221,9 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
       items.push(li);
     });
     list.replaceChildren(...items);
+    for (const li of items) if (!li.getAttribute("role")) li.setAttribute("role", li.classList.contains("group") ? "presentation" : "option");
+    if (cursor >= 0 && cursor < Math.min(shown.length, MAX_ROWS)) input.setAttribute("aria-activedescendant", `kg-opt-${cursor}`);
+    else input.removeAttribute("aria-activedescendant");
     summary.textContent = `${done.size} of ${l.steps.length} steps tried. Click a step to see its keys. KeyGlass only shows the keys; you press them in your app.`;
   }
 
@@ -276,11 +286,14 @@ export function setupPalette(input: HTMLInputElement, dropdown: HTMLElement, onP
   function open(): void {
     if (!rows.length || isOpen()) return;
     document.body.dataset.dropdown = "1";
+    input.setAttribute("aria-expanded", "true");
     render();
   }
 
   function close(): void {
     document.body.dataset.dropdown = "";
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
     cursor = -1;
   }
 

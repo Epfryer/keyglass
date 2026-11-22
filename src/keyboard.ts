@@ -19,6 +19,7 @@ export function renderKeyboard(
   layer: Layer,
   onHover?: (b: Binding | null) => void,
   gold: ReadonlySet<string> = new Set(),
+  speak: (b: Binding) => string = (b) => `${spoken(b.trigger)}: ${b.description ?? b.command}`,
 ): void {
   const map = keyMap(bindings, layer);
   const colors = layerColors(layer);
@@ -55,12 +56,61 @@ export function renderKeyboard(
         label.className = "label";
         label.textContent = b.description ?? b.command;
         k.append(label);
+        k.tabIndex = -1;
+        k.setAttribute("role", "button");
+        k.setAttribute("aria-label", speak(b));
         if (onHover) {
           k.addEventListener("mouseenter", () => onHover(b));
           k.addEventListener("mouseleave", () => onHover(null));
+          k.addEventListener("focus", () => onHover(b));
         }
       }
       return k;
     }),
   );
+  // One Tab stop for the whole keyboard; arrow keys move between keys that do something.
+  const keys = [...el.querySelectorAll<HTMLElement>(".key.bound")];
+  if (keys[0]) keys[0].tabIndex = 0;
+  el.setAttribute("role", "group");
+  el.setAttribute("aria-label", "Keyboard. Use the arrow keys to hear what each lit key does.");
+  el.onkeydown = (e) => {
+    const cur = e.target as HTMLElement;
+    const next = nextKey(keys.map(box), keys.indexOf(cur), e.key);
+    if (next < 0) return;
+    e.preventDefault();
+    cur.tabIndex = -1;
+    keys[next].tabIndex = 0;
+    keys[next].focus();
+  };
+}
+
+const box = (k: HTMLElement) => ({ x: parseFloat(k.style.left), y: parseFloat(k.style.top) });
+
+/** "Ctrl+Shift+S" read aloud: "Ctrl plus Shift plus S". */
+export function spoken(trigger: string): string {
+  const plusKey = trigger.endsWith("++");
+  const parts = (plusKey ? trigger.slice(0, -2) : trigger).split("+").map((p) => p.trim()).filter(Boolean);
+  return [...parts, ...(plusKey ? ["Plus"] : [])].join(" plus ");
+}
+
+/** Arrow-key move between lit keys: Left/Right along the row, Up/Down to the nearest key in the next row. -1: no move. */
+export function nextKey(pos: { x: number; y: number }[], i: number, key: string): number {
+  if (i < 0 || !pos.length) return -1;
+  const me = pos[i];
+  const order = pos.map((_, j) => j).sort((a, b) => pos[a].y - pos[b].y || pos[a].x - pos[b].x);
+  const at = order.indexOf(i);
+  if (key === "ArrowRight") return order[Math.min(at + 1, order.length - 1)];
+  if (key === "ArrowLeft") return order[Math.max(at - 1, 0)];
+  if (key === "Home") return order[0];
+  if (key === "End") return order[order.length - 1];
+  if (key !== "ArrowUp" && key !== "ArrowDown") return -1;
+  const down = key === "ArrowDown";
+  const rows = [...new Set(pos.map((p) => p.y))].sort((a, b) => a - b);
+  const row = rows[rows.indexOf(me.y) + (down ? 1 : -1)];
+  if (row === undefined) return i;
+  let best = -1;
+  pos.forEach((p, j) => {
+    if (p.y === row && (best < 0 || Math.abs(p.x - me.x) < Math.abs(pos[best].x - me.x))) best = j;
+  });
+  return best;
 }

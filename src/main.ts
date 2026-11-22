@@ -9,7 +9,7 @@ import {
 import { renderKeyboard } from "./keyboard";
 import { setupPalette } from "./palette";
 import { lessonsFor } from "./lessons";
-import { appName, appTitle, goldTriggerSet, widgetVisible } from "./ui";
+import { aiNotice, appName, appTitle, goldTriggerSet, widgetVisible, type AiStatus } from "./ui";
 import { WidgetHost } from "./widgets/host";
 import { validateManifest } from "./widgets/manifest";
 import { defaultPos, makeDraggable } from "./widgets/drag";
@@ -159,13 +159,38 @@ function render(): void {
     kb.style.width = "auto";
     kb.style.height = "auto";
   } else {
-    renderKeyboard(kb, bindings, layer, (b) => { hoverBinding(b); detail.textContent = b ? sentence(b) : DETAIL_HINT; }, gold);
+    renderKeyboard(kb, bindings, layer, (b) => {
+      hoverBinding(b);
+      detail.textContent = b ? sentence(b) : DETAIL_HINT;
+      if (b && document.activeElement?.classList.contains("key")) void invoke("js_log", { msg: `key focus ${b.trigger}` });
+    }, gold, sentence);
   }
   renderLearning();
 }
 
 // Apps with a bundled, doc-checked pack; every other app can have its menus read on request.
 const BUNDLED_APPS = ["autocad", "rhino", "photoshop"];
+
+/** One plain line about the local AI, only where it matters (apps without a doc-checked pack). */
+let aiStatus: AiStatus | null = null;
+let aiOn = false;
+const notice = document.getElementById("notice") as HTMLElement;
+function renderNotice(): void {
+  const text = aiNotice(activeApp, BUNDLED_APPS, aiOn, aiStatus);
+  notice.textContent = text;
+  notice.hidden = !text;
+  if (text) void invoke("js_log", { msg: `notice: ${text}` });
+}
+async function refreshAi(): Promise<void> {
+  aiOn = (await invoke<{ ai_explain?: boolean }>("get_settings").catch(() => ({ ai_explain: false }))).ai_explain ?? false;
+  aiStatus = await invoke<AiStatus>("get_ai_status").catch(() => null);
+  renderNotice();
+}
+void me.listen<AiStatus>("ai-status", (e) => {
+  aiStatus = e.payload;
+  aiOn = true;
+  renderNotice();
+});
 const scanBtn = document.getElementById("scan-menus") as HTMLButtonElement;
 let scanning = false;
 scanBtn.addEventListener("click", async () => {
@@ -200,6 +225,7 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
   explain = await loadExplain(app);
   palette.setBindings(bindings, explain, lessonsFor(app));
   palette.setEssentials(app ? await invoke<string[]>("get_essentials", { app }).catch(() => []) : []);
+  await refreshAi();
   title.textContent = app ? appTitle(app, activeName) : "No app here";
   scanBtn.hidden = !app || BUNDLED_APPS.includes(app);
   if (!scanning) scanBtn.textContent = "Find more shortcuts";
@@ -240,12 +266,22 @@ function hoverBinding(b: Binding | null): void {
 }
 
 const palette = setupPalette(search, $("dropdown"), showOnKeyboard);
-title.addEventListener("mousedown", (e) => {
-  e.preventDefault();
+function toggleList(): void {
   if (document.body.dataset.mode !== "palette") return;
   palette.toggle();
   search.focus();
+}
+title.addEventListener("mousedown", (e) => {
+  e.preventDefault();
+  toggleList();
 });
+title.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault(); // handled here, so no synthetic click follows
+  void invoke("js_log", { msg: `app-name ${e.key === " " ? "Space" : "Enter"}` });
+  toggleList();
+});
+title.addEventListener("focus", () => void invoke("js_log", { msg: "focus app-name" }));
 
 async function apply(s: OverlayState): Promise<void> {
   if (s.app !== activeApp || s.name !== activeName) await loadApp(s.app, s.name);
@@ -278,6 +314,7 @@ const firstRun = $("first-run");
 async function maybeShowFirstRun(): Promise<void> {
   const s = await invoke<Settings>("get_settings");
   firstRun.hidden = s.first_run_done;
+  if (!firstRun.hidden) ($("first-run-ok") as HTMLButtonElement).focus(); // keyboard and screen-reader users start on the card
   ($("track-usage") as HTMLInputElement).checked = s.track_usage === true;
 }
 $("first-run-ok").addEventListener("click", () => {
@@ -423,6 +460,25 @@ window.addEventListener("mousedown", (e) => {
 $("close").addEventListener("click", close);
 const ctrlTap = new CtrlDoubleTap();
 window.addEventListener("keydown", (e) => {
+  // The welcome card holds keyboard focus until it's dismissed (Tab cycles inside the card).
+  if (e.key === "Tab" && !firstRun.hidden) {
+    const items = [...firstRun.querySelectorAll<HTMLElement>("button, input, a[href]")].filter((el) => !el.hasAttribute("disabled"));
+    if (items.length) {
+      e.preventDefault();
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+      void invoke("js_log", { msg: "welcome card keeps focus" });
+    }
+    return;
+  }
+  // Nothing focused yet (the window was activated by Windows, not by a click): the first Tab or
+  // typed letter goes to the search box, so keyboard users always have a place to start.
+  const nothing = !document.activeElement || document.activeElement === document.body;
+  if (nothing && document.body.dataset.mode === "palette" && firstRun.hidden && (e.key === "Tab" || (e.key.length === 1 && !e.ctrlKey && !e.altKey))) {
+    if (e.key === "Tab") e.preventDefault();
+    search.focus();
+    void invoke("js_log", { msg: "focus search" });
+  }
   if (e.key === "Escape") {
     if (palette.isOpen()) palette.close(); // first Esc closes the list, second closes the guide
     else close();
@@ -436,3 +492,11 @@ window.addEventListener("keyup", (e) => {
 });
 window.addEventListener("mousedown", () => ctrlTap.other());
 window.addEventListener("blur", () => ctrlTap.reset());
+// The guide's window is activated after apply() ran, so focus the search again once it is: keyboard and
+// screen-reader users start in the search box instead of on nothing.
+window.addEventListener("focus", () => {
+  if (document.body.dataset.mode === "palette" && firstRun.hidden && (document.activeElement === document.body || !document.activeElement)) {
+    search.focus();
+    void invoke("js_log", { msg: "focus search" });
+  }
+});

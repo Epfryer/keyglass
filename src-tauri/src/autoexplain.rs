@@ -313,6 +313,103 @@ pub fn explain_app(cfg: &AiConfig, path: &Path, key: &str, app_name: &str, funct
 
 static STARTED: LazyLock<Mutex<HashSet<String>>> = LazyLock::new(|| Mutex::new(HashSet::new()));
 
+/// What the guide says about the local AI: last result, in plain words. ok=None: not tried yet.
+#[derive(serde::Serialize, Clone, Debug, PartialEq, Default)]
+pub struct AiStatus {
+    pub ok: Option<bool>,
+    pub message: String,
+    /// Where explanations are sent ("localhost:1234"); `local` = this PC.
+    pub host: String,
+    pub local: bool,
+}
+
+static STATUS: LazyLock<Mutex<AiStatus>> = LazyLock::new(|| Mutex::new(AiStatus::default()));
+
+/// "localhost:1234" from "http://localhost:1234/v1", and whether that is this PC.
+pub fn endpoint_host(endpoint: &str) -> (String, bool) {
+    let rest = endpoint.split("://").nth(1).unwrap_or(endpoint);
+    let host = rest.split('/').next().unwrap_or(rest).to_string();
+    let name = host.rsplit_once(':').map_or(host.as_str(), |(h, _)| h).trim_matches(['[', ']']);
+    let local = matches!(name, "localhost" | "127.0.0.1" | "::1");
+    (host, local)
+}
+
+/// An error from the model server, said so a beginner knows what to do.
+pub fn friendly_error(e: &str, host: &str) -> String {
+    let l = e.to_lowercase();
+    if l.contains("connect") || l.contains("refused") || l.contains("timed out") || l.contains("resolve") {
+        format!("KeyGlass can't reach your local AI at {host}. Start LM Studio and load a model, then open this guide again.")
+    } else if l.contains("no models") {
+        "LM Studio is running but no model is loaded. Load one in LM Studio, then open this guide again.".to_string()
+    } else {
+        format!("Your local AI had a problem: {}", e.chars().take(140).collect::<String>())
+    }
+}
+
+pub fn status() -> AiStatus {
+    let mut s = STATUS.lock().unwrap().clone();
+    (s.host, s.local) = endpoint_host(&load_config().endpoint);
+    s
+}
+
+fn set_status(app: &tauri::AppHandle, ok: bool, message: String) {
+    use tauri::Emitter;
+    {
+        let mut s = STATUS.lock().unwrap();
+        s.ok = Some(ok);
+        s.message = message;
+    }
+    let _ = app.emit_to(crate::overlay::LABEL, "ai-status", status());
+}
+
+/// The guide opened with the AI switched on but untested: check the server once, in the background.
+pub fn check_once(app: &tauri::AppHandle) {
+    static CHECKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    if !crate::settings::current().ai_explain || STATUS.lock().unwrap().ok.is_some() || CHECKED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let cfg = load_config();
+        let (host, _) = endpoint_host(&cfg.endpoint);
+        match pick_model(&cfg) {
+            Ok(_) => set_status(&app, true, String::new()),
+            Err(e) => {
+                crate::log(&format!("ai-explain: server check failed: {e}"));
+                set_status(&app, false, friendly_error(&e, &host));
+            }
+        }
+    });
+}
+
+/// The tray switch was just turned on: check the server now (so a problem shows at once) and
+/// explain apps KeyGlass has already seen, starting with the one in front.
+pub fn on_enabled(app: &tauri::AppHandle) {
+    STARTED.lock().unwrap().clear();
+    let app = app.clone();
+    std::thread::spawn(move || {
+        let cfg = load_config();
+        let (host, _) = endpoint_host(&cfg.endpoint);
+        match pick_model(&cfg) {
+            Ok(m) => {
+                crate::log(&format!("ai-explain: server ok, model {m}"));
+                set_status(&app, true, String::new());
+                if let Some(key) = crate::overlay::current_app() {
+                    use tauri::Manager;
+                    let facts = app.state::<crate::AppState>().library.lock().unwrap().discovered(&key);
+                    if !facts.is_empty() {
+                        maybe_start(&app, &key, facts);
+                    }
+                }
+            }
+            Err(e) => {
+                crate::log(&format!("ai-explain: server check failed: {e}"));
+                set_status(&app, false, friendly_error(&e, &host));
+            }
+        }
+    });
+}
+
 /// New shortcuts arrived (menu scan): explain the ones not explained yet, even if this app ran before.
 pub fn restart(app: &tauri::AppHandle, key: &str, functions: Vec<Function>) {
     STARTED.lock().unwrap().remove(key);
@@ -331,13 +428,15 @@ pub fn maybe_start(app: &tauri::AppHandle, key: &str, functions: Vec<Function>) 
         let Some(path) = file_path(&key) else { return };
         let name = crate::appkey::ActiveApp::from_key(&key).name;
         match explain_app(&load_config(), &path, &key, &name, &functions) {
-            Ok(0) => {}
+            Ok(0) => set_status(&app, true, String::new()),
             Ok(n) => {
+                set_status(&app, true, String::new());
                 crate::log(&format!("ai-explain {key}: {n} new explanations"));
                 let _ = app.emit_to(crate::overlay::LABEL, "explain-changed", json!({ "app": key }));
             }
             Err(e) => {
                 crate::log(&format!("ai-explain {key}: {e}"));
+                set_status(&app, false, friendly_error(&e, &endpoint_host(&load_config().endpoint).0));
                 STARTED.lock().unwrap().remove(&key); // retry next time the app is shown
             }
         }
@@ -365,6 +464,20 @@ mod tests {
             origin: Origin::Discovered,
             ..Function::default()
         }
+    }
+
+    #[test]
+    fn endpoint_host_and_locality() {
+        assert_eq!(endpoint_host("http://localhost:1234/v1"), ("localhost:1234".to_string(), true));
+        assert_eq!(endpoint_host("http://127.0.0.1:8080/v1"), ("127.0.0.1:8080".to_string(), true));
+        assert_eq!(endpoint_host("https://openrouter.ai/api/v1"), ("openrouter.ai".to_string(), false));
+    }
+
+    #[test]
+    fn errors_are_said_plainly() {
+        assert!(friendly_error("curl: (7) Failed to connect to localhost port 1234", "localhost:1234").contains("Start LM Studio"));
+        assert!(friendly_error("the model server lists no models", "localhost:1234").contains("no model is loaded"));
+        assert!(friendly_error("HTTP error: 500", "x").starts_with("Your local AI had a problem"));
     }
 
     #[test]

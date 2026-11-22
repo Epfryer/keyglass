@@ -10,7 +10,7 @@ C:\kgtools\MicrosoftEdgeWebview2Setup.exe /silent /install
 echo webview2 rc=%errorlevel% >> "%OUT%\status.txt"
 for %%T in (%KG_TESTS%) do (
   echo === %%T >> "%OUT%\status.txt"
-  "%PY%" %%T > "%OUT%\%%~nT.log" 2>&1
+  "%PY%" %%T %KG_ARGS% > "%OUT%\%%~nT.log" 2>&1
   copy /y "%LOCALAPPDATA%\Temp\keyglass.log" "%OUT%\%%~nT.keyglass.log" >nul 2>&1
 )
 echo done >> "%OUT%\status.txt"

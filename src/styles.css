@@ -73,7 +73,7 @@ body[data-mode="palette"][data-bd="blur"] #panel { background: rgba(20, 20, 26, 
 body[data-mode="peek"] #detail, body[data-mode="peek"] #palette { display: none; }
 body[data-mode="palette"] #palette { order: -2; }
 
-#search { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.35); color: inherit; font-size: 14px; outline: none; }
+#search { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.35); color: inherit; font-size: 14px; }
 .desc { opacity: 0.55; }
 
 kbd.chip { display: inline-block; font-family: "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; padding: 1px 7px; margin: 0 1px; border-radius: 5px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); border-bottom-width: 2px; }
@@ -150,3 +150,30 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 #learning .strip-key:focus-visible, #learning .strip-mute:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
 #learning .strip-stat { color: #f2c14e; }
 #learning .strip-nudge { flex-basis: 100%; opacity: 0.9; }
+
+/* One plain line about the local AI (can't reach it / not on this PC). */
+#notice { margin: 4px 0 6px; padding: 6px 10px; border-radius: 8px; background: rgba(242, 193, 78, 0.14); border: 1px solid rgba(242, 193, 78, 0.45); font-size: 13px; }
+#notice[hidden] { display: none; }
+
+/* Accessibility: a focus ring you can see, high contrast, and calm motion. */
+:focus-visible { outline: 3px solid #f2c14e; outline-offset: 2px; }
+#search:focus-visible { outline: 3px solid #f2c14e; outline-offset: 1px; }
+.key.bound:focus-visible { outline: 3px solid #fff; outline-offset: 2px; z-index: 3; }
+#results .row.cursor { outline: 2px solid rgba(242, 193, 78, 0.8); outline-offset: -2px; }
+
+@media (prefers-contrast: more) {
+  #stage, .widget, #dropdown { background: #111 !important; backdrop-filter: none !important; }
+  .plain, .count, #detail, .more, .strip-label { opacity: 1 !important; color: #fff !important; }
+  .key.dim { opacity: 0.6 !important; }
+}
+@media (forced-colors: active) {
+  #stage, .widget, #dropdown, .key, .filter, #search { forced-color-adjust: auto; background: Canvas !important; color: CanvasText !important; border: 1px solid CanvasText !important; backdrop-filter: none !important; }
+  .key.bound { border: 2px solid Highlight !important; }
+  .key.dim { opacity: 1 !important; color: GrayText !important; }
+  .filter.active, #results .row.cursor { background: Highlight !important; color: HighlightText !important; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  .key.flash { animation: none; box-shadow: 0 0 0 4px #fff, 0 0 18px 6px var(--c1); }
+}

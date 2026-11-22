@@ -16,17 +16,18 @@
         <button id="scan-menus" class="filter" hidden title="Opens each of this app's menus for a moment to read its shortcuts. Nothing is clicked.">Find more shortcuts</button>
         <button id="close" title="Close (Esc)" aria-label="Close">×</button>
       </header>
+      <p id="notice" role="status" hidden></p>
       <p id="instruction"></p>
       <nav id="layers"></nav>
       <div id="keyboard"></div>
       <p id="detail" aria-live="polite"></p>
       <div id="learning" hidden aria-label="Your learning"></div>
       <section id="palette">
-        <input id="search" placeholder="What do you want to do? Try “save”, “zoom”, “copy”…" autocomplete="off" spellcheck="false" />
+        <input id="search" role="combobox" aria-label="Search shortcuts: what do you want to do?" aria-autocomplete="list" aria-expanded="false" aria-controls="results" placeholder="What do you want to do? Try “save”, “zoom”, “copy”…" autocomplete="off" spellcheck="false" />
         <div id="dropdown">
           <div class="filter-row"><span class="filter-label">How</span><div id="how-filters"></div></div>
           <div class="filter-row"><span class="filter-label">For</span><div id="topic-filters"></div></div>
-          <ul id="results"></ul>
+          <ul id="results" role="listbox" aria-label="Shortcuts"></ul>
           <p id="summary"></p>
         </div>
       </section>

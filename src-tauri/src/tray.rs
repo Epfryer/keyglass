@@ -56,7 +56,12 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
                         ai_explain: t.ai.is_checked().unwrap_or(false),
                         ..settings::current()
                     };
+                    let was_on = settings::current().ai_explain;
+                    let now_on = next.ai_explain;
                     settings::update(next);
+                    if now_on && !was_on {
+                        crate::autoexplain::on_enabled(app);
+                    }
                 }
             }
             "open" => {

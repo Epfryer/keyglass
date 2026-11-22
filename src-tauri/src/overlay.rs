@@ -432,6 +432,11 @@ pub fn hide_peeks(app: &AppHandle) {
 }
 
 /// Is a guide (search mode) open over the app in front?
+/// The app key the guide is showing right now, if any.
+pub fn current_app() -> Option<String> {
+    current().app
+}
+
 /// The app window the guide is over right now (0 = none).
 pub fn target_now() -> isize {
     current().target

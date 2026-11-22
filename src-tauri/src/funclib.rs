@@ -117,6 +117,11 @@ impl Library {
         self.built.clear();
     }
 
+    /// What discovery found in this app (for re-running the AI explanations).
+    pub fn discovered(&self, app: &str) -> Vec<Function> {
+        self.discovered.get(app).cloned().unwrap_or_default()
+    }
+
     pub fn set_discovered(&mut self, app: &str, facts: Vec<Function>) {
         self.discovered.insert(app.to_string(), facts);
         self.built.remove(app);
