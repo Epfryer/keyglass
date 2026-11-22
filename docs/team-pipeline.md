@@ -19,7 +19,8 @@ How we build KeyGlass with several AI developers working in parallel, without st
 4. No desktop automation, no Windows Sandbox, no release build (`npm run tauri build`). The lead runs those after merging.
 5. KeyGlass is read-only: never inject keystrokes into other apps. Privacy-sensitive features (anything reading what the user types) are opt-in, off by default and keep nothing beyond counts.
 6. Commit on your branch with a clear message. Don't merge. Report: what changed, test counts, any open questions, and anything the lead must check on the desktop.
-7. Never print or commit API keys. The OpenRouter key comes from the environment or the Hermes `.env` via the helpers in `tools/doc_author.py`.
+6. Never print or commit API keys. The OpenRouter key comes from the environment or the Hermes `.env` via the helpers in `tools/doc_author.py`.
+7. Before using an LLM API for inference, check `docs/model-scout.md`; use its role-specific quality gate and cost/time benchmark. The read-only scout never spends money or changes settings; model/provider A/B runs need Ethan's explicit spend-cap approval.
 
 ## Flow
 ticket → worktree → test-first implementation → unit tests green → branch commit → lead reviews diff → merge to master → release build → Sandbox suite → commit → memory note.
