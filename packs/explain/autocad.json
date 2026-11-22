@@ -20,7 +20,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Align",
+        "Lines things up with each other."
+      ]
     },
     "3darray": {
       "title": "Create a 3D array",
@@ -39,7 +43,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Array",
+        "Makes many evenly spaced copies in a row, grid or circle."
+      ]
     },
     "3dface": {
       "title": "Create a 3D face",
@@ -57,7 +65,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D face",
+        "Makes a flat 3D face from three or four corners."
+      ]
     },
     "3dmove": {
       "title": "Move 3D objects",
@@ -76,7 +88,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Move",
+        "Picks things up and puts them somewhere else."
+      ]
     },
     "3dorbit": {
       "title": "Orbit the 3D view",
@@ -94,7 +110,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Orbit",
+        "Turns the view around your model, like walking around it."
+      ]
     },
     "3dosmode toggle": {
       "title": "Set 3D object snaps",
@@ -112,7 +132,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D object snap",
+        "Makes your cursor jump to exact spots on 3D objects."
+      ]
     },
     "3dpoly": {
       "title": "Draw a 3D polyline",
@@ -131,7 +155,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws connected straight lines as one piece.",
+        "Polyline"
+      ]
     },
     "3dprint": {
       "title": "Prepare a 3D print",
@@ -149,7 +177,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Print",
+        "Sends your work to a printer or saves it as a PDF."
+      ]
     },
     "3drotate": {
       "title": "Rotate 3D objects",
@@ -168,7 +200,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Rotate",
+        "Turns things around a point you choose."
+      ]
     },
     "3dscale": {
       "title": "Resize objects in 3D",
@@ -187,7 +223,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes things bigger or smaller.",
+        "Scale"
+      ]
     },
     "3dwalk": {
       "title": "Walk through a 3D model",
@@ -206,7 +246,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Walk",
+        "Walks through your model like a first-person game."
+      ]
     },
     "activityinsightsclose": {
       "title": "Close Activity Insights",
@@ -220,7 +264,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Activityinsightsclose",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "activityinsightsopen": {
       "title": "Open Activity Insights",
@@ -237,7 +285,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Activityinsightsopen",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "activityinsightsstate": {
       "title": "Show Activity Insights",
@@ -254,7 +306,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Activityinsightsstate",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "activityinsightssupport": {
       "title": "Enable Activity Insights",
@@ -272,7 +328,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Activityinsightssupport",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "actrecord": {
       "title": "Record an action macro",
@@ -290,7 +350,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Actrecord",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "actstop": {
       "title": "Stop an action macro",
@@ -308,7 +372,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Actstop",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "actuserinput": {
       "title": "Pause a macro for input",
@@ -325,7 +393,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Actuserinput",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "actusermessage": {
       "title": "Add a macro message",
@@ -343,7 +415,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Actusermessage",
+        "An advanced AutoCAD tool or panel."
+      ]
     },
     "adcenter": {
       "title": "Open DesignCenter",
@@ -360,7 +436,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "DesignCenter",
+        "Opens a browser for blocks and styles from other files."
+      ]
     },
     "ai_selall": {
       "title": "Select all",
@@ -386,7 +466,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Align",
+        "Lines things up with each other."
+      ]
     },
     "allplay": {
       "title": "Allplay",
@@ -411,7 +495,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shows how smooth a curve or surface is, with colors or stripes.",
+        "Smoothness check"
+      ]
     },
     "analysisdraftangle": {
       "title": "Smoothness check",
@@ -437,7 +525,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shows how smooth a curve or surface is, with colors or stripes.",
+        "Smoothness check"
+      ]
     },
     "appload": {
       "title": "Load applications",
@@ -455,7 +547,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Load add-ons",
+        "Loads add-on programs or scripts."
+      ]
     },
     "appstore": {
       "title": "Open the App Store",
@@ -473,7 +569,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Open app store",
+        "Opens the Autodesk App Store so you can find add-on tools."
+      ]
     },
     "arc": {
       "title": "Draw an arc",
@@ -492,7 +592,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Arc",
+        "Draws a curve that's part of a circle."
+      ]
     },
     "area": {
       "title": "Measure area",
@@ -511,7 +615,10 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Measures the area of a shape."
+      ]
     },
     "array": {
       "title": "Create an object array",
@@ -529,7 +636,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Array",
+        "Makes many evenly spaced copies in a row, grid or circle."
+      ]
     },
     "assistantclose": {
       "title": "Close Autodesk Assistant",
@@ -545,7 +656,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Assistantclose"
+      ]
     },
     "assistantopen": {
       "title": "Open Autodesk Assistant",
@@ -564,7 +679,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Assistantopen"
+      ]
     },
     "attdef": {
       "title": "Define block data",
@@ -582,7 +701,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits labeled info (like a part number) inside a block.",
+        "Attributes"
+      ]
     },
     "attdisp": {
       "title": "Show block attributes",
@@ -600,7 +723,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits labeled info (like a part number) inside a block.",
+        "Attributes"
+      ]
     },
     "attedit": {
       "title": "Edit block attributes",
@@ -617,7 +744,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits labeled info (like a part number) inside a block.",
+        "Attributes"
+      ]
     },
     "attext": {
       "title": "Extract block attributes",
@@ -634,7 +765,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits labeled info (like a part number) inside a block.",
+        "Attributes"
+      ]
     },
     "attipedit": {
       "title": "Edit block attribute text",
@@ -652,7 +787,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits labeled info (like a part number) inside a block.",
+        "Attributes"
+      ]
     },
     "aunits": {
       "title": "Choose how angles are shown",
@@ -668,7 +807,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C7C0F6A5-7982-43DB-97F9-5B9B0044E9FA.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Chooses how angles are shown, such as degrees or radians.",
+        "Set angle units"
+      ]
     },
     "baction": {
       "title": "Add a block action",
@@ -687,7 +830,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit block",
+        "Edits a saved symbol (block); every copy updates."
+      ]
     },
     "base": {
       "title": "Set an insertion base point",
@@ -701,7 +848,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Set drawing base point",
+        "Sets the reference point used when inserting this drawing into another."
+      ]
     },
     "bclose": {
       "title": "Close the Block Editor",
@@ -718,7 +869,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit block",
+        "Edits a saved symbol (block); every copy updates."
+      ]
     },
     "bcparameter": {
       "title": "Add block constraint parameters",
@@ -736,7 +891,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "bdetect": {
       "title": "Open object detection",
@@ -754,7 +913,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Bdetect"
+      ]
     },
     "bedit": {
       "title": "Edit a block definition",
@@ -772,7 +935,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit block",
+        "Edits a saved symbol (block); every copy updates."
+      ]
     },
     "blipmode": {
       "title": "Click marks (not in AutoCAD LT)",
@@ -787,7 +954,11 @@
       "status": "ai-checked",
       "hand_edited": true,
       "editions": "AutoCAD (not LT)",
-      "note": "Autodesk support: not a command in AutoCAD LT; alias BM points to nothing."
+      "note": "Autodesk support: not a command in AutoCAD LT; alias BM points to nothing.",
+      "words": [
+        "Shows or hides tiny crosses that appear when you click points.",
+        "Turn pick markers on or off"
+      ]
     },
     "block": {
       "title": "Create a block definition",
@@ -805,7 +976,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Make block",
+        "Saves things as one reusable symbol (a block), like a door or a chair."
+      ]
     },
     "blockicon": {
       "title": "Refresh block preview pictures",
@@ -821,7 +996,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-144172C9-FCC6-4326-B69B-39E269DF1F25.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Refresh block previews",
+        "Updates the small preview pictures shown for blocks in your drawing."
+      ]
     },
     "boundary": {
       "title": "Create enclosed boundaries",
@@ -840,7 +1019,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Boundary",
+        "Turns a closed outline into one solid area."
+      ]
     },
     "bparameter": {
       "title": "Add a dynamic block parameter",
@@ -859,7 +1042,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "break": {
       "title": "Break an object",
@@ -878,7 +1065,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Break / split",
+        "Splits one object into two."
+      ]
     },
     "bsave": {
       "title": "Save a block definition",
@@ -895,7 +1086,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Save",
+        "Saves your work so you don't lose it."
+      ]
     },
     "bsearch": {
       "title": "Convert objects to blocks",
@@ -914,7 +1109,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Bsearch"
+      ]
     },
     "bvstate": {
       "title": "Manage block visibility",
@@ -932,7 +1131,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Bvstate"
+      ]
     },
     "camera": {
       "title": "Set a camera view",
@@ -951,7 +1154,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Camera / snapshot",
+        "Sets up camera views or flat snapshots of your 3D model."
+      ]
     },
     "cancel": {
       "title": "Cancel",
@@ -976,7 +1183,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds center lines or center marks to show the middle of shapes.",
+        "Center marks"
+      ]
     },
     "centermark": {
       "title": "Mark a circle center",
@@ -994,7 +1205,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds center lines or center marks to show the middle of shapes.",
+        "Center marks"
+      ]
     },
     "chamfer": {
       "title": "Bevel two edges",
@@ -1012,7 +1227,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Chamfer (cut a corner)",
+        "Cuts a sharp corner off at an angle."
+      ]
     },
     "change": {
       "title": "Change object properties",
@@ -1031,7 +1250,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit shape",
+        "Edits the shape or settings of a line, curve or hatch."
+      ]
     },
     "checkstandards": {
       "title": "Check drawing standards",
@@ -1049,7 +1272,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Check",
+        "Checks your model for clashes or rule problems."
+      ]
     },
     "circle": {
       "title": "Draw a circle",
@@ -1067,7 +1294,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Circle",
+        "Draws a circle: click the center, then drag out the size."
+      ]
     },
     "classicinsert": {
       "title": "Insert a block or drawing",
@@ -1085,7 +1316,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in a block or another object.",
+        "Insert"
+      ]
     },
     "cleanscreenon/off": {
       "title": "Clean screen",
@@ -1109,7 +1344,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Color",
+        "Sets the color of what you picked or are about to draw."
+      ]
     },
     "commandline": {
       "title": "Show the Command window",
@@ -1126,7 +1365,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Command line",
+        "Shows or hides the box where you type commands."
+      ]
     },
     "commandline toggle": {
       "title": "Toggle the Command window",
@@ -1143,7 +1386,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Command line",
+        "Shows or hides the box where you type commands."
+      ]
     },
     "constraintbar": {
       "title": "Show or hide constraint icons",
@@ -1161,7 +1408,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "constraintsettings": {
       "title": "Control constraint-bar display",
@@ -1179,7 +1430,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "coordinationmodelattach": {
       "title": "Attach a coordination model",
@@ -1197,7 +1452,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Coordinationmodelattach"
+      ]
     },
     "copy": {
       "title": "Copy objects",
@@ -1216,7 +1475,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Copy (duplicate)",
+        "Makes a duplicate of the things you pick, placed where you click."
+      ]
     },
     "copybase": {
       "title": "Copy with a base point",
@@ -1234,7 +1497,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Copies with a grab point you choose, so it pastes exactly where you want.",
+        "Copy w/ base pt"
+      ]
     },
     "copyclip": {
       "title": "Copy objects to Clipboard",
@@ -1251,7 +1518,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Copies what you picked so you can paste it somewhere else.",
+        "Copy"
+      ]
     },
     "count": {
       "title": "Count matching objects",
@@ -1267,7 +1538,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-3A0C3460-6ABC-4D13-BF1F-D2BFCD399851.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Count objects",
+        "Counts how many copies of selected objects or blocks are in the drawing."
+      ]
     },
     "ctablestyle": {
       "title": "Set the table style",
@@ -1284,7 +1559,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Sets up how text looks: font and size.",
+        "Text style"
+      ]
     },
     "cuiload": {
       "title": "Load a customization",
@@ -1302,7 +1581,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Load menu file",
+        "Loads a custom interface file to add menus and toolbars."
+      ]
     },
     "cuiunload": {
       "title": "Unload a customization",
@@ -1320,7 +1603,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Removes a custom interface file and its menus from the app.",
+        "Unload menu file"
+      ]
     },
     "cutclip": {
       "title": "Cut selected objects",
@@ -1337,7 +1624,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Cut",
+        "Removes what you picked and keeps it ready to paste somewhere else."
+      ]
     },
     "cvadd": {
       "title": "Add control vertices",
@@ -1355,7 +1646,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Control points",
+        "Shows or edits the control points that shape a curve or surface."
+      ]
     },
     "cvhide": {
       "title": "Hide control vertices",
@@ -1371,7 +1666,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Control points",
+        "Shows or edits the control points that shape a curve or surface."
+      ]
     },
     "cvrebuild": {
       "title": "Rebuild a NURBS shape",
@@ -1388,7 +1687,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Control points",
+        "Shows or edits the control points that shape a curve or surface."
+      ]
     },
     "cvremove": {
       "title": "Remove control vertices",
@@ -1406,7 +1709,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Control points",
+        "Shows or edits the control points that shape a curve or surface."
+      ]
     },
     "cvshow": {
       "title": "Show control vertices",
@@ -1422,7 +1729,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Control points",
+        "Shows or edits the control points that shape a curve or surface."
+      ]
     },
     "cycle isoplane": {
       "title": "Isoplane",
@@ -1454,7 +1765,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D shape",
+        "Makes a basic 3D solid shape."
+      ]
     },
     "dataextraction": {
       "title": "Extract drawing data",
@@ -1472,7 +1787,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Dataextraction"
+      ]
     },
     "datalink": {
       "title": "Open the data link manager",
@@ -1489,7 +1808,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Datalink"
+      ]
     },
     "datalinkupdate": {
       "title": "Update linked data",
@@ -1507,7 +1830,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Datalinkupdate"
+      ]
     },
     "dbconnect": {
       "title": "Connect to database tables",
@@ -1524,7 +1851,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Dbconnect"
+      ]
     },
     "ddgrips": {
       "title": "Drafting settings",
@@ -1549,7 +1880,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "dim": {
       "title": "Create dimensions",
@@ -1568,7 +1903,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dim1": {
       "title": "Dimension",
@@ -1593,7 +1932,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimangular": {
       "title": "Measure an angle",
@@ -1611,7 +1954,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimarc": {
       "title": "Measure an arc length",
@@ -1629,7 +1976,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimbaseline": {
       "title": "Create baseline dimensions",
@@ -1648,7 +1999,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimcenter": {
       "title": "Mark a center",
@@ -1665,7 +2020,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimconstraint": {
       "title": "Constrain dimensions",
@@ -1683,7 +2042,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimcontinue": {
       "title": "Continue dimensions",
@@ -1702,7 +2065,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimdiameter": {
       "title": "Measure a diameter",
@@ -1720,7 +2087,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimdisassociate": {
       "title": "Remove dimension connections",
@@ -1738,7 +2109,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimedit": {
       "title": "Edit dimension text",
@@ -1757,7 +2132,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimjogged": {
       "title": "Create a jogged radius",
@@ -1776,7 +2155,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimjogline": {
       "title": "Add or remove a jog",
@@ -1794,7 +2177,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimlinear": {
       "title": "Create a linear dimension",
@@ -1812,7 +2199,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimordinate": {
       "title": "Create an ordinate dimension",
@@ -1830,7 +2221,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimoverride": {
       "title": "Override dimension settings",
@@ -1848,7 +2243,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimradius": {
       "title": "Create a radius dimension",
@@ -1866,7 +2265,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimreassociate": {
       "title": "Reconnect dimensions",
@@ -1885,7 +2288,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimstyle": {
       "title": "Manage dimension styles",
@@ -1902,7 +2309,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dimtedit": {
       "title": "Move dimension text",
@@ -1920,7 +2331,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a measurement line that shows a length or angle.",
+        "Dimension"
+      ]
     },
     "dist": {
       "title": "Measure distance and angle",
@@ -1937,7 +2352,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Measure distance",
+        "Measures the distance between two points."
+      ]
     },
     "divide": {
       "title": "Divide an object evenly",
@@ -1955,7 +2374,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Divide / measure along",
+        "Places evenly spaced points (or blocks) along a line."
+      ]
     },
     "donut": {
       "title": "Draw a filled circle or ring",
@@ -1973,7 +2396,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Donut",
+        "Draws a filled ring."
+      ]
     },
     "drawingrecovery": {
       "title": "Recover drawing files",
@@ -1990,7 +2417,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings back drawings after a crash.",
+        "Recover drawings"
+      ]
     },
     "draworder": {
       "title": "Change object display order",
@@ -2008,7 +2439,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Bring forward / send back",
+        "Puts things in front of or behind each other."
+      ]
     },
     "dsettings": {
       "title": "Set drafting preferences",
@@ -2025,7 +2460,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Drafting settings",
+        "Opens drafting settings for snaps, grid and grips."
+      ]
     },
     "dsviewer": {
       "title": "Show / hide panels",
@@ -2051,7 +2490,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Sets the 3D direction you look from.",
+        "View direction"
+      ]
     },
     "dynmode toggle": {
       "title": "Turn Dynamic Input on or off",
@@ -2069,7 +2512,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Dynamic input",
+        "Shows typing boxes right next to your cursor."
+      ]
     },
     "editshot": {
       "title": "Edit a saved view",
@@ -2086,7 +2533,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Camera / snapshot",
+        "Sets up camera views or flat snapshots of your 3D model."
+      ]
     },
     "ellipse": {
       "title": "Draw an ellipse",
@@ -2104,7 +2555,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws an oval.",
+        "Ellipse"
+      ]
     },
     "erase": {
       "title": "Erase objects",
@@ -2122,7 +2577,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Delete",
+        "Removes what you picked."
+      ]
     },
     "etransmit": {
       "title": "Package files for transmission",
@@ -2140,7 +2599,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Gathers a drawing and its related files into one package to send.",
+        "Package drawing files"
+      ]
     },
     "explode": {
       "title": "Break apart a compound object",
@@ -2157,7 +2620,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Breaks one combined object back into its separate pieces.",
+        "Explode"
+      ]
     },
     "export": {
       "title": "Export drawing objects",
@@ -2175,7 +2642,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open."
+      ]
     },
     "exportdwf": {
       "title": "Export a DWF file",
@@ -2193,7 +2664,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open, like PDF."
+      ]
     },
     "exportdwfx": {
       "title": "Export a DWFx file",
@@ -2211,7 +2686,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open, like PDF."
+      ]
     },
     "exportpdf": {
       "title": "Export a PDF",
@@ -2229,7 +2708,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open, like PDF."
+      ]
     },
     "exporttoautocad": {
       "title": "Create a compatible drawing",
@@ -2248,7 +2731,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open."
+      ]
     },
     "extend": {
       "title": "Extend objects to edges",
@@ -2267,7 +2754,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Extend",
+        "Stretches a line until it touches another one."
+      ]
     },
     "externalreferences": {
       "title": "Manage external references",
@@ -2286,7 +2777,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "extrude": {
       "title": "Create a 3D solid or surface",
@@ -2305,7 +2800,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Extrude",
+        "Pulls a flat shape into 3D, like pushing dough through a cookie cutter."
+      ]
     },
     "facetres": {
       "title": "Set smoothness of shaded curves",
@@ -2321,7 +2820,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-2DF46705-EE9E-409F-86B5-ED391CE207DC.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Controls how smooth curved 3D objects look when shaded or rendered.",
+        "Set curve smoothness"
+      ]
     },
     "fillet": {
       "title": "Round a corner",
@@ -2340,7 +2843,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Fillet (round a corner)",
+        "Rounds off a sharp corner."
+      ]
     },
     "filter": {
       "title": "Filter selected objects",
@@ -2358,7 +2865,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Filter selection",
+        "Picks only things that match rules you set."
+      ]
     },
     "flatshot": {
       "title": "Create a flat 2D view",
@@ -2376,7 +2887,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Camera / snapshot",
+        "Sets up camera views or flat snapshots of your 3D model."
+      ]
     },
     "geographiclocation": {
       "title": "Assign a geographic location",
@@ -2394,7 +2909,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Location",
+        "Sets where on Earth your project is, and which way is north."
+      ]
     },
     "geomconstraint": {
       "title": "Apply geometric relationships",
@@ -2412,7 +2931,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "geometrycleanupclose": {
       "title": "Close the Geometry Cleanup panel",
@@ -2427,7 +2950,11 @@
       "status": "ai-checked",
       "editions": "AutoCAD and AutoCAD LT",
       "note": "Ethan checked: exists in AutoCAD LT 2027.",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Close gaps in geometry",
+        "Runs a cleanup tool that closes small gaps in drawing geometry."
+      ]
     },
     "geometrycleanupopen": {
       "title": "Open the Geometry Cleanup panel",
@@ -2442,7 +2969,11 @@
       "status": "ai-checked",
       "editions": "AutoCAD and AutoCAD LT",
       "note": "Ethan checked: exists in AutoCAD LT 2027.",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Open gaps in geometry",
+        "Runs a cleanup tool that opens or breaks geometry at crossings."
+      ]
     },
     "geometryerrorreviewclose": {
       "title": "Close the geometry error review",
@@ -2457,7 +2988,11 @@
       "status": "ai-checked",
       "editions": "AutoCAD and AutoCAD LT",
       "note": "Ethan checked: exists in AutoCAD LT 2027.",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Close geometry error review",
+        "Closes the window that lists problems found in 3D shapes."
+      ]
     },
     "gradient": {
       "title": "Fill with a gradient",
@@ -2475,7 +3010,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Fills with a smooth blend from one color to another.",
+        "Gradient"
+      ]
     },
     "graphicsconfig": {
       "title": "Set graphics performance",
@@ -2493,7 +3032,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Graphicsconfig"
+      ]
     },
     "gridmode toggle": {
       "title": "Turn the grid on or off",
@@ -2510,7 +3053,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Grid",
+        "Shows a background grid to help you line things up."
+      ]
     },
     "group": {
       "title": "Create and manage groups",
@@ -2528,7 +3075,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Bundles things together so they move as one.",
+        "Group"
+      ]
     },
     "hatch": {
       "title": "Fill an enclosed area",
@@ -2547,7 +3098,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Fills an area with a pattern or a solid color.",
+        "Hatch"
+      ]
     },
     "hatchedit": {
       "title": "Edit a hatch or fill",
@@ -2564,7 +3119,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit shape",
+        "Edits the shape or settings of a line, curve or hatch."
+      ]
     },
     "hatchtoback": {
       "title": "Send hatches behind objects",
@@ -2582,7 +3141,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Bring forward / send back",
+        "Puts things in front of or behind each other."
+      ]
     },
     "helix": {
       "title": "Create a spiral or spring",
@@ -2603,7 +3166,11 @@
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD (not LT)",
       "hand_edited": true,
-      "note": "Ethan checked: not a command in AutoCAD LT 2027."
+      "note": "Ethan checked: not a command in AutoCAD LT 2027.",
+      "words": [
+        "Creates a 3D spiral shape like a spring.",
+        "Draw a spiral"
+      ]
     },
     "help": {
       "title": "Open Help",
@@ -2621,7 +3188,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Help",
+        "Opens help for whatever you're doing."
+      ]
     },
     "hide": {
       "title": "Hide lines in a 3D view",
@@ -2638,7 +3209,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Hide",
+        "Makes what you picked invisible. It's still there, just out of the way."
+      ]
     },
     "hidepalettes": {
       "title": "Hide palettes and tabs",
@@ -2655,7 +3230,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Show / hide panels",
+        "Shows or hides all the side panels at once."
+      ]
     },
     "hyperlink": {
       "title": "Attach a hyperlink",
@@ -2673,7 +3252,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Attaches a web link to an object.",
+        "Hyperlink"
+      ]
     },
     "id": {
       "title": "Show a point's coordinates",
@@ -2688,7 +3271,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-F258AC00-5E9F-4B6B-A670-33F7708E3FB6.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Find point coordinates",
+        "Shows the exact X, Y, Z location of a point you click."
+      ]
     },
     "image": {
       "title": "Open External References",
@@ -2705,7 +3292,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "imageadjust": {
       "title": "Adjust an image",
@@ -2723,7 +3314,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "imageattach": {
       "title": "Attach an image file",
@@ -2741,7 +3336,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "imageclip": {
       "title": "Crop an image display",
@@ -2760,7 +3359,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "import": {
       "title": "Import a file",
@@ -2777,7 +3380,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings another file or saved symbol into this one.",
+        "Insert"
+      ]
     },
     "inputsearchdelay": {
       "title": "Set suggestion-list delay",
@@ -2793,7 +3400,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Inputsearchdelay"
+      ]
     },
     "inputsearchoptions": {
       "title": "Set search suggestions",
@@ -2812,7 +3423,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Inputsearchoptions"
+      ]
     },
     "insert": {
       "title": "Open the Blocks palette",
@@ -2829,7 +3444,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings another file or saved symbol into this one.",
+        "Insert"
+      ]
     },
     "insertobj": {
       "title": "Insert a linked object",
@@ -2846,7 +3465,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in a block or another object.",
+        "Insert"
+      ]
     },
     "interfere": {
       "title": "Check solid interference",
@@ -2865,7 +3488,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Check",
+        "Checks your model for clashes or rule problems."
+      ]
     },
     "intersect": {
       "title": "Create an overlapping region",
@@ -2882,7 +3509,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Combine solids",
+        "Combines solid shapes, or cuts one out of another."
+      ]
     },
     "isolateobjects": {
       "title": "Show selected objects only",
@@ -2899,7 +3530,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Hides everything except what you picked.",
+        "Isolate"
+      ]
     },
     "isolines": {
       "title": "Set contour lines on curved solids",
@@ -2914,7 +3549,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-64DC6A85-C9FA-4808-83AD-7F0705296A65.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Controls how many lines appear on curved 3D shapes.",
+        "Set curve display lines"
+      ]
     },
     "isoplane": {
       "title": "Choose an isometric plane",
@@ -2932,7 +3571,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Isoplane",
+        "Switches which side of an isometric (fake 3D) drawing you're drawing on."
+      ]
     },
     "join": {
       "title": "Join objects",
@@ -2951,7 +3594,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Connects separate pieces into one.",
+        "Join"
+      ]
     },
     "layer": {
       "title": "Manage layers",
@@ -2969,7 +3616,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Layers",
+        "Opens your layers: sheets you can show, hide or lock separately."
+      ]
     },
     "layerstate": {
       "title": "Save layer settings",
@@ -2987,7 +3638,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Layers",
+        "Opens your layers: sheets you can show, hide or lock separately."
+      ]
     },
     "layout": {
       "title": "Manage layouts",
@@ -3005,7 +3660,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Model / layout",
+        "Switches between your model and the printable sheet layouts."
+      ]
     },
     "leader": {
       "title": "Connect notes",
@@ -3024,7 +3683,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "lengthen": {
       "title": "Change object length",
@@ -3042,7 +3705,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Lengthen",
+        "Makes a line or arc longer or shorter by an amount."
+      ]
     },
     "limits": {
       "title": "Set drawing limits",
@@ -3060,7 +3727,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Defines the rectangular area that your drawing covers.",
+        "Set drawing boundaries"
+      ]
     },
     "line": {
       "title": "Draw line segments",
@@ -3078,7 +3749,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws a straight line between two points you click.",
+        "Line"
+      ]
     },
     "linetype": {
       "title": "Manage linetypes",
@@ -3097,7 +3772,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Line style",
+        "Sets the line style: solid, dashed, dotted."
+      ]
     },
     "list": {
       "title": "Show object properties",
@@ -3115,7 +3794,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "List info",
+        "Shows all the details about what you picked."
+      ]
     },
     "ltscale": {
       "title": "Set linetype scale",
@@ -3132,7 +3815,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Dash size",
+        "Sets how big the dashes in dashed lines look."
+      ]
     },
     "lweight": {
       "title": "Set lineweight settings",
@@ -3148,7 +3835,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Line thickness",
+        "Sets how thick lines print and display."
+      ]
     },
     "markup": {
       "title": "Open the Markup Set Manager",
@@ -3164,7 +3855,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Markup"
+      ]
     },
     "massprop": {
       "title": "Calculate mass properties",
@@ -3182,7 +3877,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Check mass and volume",
+        "Shows volume, area, and center of mass for a 3D object."
+      ]
     },
     "matbrowseropen": {
       "title": "Open the Materials Browser",
@@ -3198,7 +3897,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Lights & materials",
+        "Sets up lights, materials and rendering."
+      ]
     },
     "matchprop": {
       "title": "Copy object properties",
@@ -3216,7 +3919,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Copies the look (color, layer, line style) from one thing onto others.",
+        "Match properties"
+      ]
     },
     "materialmap": {
       "title": "Adjust texture mapping",
@@ -3235,7 +3942,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Lights & materials",
+        "Sets up lights, materials and rendering."
+      ]
     },
     "materials": {
       "title": "Open the Materials Browser",
@@ -3251,7 +3962,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Lights & materials",
+        "Sets up lights, materials and rendering."
+      ]
     },
     "measure": {
       "title": "Place points at intervals",
@@ -3270,7 +3985,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Divide / measure along",
+        "Places evenly spaced points (or blocks) along a line."
+      ]
     },
     "measuregeom": {
       "title": "Measure drawing geometry",
@@ -3288,7 +4007,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Measure",
+        "Measures distance, angle, area or radius by clicking."
+      ]
     },
     "measurement": {
       "title": "Choose hatch and linetype units",
@@ -3305,7 +4028,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Choose measurement units",
+        "Sets whether the drawing uses inches or millimeters for patterns."
+      ]
     },
     "meshcrease": {
       "title": "Sharpen mesh edges",
@@ -3323,7 +4050,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshrefine": {
       "title": "Add mesh faces",
@@ -3340,7 +4071,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshsmooth": {
       "title": "Convert objects to mesh",
@@ -3356,7 +4091,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshsmoothless": {
       "title": "Decrease mesh smoothness",
@@ -3373,7 +4112,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshsmoothmore": {
       "title": "Increase mesh smoothness",
@@ -3391,7 +4134,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshsplit": {
       "title": "Split a mesh face",
@@ -3410,7 +4157,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "meshuncrease": {
       "title": "Remove a mesh crease",
@@ -3426,7 +4177,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shapes soft, smooth (SubD/mesh) models: smoothing, creases, welding.",
+        "Smooth shapes (mesh/SubD)"
+      ]
     },
     "mirror": {
       "title": "Mirror selected objects",
@@ -3444,7 +4199,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes a flipped copy, like a reflection in a mirror.",
+        "Mirror"
+      ]
     },
     "mirror3d": {
       "title": "Mirror 3D objects",
@@ -3463,7 +4222,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a flipped copy, like a reflection in a mirror.",
+        "Mirror"
+      ]
     },
     "mleader": {
       "title": "Create a multileader",
@@ -3482,7 +4245,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "mleaderalign": {
       "title": "Align leader notes",
@@ -3501,7 +4268,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "mleadercollect": {
       "title": "Collect multileaders",
@@ -3520,7 +4291,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "mleaderedit": {
       "title": "Edit leader lines",
@@ -3538,7 +4313,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "mleaderstyle": {
       "title": "Manage leader styles",
@@ -3555,7 +4334,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "mline": {
       "title": "Draw parallel lines",
@@ -3573,7 +4356,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Draws several parallel lines at once, like a wall.",
+        "Multiline"
+      ]
     },
     "move": {
       "title": "Move objects",
@@ -3591,7 +4378,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Move",
+        "Picks things up and puts them somewhere else."
+      ]
     },
     "mredo": {
       "title": "Reverse several actions",
@@ -3609,7 +4400,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings back what you just undid.",
+        "Redo"
+      ]
     },
     "mspace": {
       "title": "Enter model space",
@@ -3627,7 +4422,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Model / layout",
+        "Switches between your model and the printable sheet layouts."
+      ]
     },
     "mtext": {
       "title": "Create multiline text",
@@ -3644,7 +4443,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds words to your work.",
+        "Text"
+      ]
     },
     "mtprop": {
       "title": "Edit multiline text",
@@ -3663,7 +4466,11 @@
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
       "hand_edited": true,
-      "note": "Ethan checked: exists in AutoCAD LT 2027."
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "words": [
+        "Edit text properties",
+        "Opens a dialog to change the look of selected text."
+      ]
     },
     "mview": {
       "title": "Create layout viewports",
@@ -3681,7 +4488,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Model / layout",
+        "Switches between your model and the printable sheet layouts."
+      ]
     },
     "navsmotion": {
       "title": "Show motion navigation",
@@ -3698,7 +4509,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shows navigation controls for turning and moving your view.",
+        "View navigation"
+      ]
     },
     "navsmotionclose": {
       "title": "Close motion navigation",
@@ -3715,7 +4530,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shows navigation controls for turning and moving your view.",
+        "View navigation"
+      ]
     },
     "navswheel": {
       "title": "Show navigation wheel",
@@ -3733,7 +4552,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Shows navigation controls for turning and moving your view.",
+        "View navigation"
+      ]
     },
     "navvcube": {
       "title": "Control the ViewCube",
@@ -3751,7 +4574,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Shows navigation controls for turning and moving your view.",
+        "View navigation"
+      ]
     },
     "new": {
       "title": "Start a new drawing",
@@ -3769,7 +4596,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "New",
+        "Starts a new, empty file."
+      ]
     },
     "newshot": {
       "title": "Create a motion view",
@@ -3785,7 +4616,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Camera / snapshot",
+        "Sets up camera views or flat snapshots of your 3D model."
+      ]
     },
     "newview": {
       "title": "Save a named view",
@@ -3803,7 +4638,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Saved views",
+        "Saves views and jumps back to them."
+      ]
     },
     "next drawing": {
       "title": "Next drawing",
@@ -3837,7 +4676,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Makes a parallel copy at a set distance, like an outline around a shape.",
+        "Offset"
+      ]
     },
     "oops": {
       "title": "Bring back erased objects",
@@ -3851,7 +4694,10 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-0E72CDCD-9ECA-453A-8A04-CA2921740270.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Restores the last set of objects you deleted."
+      ]
     },
     "open": {
       "title": "Open a drawing",
@@ -3868,7 +4714,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Open",
+        "Opens a file you saved before."
+      ]
     },
     "options": {
       "title": "Customize program settings",
@@ -3885,7 +4735,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Opens the program's settings.",
+        "Options"
+      ]
     },
     "ortho": {
       "title": "Lock to straight up/down or across",
@@ -3903,7 +4757,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Keeps lines perfectly straight: only left-right or up-down.",
+        "Ortho (straight lines)"
+      ]
     },
     "orthomode toggle": {
       "title": "Set Ortho mode",
@@ -3920,7 +4778,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Keeps lines perfectly straight: only left-right or up-down.",
+        "Ortho"
+      ]
     },
     "osmode toggle": {
       "title": "Set running object snaps",
@@ -3939,7 +4801,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes your cursor jump to exact spots, like the end or middle of a line.",
+        "Object snap"
+      ]
     },
     "osnap": {
       "title": "Set object snaps",
@@ -3958,7 +4824,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes your cursor jump to exact spots, like the end or middle of a line.",
+        "Snap"
+      ]
     },
     "pan": {
       "title": "Shift the view",
@@ -3975,7 +4845,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Pan",
+        "Slides your view around without changing anything."
+      ]
     },
     "parameters": {
       "title": "Open the Parameters Manager",
@@ -3993,7 +4867,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds rules that keep shapes connected or sized, like 'always parallel'.",
+        "Constraints"
+      ]
     },
     "partialopen": {
       "title": "Open part of a drawing",
@@ -4012,7 +4890,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Opens only part of a big drawing, to keep things fast.",
+        "Partial open"
+      ]
     },
     "pasteblock": {
       "title": "Paste as a block",
@@ -4028,7 +4910,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Paste as block",
+        "Pastes what you copied as one single symbol (a block)."
+      ]
     },
     "pasteclip": {
       "title": "Paste clipboard objects",
@@ -4046,7 +4932,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Paste",
+        "Puts what you copied or cut into the file."
+      ]
     },
     "pastespec": {
       "title": "Paste with a chosen format",
@@ -4062,7 +4952,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Paste special",
+        "Pastes in a special format you choose."
+      ]
     },
     "pdfshx": {
       "title": "Control SHX PDF text",
@@ -4080,7 +4974,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open, like PDF."
+      ]
     },
     "pedit": {
       "title": "Edit a polyline",
@@ -4098,7 +4996,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit shape",
+        "Edits the shape or settings of a line, curve or hatch."
+      ]
     },
     "pickadd": {
       "title": "Choose how picks add to selection",
@@ -4114,7 +5016,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-47C2A568-30EE-4F07-916F-884CDE25CBCA.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Add to selection",
+        "Controls whether clicking new objects adds them to your current selection."
+      ]
     },
     "pkfstgroup": {
       "title": "Open Group Manager",
@@ -4132,7 +5038,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Select whole groups",
+        "Sets whether clicking one object in a group selects the whole group."
+      ]
     },
     "pline": {
       "title": "Draw a polyline",
@@ -4151,7 +5061,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws connected straight lines as one piece.",
+        "Polyline"
+      ]
     },
     "plot": {
       "title": "Plot a drawing",
@@ -4168,7 +5082,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Plot",
+        "Sends your work to a printer or saves it as a PDF."
+      ]
     },
     "plotstamp": {
       "title": "Add a plot stamp",
@@ -4186,7 +5104,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Print preview",
+        "Shows what your printout will look like."
+      ]
     },
     "point": {
       "title": "Create a point",
@@ -4203,7 +5125,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Places a single dot at a spot.",
+        "Point"
+      ]
     },
     "pointcloudattach": {
       "title": "Attach a point cloud",
@@ -4222,7 +5148,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "pointlight": {
       "title": "Create a point light",
@@ -4241,7 +5171,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD (not LT)",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Lights & materials",
+        "Sets up lights, materials and rendering."
+      ]
     },
     "polar tracking toggle": {
       "title": "Polar",
@@ -4266,7 +5200,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws a shape with equal sides, like a hexagon.",
+        "Polygon"
+      ]
     },
     "polysolid": {
       "title": "Create a 3D wall solid",
@@ -4285,7 +5223,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a solid 3D shape.",
+        "Solid"
+      ]
     },
     "preview": {
       "title": "Preview a plot",
@@ -4303,7 +5245,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Print preview",
+        "Shows what your printout will look like."
+      ]
     },
     "properties": {
       "title": "Show object properties",
@@ -4321,7 +5267,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Properties",
+        "Shows details like color, size and layer for what you picked."
+      ]
     },
     "propertiesclose": {
       "title": "Close Properties",
@@ -4337,7 +5287,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Properties",
+        "Shows details like color, size and layer for what you picked."
+      ]
     },
     "pspace": {
       "title": "Switch to paper space",
@@ -4354,7 +5308,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Model / layout",
+        "Switches between your model and the printable sheet layouts."
+      ]
     },
     "ptype": {
       "title": "Set point style",
@@ -4371,7 +5329,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Point style",
+        "Sets how points look on screen."
+      ]
     },
     "publish": {
       "title": "Publish drawings",
@@ -4388,7 +5350,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Print",
+        "Sends your work to a printer or saves it as a PDF."
+      ]
     },
     "purge": {
       "title": "Remove unused objects",
@@ -4406,7 +5372,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Cleans out unused stuff (layers, blocks, styles) to make the file smaller.",
+        "Purge (clean up file)"
+      ]
     },
     "pushtodocsclose": {
       "title": "Close the Docs palette",
@@ -4420,7 +5390,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Pushtodocsclose"
+      ]
     },
     "pushtodocsopen": {
       "title": "Open the Docs palette",
@@ -4438,7 +5412,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Pushtodocsopen"
+      ]
     },
     "pushtoformaclose": {
       "title": "Close the Forma upload panel",
@@ -4453,7 +5431,11 @@
       "status": "ai-checked",
       "editions": "AutoCAD and AutoCAD LT",
       "note": "Ethan checked: exists in AutoCAD LT 2027.",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Close Forma window",
+        "Closes the window that sends your drawing to Autodesk Forma."
+      ]
     },
     "pushtoformaopen": {
       "title": "Open the Forma upload panel",
@@ -4473,7 +5455,11 @@
       "status": "ai-checked",
       "editions": "AutoCAD and AutoCAD LT",
       "note": "Ethan checked: exists in AutoCAD LT 2027.",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Send drawing to Forma",
+        "Sends your drawing to Autodesk Forma, a cloud design tool."
+      ]
     },
     "pyramid": {
       "title": "Create a 3D pyramid",
@@ -4492,7 +5478,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D shape",
+        "Makes a basic 3D solid shape."
+      ]
     },
     "qleader": {
       "title": "Create a leader note",
@@ -4510,7 +5500,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds a note with an arrow pointing at something.",
+        "Leader note"
+      ]
     },
     "qsave": {
       "title": "Save the drawing",
@@ -4527,7 +5521,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Save",
+        "Saves your work so you don't lose it."
+      ]
     },
     "qtext": {
       "title": "Show text as simple boxes",
@@ -4543,7 +5541,11 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-DFBE6C48-893B-4CE1-9B28-0656FABFAAB7.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Show text as quick boxes",
+        "Shows text as simple boxes so big drawings move faster."
+      ]
     },
     "quickcalc": {
       "title": "Calculate and convert units",
@@ -4560,7 +5562,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Opens a calculator.",
+        "QuickCalc"
+      ]
     },
     "quickcui": {
       "title": "Open Customize User Interface",
@@ -4574,7 +5580,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Customize toolbars",
+        "Customizes toolbars and menus."
+      ]
     },
     "quickproperties": {
       "title": "Show quick properties",
@@ -4591,7 +5601,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Quick properties",
+        "Shows a small box with key details of what you picked."
+      ]
     },
     "quickproperties toggle": {
       "title": "Show quick properties",
@@ -4609,7 +5623,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Quick props",
+        "Shows a small box with key details of what you picked."
+      ]
     },
     "quit": {
       "title": "Exit the program",
@@ -4626,7 +5644,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Closes the program.",
+        "Quit"
+      ]
     },
     "qvdrawing": {
       "title": "Show drawing previews",
@@ -4643,7 +5665,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Qvdrawing"
+      ]
     },
     "qvdrawingclose": {
       "title": "Close drawing previews",
@@ -4659,7 +5685,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Qvdrawingclose"
+      ]
     },
     "qvlayout": {
       "title": "Show layout previews",
@@ -4675,7 +5705,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Qvlayout"
+      ]
     },
     "qvlayoutclose": {
       "title": "Close layout previews",
@@ -4691,7 +5725,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Qvlayoutclose"
+      ]
     },
     "ray": {
       "title": "Draw an infinite line",
@@ -4709,7 +5747,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws a straight line between two points you click.",
+        "Line"
+      ]
     },
     "rectang": {
       "title": "Draw a rectangle",
@@ -4726,7 +5768,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws a rectangle from two corners.",
+        "Rectangle"
+      ]
     },
     "redraw": {
       "title": "Refresh the current view",
@@ -4742,7 +5788,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Refresh screen",
+        "Refreshes the screen if things look wrong."
+      ]
     },
     "redrawall": {
       "title": "Refresh all views",
@@ -4758,7 +5808,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Refresh screen",
+        "Refreshes the screen if things look wrong."
+      ]
     },
     "regen": {
       "title": "Regenerate the current view",
@@ -4776,7 +5830,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Refresh screen",
+        "Refreshes the screen if things look wrong."
+      ]
     },
     "regenall": {
       "title": "Refresh all viewports",
@@ -4794,7 +5852,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Refresh screen",
+        "Refreshes the screen if things look wrong."
+      ]
     },
     "region": {
       "title": "Make a 2D region",
@@ -4812,7 +5874,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Boundary",
+        "Turns a closed outline into one solid area."
+      ]
     },
     "reinit": {
       "title": "Reinitialize input settings",
@@ -4828,7 +5894,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Reload device settings",
+        "Reloads settings for devices like plotters, tablets, or display."
+      ]
     },
     "rename": {
       "title": "Rename named objects",
@@ -4845,7 +5915,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Rename",
+        "Renames layers, blocks, styles and other named things."
+      ]
     },
     "render": {
       "title": "Render a 3D model",
@@ -4863,7 +5937,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "rendercrop": {
       "title": "Render part of a viewport",
@@ -4881,7 +5959,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "renderenvironment": {
       "title": "Open render environment",
@@ -4898,7 +5980,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "renderpresets": {
       "title": "Open render presets",
@@ -4915,7 +6001,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "renderwindow": {
       "title": "Open the render window",
@@ -4932,7 +6022,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "revcloud": {
       "title": "Create or modify a revision cloud",
@@ -4951,7 +6045,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draw a revision cloud",
+        "Draws a bumpy cloud shape to mark changed parts of a drawing."
+      ]
     },
     "revdate": {
       "title": "Add a revision date",
@@ -4968,7 +6066,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Add revision date",
+        "Adds or updates the date on a revision note."
+      ]
     },
     "revolve": {
       "title": "Revolve a shape",
@@ -4987,7 +6089,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Revolve",
+        "Spins a side outline around an axis to make a round 3D shape, like a vase."
+      ]
     },
     "rotate": {
       "title": "Rotate objects",
@@ -5005,7 +6111,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Rotate",
+        "Turns things around a point you choose."
+      ]
     },
     "rpref": {
       "title": "Open render settings",
@@ -5021,7 +6131,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Lights & materials",
+        "Sets up lights, materials and rendering."
+      ]
     },
     "save": {
       "title": "Save a copy",
@@ -5039,7 +6153,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Save",
+        "Saves your work so you don't lose it."
+      ]
     },
     "saveas": {
       "title": "Save as a new file",
@@ -5057,7 +6175,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Save as",
+        "Saves a copy under a new name or in a new place."
+      ]
     },
     "scale": {
       "title": "Resize selected objects",
@@ -5075,7 +6197,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes things bigger or smaller.",
+        "Scale"
+      ]
     },
     "script": {
       "title": "Run a script file",
@@ -5092,7 +6218,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Load add-ons",
+        "Loads add-on programs or scripts."
+      ]
     },
     "section": {
       "title": "Create a 2D cross-section",
@@ -5110,7 +6240,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Cut / section",
+        "Cuts a 3D model with a plane, to see or split it."
+      ]
     },
     "sectionplane": {
       "title": "Create a section plane",
@@ -5129,7 +6263,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Cut / section",
+        "Cuts a 3D model with a plane, to see or split it."
+      ]
     },
     "sectionplanejog": {
       "title": "Add a section jog",
@@ -5146,7 +6284,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Cut / section",
+        "Cuts a 3D model with a plane, to see or split it."
+      ]
     },
     "sectionplanetoblock": {
       "title": "Save sections as blocks",
@@ -5163,7 +6305,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Cut / section",
+        "Cuts a 3D model with a plane, to see or split it."
+      ]
     },
     "sequenceplay": {
       "title": "Sequenceplay",
@@ -5188,7 +6334,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Changes an advanced setting by name.",
+        "Settings variable"
+      ]
     },
     "shademode": {
       "title": "Choose a display style",
@@ -5205,7 +6355,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "sheetset": {
       "title": "Open Sheet Set Manager",
@@ -5221,7 +6375,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Organizes your drawing sheets for a whole project.",
+        "Sheet set"
+      ]
     },
     "showpalettes": {
       "title": "Restore hidden panels",
@@ -5237,7 +6395,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Show / hide panels",
+        "Shows or hides all the side panels at once."
+      ]
     },
     "slice": {
       "title": "Slice a 3D object",
@@ -5255,7 +6417,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Cut / section",
+        "Cuts a 3D model with a plane, to see or split it."
+      ]
     },
     "snap": {
       "title": "Set cursor snap",
@@ -5273,7 +6439,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes your cursor jump to exact spots, like the end or middle of a line.",
+        "Snap"
+      ]
     },
     "snapmode toggle": {
       "title": "Toggle Snap mode",
@@ -5290,7 +6460,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes your cursor jump to exact spots, like the end or middle of a line.",
+        "Snap"
+      ]
     },
     "solid": {
       "title": "Fill a 2D shape",
@@ -5309,7 +6483,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Makes a solid 3D shape.",
+        "Solid"
+      ]
     },
     "spell": {
       "title": "Check spelling",
@@ -5326,7 +6504,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Checks the spelling of your text.",
+        "Spell check"
+      ]
     },
     "spline": {
       "title": "Draw a smooth curve",
@@ -5345,7 +6527,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Curve",
+        "Draws a smooth, flowing curve through the points you click."
+      ]
     },
     "splinedit": {
       "title": "Edit a spline",
@@ -5364,7 +6550,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Changes the shape of a smooth curve by moving its control points.",
+        "Edit a smooth curve"
+      ]
     },
     "standards": {
       "title": "Manage drawing standards",
@@ -5381,7 +6571,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Check",
+        "Checks your model for clashes or rule problems."
+      ]
     },
     "stretch": {
       "title": "Stretch selected parts",
@@ -5400,7 +6594,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Pulls part of a shape to make it longer or shorter.",
+        "Stretch"
+      ]
     },
     "style": {
       "title": "Create a text style",
@@ -5419,7 +6617,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Sets up how text looks: font and size.",
+        "Text style"
+      ]
     },
     "subtract": {
       "title": "Subtract overlapping regions",
@@ -5437,7 +6639,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Combine solids",
+        "Combines solid shapes, or cuts one out of another."
+      ]
     },
     "surfblend": {
       "title": "Blend two surfaces",
@@ -5456,7 +6662,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surfextend": {
       "title": "Extend a surface",
@@ -5474,7 +6684,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surffillet": {
       "title": "Fillet two surfaces",
@@ -5492,7 +6706,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surfnetwork": {
       "title": "Create a network surface",
@@ -5510,7 +6728,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surfoffset": {
       "title": "Offset a surface",
@@ -5528,7 +6750,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surfpatch": {
       "title": "Patch a closed edge loop",
@@ -5547,7 +6773,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a surface: a thin 3D skin.",
+        "Surface"
+      ]
     },
     "surfsculpt": {
       "title": "Sculpt enclosed surfaces",
@@ -5561,7 +6791,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Makes a solid 3D shape.",
+        "Solid"
+      ]
     },
     "table": {
       "title": "Create an empty table",
@@ -5578,7 +6812,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits a table, like a spreadsheet in your drawing.",
+        "Table"
+      ]
     },
     "tablestyle": {
       "title": "Set table styles",
@@ -5595,7 +6833,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds or edits a table, like a spreadsheet in your drawing.",
+        "Table"
+      ]
     },
     "text": {
       "title": "Create single-line text",
@@ -5614,7 +6856,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds words to your work.",
+        "Text"
+      ]
     },
     "textalign": {
       "title": "Align text objects",
@@ -5633,7 +6879,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Sets up how text looks: font and size.",
+        "Text style"
+      ]
     },
     "textedit": {
       "title": "Edit text or dimensions",
@@ -5651,7 +6901,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit text",
+        "Edits text that's already in your drawing."
+      ]
     },
     "textscr": {
       "title": "View command history",
@@ -5668,7 +6922,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Command history",
+        "Shows a list of the commands you've used."
+      ]
     },
     "thickness": {
       "title": "Set object thickness",
@@ -5685,7 +6943,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Edit shape",
+        "Edits the shape or settings of a line, curve or hatch."
+      ]
     },
     "thumbsave": {
       "title": "Save thumbnail previews",
@@ -5702,7 +6964,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "An advanced AutoCAD tool or panel.",
+        "Thumbsave"
+      ]
     },
     "tilemode": {
       "title": "Choose model or layout tab",
@@ -5719,7 +6985,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Model / layout",
+        "Switches between your model and the printable sheet layouts."
+      ]
     },
     "tolerance": {
       "title": "Add geometric tolerances",
@@ -5736,7 +7006,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Adds engineering tolerance symbols.",
+        "Tolerance"
+      ]
     },
     "toolbar": {
       "title": "Customize toolbars",
@@ -5753,7 +7027,10 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Customizes toolbars and menus."
+      ]
     },
     "toolpalettes": {
       "title": "Open tool palettes",
@@ -5770,7 +7047,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Opens ready-made tools and symbols you can drag in.",
+        "Tool palettes"
+      ]
     },
     "torus": {
       "title": "Create a donut-shaped solid",
@@ -5788,7 +7069,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D shape",
+        "Makes a basic 3D solid shape."
+      ]
     },
     "trim": {
       "title": "Trim objects",
@@ -5807,7 +7092,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Cuts off the part of a line that sticks past another line.",
+        "Trim"
+      ]
     },
     "u": {
       "title": "Undo the last operation",
@@ -5824,7 +7113,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Takes back your last action. Press again to go further back.",
+        "Undo"
+      ]
     },
     "ucs": {
       "title": "Set the coordinate system",
@@ -5843,7 +7136,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Drawing plane",
+        "Moves or tilts the flat surface you draw on."
+      ]
     },
     "ucsdetect toggle": {
       "title": "Set dynamic UCS detection",
@@ -5860,7 +7157,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Dynamic UCS",
+        "Lets you draw right on the face of a 3D object."
+      ]
     },
     "ucsman": {
       "title": "Manage UCS definitions",
@@ -5877,7 +7178,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Drawing planes",
+        "Manages saved drawing planes."
+      ]
     },
     "union": {
       "title": "Combine regions",
@@ -5895,7 +7200,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Combine solids",
+        "Combines solid shapes, or cuts one out of another."
+      ]
     },
     "unisolateobjects": {
       "title": "Show hidden objects",
@@ -5911,7 +7220,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings back everything you hid.",
+        "Show all"
+      ]
     },
     "units": {
       "title": "Set drawing units",
@@ -5928,7 +7241,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Sets the units you work in: inches, feet, millimeters.",
+        "Units"
+      ]
     },
     "view": {
       "title": "Save or restore a view",
@@ -5947,7 +7264,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Saved views",
+        "Saves views and jumps back to them."
+      ]
     },
     "viewgo": {
       "title": "Restore a named view",
@@ -5964,7 +7285,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Saved views",
+        "Saves views and jumps back to them."
+      ]
     },
     "viewplay": {
       "title": "Play a view animation",
@@ -5981,7 +7306,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Saved views",
+        "Saves views and jumps back to them."
+      ]
     },
     "visualstyles": {
       "title": "Open Visual Styles Manager",
@@ -5998,7 +7327,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how your model looks: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "vplayer": {
       "title": "Set viewport layer visibility",
@@ -6017,7 +7350,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Hide layers in one view",
+        "Turns layers on or off inside one layout viewport."
+      ]
     },
     "vpoint": {
       "title": "Set a 3D viewing direction",
@@ -6035,7 +7372,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Sets the 3D direction you look from.",
+        "View direction"
+      ]
     },
     "vports": {
       "title": "Create multiple viewports",
@@ -6052,7 +7393,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Switches to (or sets up) the view windows on screen.",
+        "Viewports"
+      ]
     },
     "vscurrent": {
       "title": "Set a viewport visual style",
@@ -6069,7 +7414,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "Changes how things look: wireframe, shaded or realistic.",
+        "Display style"
+      ]
     },
     "wblock": {
       "title": "Save objects as a drawing",
@@ -6088,7 +7437,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Export",
+        "Saves your work in a format other programs can open."
+      ]
     },
     "wedge": {
       "title": "Create a solid wedge",
@@ -6106,7 +7459,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "words": [
+        "3D shape",
+        "Makes a basic 3D solid shape."
+      ]
     },
     "wmfin": {
       "title": "Bring in a WMF picture",
@@ -6123,7 +7480,10 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EAC08DDA-5D62-4A2A-8A84-37F20779941A.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Inserts a Windows Metafile picture into your drawing."
+      ]
     },
     "wmfout": {
       "title": "Save objects as a WMF",
@@ -6142,7 +7502,11 @@
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
       "hand_edited": true,
-      "note": "Ethan checked: exists in AutoCAD LT 2027."
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "words": [
+        "Save as WMF picture",
+        "Saves chosen drawing parts as a Windows Metafile picture."
+      ]
     },
     "workspace": {
       "title": "Switch workspace layout",
@@ -6159,7 +7523,10 @@
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-8B5DFCAD-7CE6-4C57-9CA3-5243E54D5EB1.htm",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "words": [
+        "Changes which toolbars and panels are shown on screen."
+      ]
     },
     "xattach": {
       "title": "Attach a drawing as an xref",
@@ -6177,7 +7544,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings another file or saved symbol into this one.",
+        "Insert"
+      ]
     },
     "xbind": {
       "title": "Bind xref definitions",
@@ -6194,7 +7565,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "xclip": {
       "title": "Crop an xref or block",
@@ -6213,7 +7588,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings in or manages images, PDFs and linked drawings.",
+        "Images & linked files"
+      ]
     },
     "xline": {
       "title": "Create an infinite line",
@@ -6232,7 +7611,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Draws a straight line between two points you click.",
+        "Line"
+      ]
     },
     "xref": {
       "title": "Open external references",
@@ -6249,7 +7632,11 @@
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "words": [
+        "Brings another file or saved symbol into this one.",
+        "Insert"
+      ]
     },
     "zoom": {
       "title": "Change view magnification",
@@ -6268,7 +7655,11 @@
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "words": [
+        "Moves closer to or farther from your work.",
+        "Zoom"
+      ]
     }
   }
 }

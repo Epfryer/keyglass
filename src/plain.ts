@@ -296,6 +296,8 @@ export interface Explained {
   editions?: string; // e.g. "AutoCAD (not LT)"
   /** Written from the menu name only (no official docs). */
   guess?: boolean;
+  /** Extra everyday words for search only (e.g. the rules text "round a corner" behind a docs-based title). */
+  words?: string;
 }
 
 /** One reviewed explanation as stored in packs/explain/<app>.json. */
@@ -311,6 +313,8 @@ export interface ExplainDataEntry {
   source?: string | null;
   issue?: string;
   editions?: string;
+  /** Everyday search words ("round corner"), not shown. */
+  words?: string[];
 }
 
 /** A pack's explanation file: maps canonical command ids to explanations. */
@@ -405,7 +409,8 @@ export function explainFromData(b: Binding, data?: ExplainData | null): Explaine
     const tip = entry.tip?.trim() || undefined;
     const editions = entry.editions?.trim() || undefined;
     const guess = entry.status === "ai-guess";
-    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}), ...(guess ? { guess } : {}) };
+    const words = [base.title, base.plain, ...(entry.words ?? [])].join(" ");
+    return { title, plain, topic, known: true, words, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}), ...(guess ? { guess } : {}) };
   }
   return explain(b);
 }

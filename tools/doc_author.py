@@ -36,7 +36,9 @@ Return strict JSON {{"items":[{{"id","kind","title","plain","steps","tip","topic
 - tip: ONE short "good to know" (<= 25 words) stated in the doc: default value, a gotcha, or a faster way. Empty string if none.
 - topic: one of {TOPICS}.
 - basis: "docs" if the doc covers it, "guess" if the doc is about something else.
-- issue: empty, or a short note for the human reviewer about a real doubt. Do NOT mention AutoCAD vs AutoCAD LT; that is tracked separately.
+- issue: empty, or a short note ONLY when something you wrote might be wrong or the doc contradicts itself. If the doc is thin
+  (just a name and a shortcut), that is NOT an issue: write less (fewer or no steps, no tip) and leave issue empty.
+  Do NOT mention AutoCAD vs AutoCAD LT; that is tracked separately.
 """
 APP_NAMES = {"autocad": "AutoCAD LT", "rhino": "Rhino 8", "photoshop": "Adobe Photoshop"}
 
@@ -126,6 +128,24 @@ def photoshop_doc(cid):
     if not _PS: return None
     words = [w for w in re.split(r"[^a-z0-9%]+", cid.lower()) if len(w) > 2 and w not in ("tool", "tools", "the", "and")]
     if not words: return None
+    # Best source: the per-topic Adobe pages mapped to this entry (tools/fetch_photoshop_pages.py).
+    src_dir = os.path.join(ROOT, "packs", "explain", "sources")
+    pmap_p, pages_p = os.path.join(src_dir, "photoshop-page-map.json"), os.path.join(src_dir, "photoshop-pages.json")
+    if os.path.exists(pmap_p) and os.path.exists(pages_p):
+        slugs = json.load(open(pmap_p, encoding="utf-8")).get(cid, [])
+        pages = json.load(open(pages_p, encoding="utf-8"))
+        from fetch_photoshop_pages import drop_nav
+        got = [(s, drop_nav(pages[s])) for s in slugs if len(pages.get(s, "")) >= 300]
+        if got:
+            trig = ps_trigger(cid)
+            # Only shortcut rows whose Windows keys ARE this shortcut (name matches pull in look-alikes from
+            # other contexts, e.g. "Select all pins" in Puppet Warp for Select All).
+            rows = [l.strip() for l in shortcuts_rows() if trig and norm_keys(l.split("Windows:", 1)[-1].split(";")[0]) == norm_keys(trig)][:6]
+            body = "\n\n".join(f"=== Adobe help: {s} ===\n{t}" for s, t in got)
+            if rows: body = "ADOBE SHORTCUT LIST ROWS WITH THIS SAME SHORTCUT:\n" + "\n".join(rows) + "\n\n" + body
+            if trig: body = f"THIS ITEM: the menu command / tool '{cid}', Windows shortcut {trig} in KeyGlass's Photoshop pack. Explain THIS command.\n\n" + body
+            return {"title": "Adobe Photoshop help: " + ", ".join(s for s, _ in got) + " (archived 2025)",
+                    "url": f"https://helpx.adobe.com/photoshop/using/{got[0][0]}.html", "text": body[:15000]}
     snips = []
     tools, shortcuts = (_PS + ["", ""])[:2]
     for l in tools.splitlines():              # sentences describing the tool
@@ -138,6 +158,29 @@ def photoshop_doc(cid):
 
 
 DOC_SOURCES = {"autocad": autocad_doc, "rhino": rhino_doc, "photoshop": photoshop_doc}
+
+
+_PS_TRIG = None
+
+
+def ps_trigger(cid):
+    """The shortcut KeyGlass's bundled Photoshop pack has for this item ('Ctrl+E'), or None."""
+    global _PS_TRIG
+    if _PS_TRIG is None:
+        p = json.load(open(os.path.join(ROOT, "packs", "photoshop-default.json"), encoding="utf-8"))
+        _PS_TRIG = {b["command"].lower(): b["trigger"] for b in (p["bindings"] if isinstance(p, dict) else p)}
+    return _PS_TRIG.get(cid.lower())
+
+
+def norm_keys(s):
+    s = s.lower().replace("control", "ctrl").replace("command", "ctrl").replace("option", "alt").replace(" ", "")
+    s = re.sub(r"\(.*?\)", "", s)
+    return "+".join(sorted(s.split("+")))
+
+
+def shortcuts_rows():
+    p = os.path.join(ROOT, "packs", "explain", "sources", "photoshop-shortcuts.txt")
+    return open(p, encoding="utf-8").read().splitlines()[1:] if os.path.exists(p) else []
 
 
 def chat(key, model, system, user, timeout=240):
@@ -170,6 +213,7 @@ def atomic_json(path, data):
 MENU_WRITER = f"""You write the explanations in KeyGlass, a shortcut guide for complete beginners ("For Dummies", but modern and calm).
 You get menu items that KeyGlass read from a Windows program's own menus: the menu path and its shortcut. There is no
 documentation, so explain only what a menu item with that name does in that kind of program, in the plainest words.
+Every item really exists in this program and does what its name says (it was read from the program's own menus), so never say the program can't do it. 
 If the name is ambiguous or program-specific, keep it general and set "unsure": true. Never invent extra shortcuts or options.
 Return strict JSON {{"items":[{{"id","title","plain","topic","unsure"}}]}}:
 - title: <= 40 chars, verb-first ("Save your file"). plain: ONE sentence <= 20 words. topic: one of {TOPICS}.
@@ -298,7 +342,9 @@ def main(argv=None):
         basis = o.get("basis") if o.get("basis") in ("docs", "guess") else "docs"
         status = "ai-checked" if basis == "docs" and not issue else "ai-unreviewed"
         counts[status] += 1
-        E["entries"][k] = {"title": title[:60], "plain": plain, "topic": o.get("topic") if o.get("topic") in TOPICS else "Other",
+        prev = E["entries"].get(k, {})  # keep the old everyday wording as search words ("round a corner")
+        words = sorted({w for w in prev.get("words", []) + [prev.get("title"), prev.get("plain")] if w and w not in (title, plain)})
+        E["entries"][k] = {"title": title[:60], "plain": plain, **({"words": words} if words else {}), "topic": o.get("topic") if o.get("topic") in TOPICS else "Other",
                            "steps": [str(s).strip() for s in (o.get("steps") or []) if str(s).strip()][:4],
                            "tip": str(o.get("tip") or "").strip(), "kind": o.get("kind") or "command", "basis": basis,
                            "source": docs[k]["url"], "issue": issue, "status": status, "writer": a.writer,

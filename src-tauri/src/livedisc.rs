@@ -21,13 +21,15 @@ pub fn maybe_start(app: &AppHandle, key: &str, hwnd: isize) {
         }
         let report = discovery::scan_cached(hwnd, &exe);
         let facts = chord::facts_from_found(&report.found);
+        crate::debug(&format!("livedisc {key}: found={} facts={} err={:?}", report.found.len(), facts.len(), report.error));
         if facts.is_empty() {
             if report.error.is_some() {
                 STARTED.lock().unwrap().remove(&key); // try again the next time it is shown
             }
             return;
         }
-        app.state::<AppState>().library.lock().unwrap().set_discovered(&key, facts);
+        app.state::<AppState>().library.lock().unwrap().set_discovered(&key, facts.clone());
+        crate::autoexplain::maybe_start(&app, &key, facts);
         crate::refresh_usage(&app);
         let _ = app.emit_to(overlay::LABEL, "bindings-changed", serde_json::json!({ "app": key }));
     });

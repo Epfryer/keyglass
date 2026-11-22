@@ -15,7 +15,7 @@ import { defaultPos, makeDraggable } from "./widgets/drag";
 import { Backdrop } from "./backdrop";
 import type { ExplainData } from "./plain";
 import { moreLines } from "./plain";
-import { explainFor } from "./explainfiles";
+import { explainFor, mergeExplain } from "./explainfiles";
 import { layerOf, parseTrigger } from "./keys";
 import { toRows, type Row } from "./browse";
 
@@ -64,8 +64,12 @@ let layer: Layer = "Ctrl";
 let gold = new Set<string>();
 let progress: { today: string[]; gold: string[]; queue: string[]; streakWeeks: number } = { today: [], gold: [], queue: [], streakWeeks: 0 };
 
-function explainData(app: string | null): ExplainData | null {
-  return explainFor(app);
+/** This app's explanations: the bundled pack, plus KeyGlass's own "best guess" file for apps without one. */
+let explain: ExplainData | null = null;
+async function loadExplain(app: string | null): Promise<ExplainData | null> {
+  if (!app) return null;
+  const guessed = await invoke<ExplainData | null>("get_user_explain", { app }).catch(() => null);
+  return mergeExplain(explainFor(app), guessed);
 }
 
 function pickLayer(app: string): Layer {
@@ -140,7 +144,8 @@ async function loadApp(app: string | null, name?: string | null): Promise<void> 
   bindings = app ? await invoke<Binding[]>("get_bindings", { app }) : [];
   counts = layerCounts(bindings);
   layer = app ? pickLayer(app) : "none";
-  palette.setBindings(bindings, explainData(app));
+  explain = await loadExplain(app);
+  palette.setBindings(bindings, explain);
   title.textContent = app ? appTitle(app, activeName) : "No supported app here";
   render();
 }
@@ -259,7 +264,7 @@ function widgetFrame(id: string, name: string): { frame: HTMLElement; body: HTML
 }
 const widgetHost = new WidgetHost({
   activeApp: async () => activeApp ? { key: activeApp, name: appName(activeApp, activeName ?? null) } : null,
-  shortcuts: async () => toRows(bindings, explainData(activeApp ?? null)).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
+  shortcuts: async () => toRows(bindings, explain).map((r) => ({ keys: r.b.trigger, title: r.ex.title, plain: r.ex.plain })),
   progress: async () => progress,
   showTip: (text) => { detail.textContent = text; },
 }, (_id, permission) => ["active-app", "read-shortcuts", "read-progress", "show-tip"].includes(permission));
@@ -315,6 +320,10 @@ void me.listen<{ app: string | null; name?: string | null; hwnd: number }>("targ
 }));
 void me.listen<OverlayState>("overlay-show", (e) => enqueue(() => apply(e.payload)));
 void me.listen<{ app: string }>("bindings-changed", (e) => enqueue(async () => {
+  if (e.payload.app === activeApp) await loadApp(activeApp, activeName);
+}));
+// KeyGlass finished writing "best guess" explanations for this app in the background.
+void me.listen<{ app: string }>("explain-changed", (e) => enqueue(async () => {
   if (e.payload.app === activeApp) await loadApp(activeApp, activeName);
 }));
 void me.listen<{ app: string }>("progress-changed", (e) => enqueue(async () => {

@@ -15,3 +15,10 @@ const byName = new Map(Object.entries(files).map(([path, data]) => [path.split("
 export function explainFor(app: string | null | undefined): ExplainData | null {
   return app ? (byName.get(explainFileName(app)) ?? null) : null;
 }
+
+/** Bundled (doc-checked) entries win; the app's own "best guess" file only fills the gaps. */
+export function mergeExplain(bundled: ExplainData | null, guessed: ExplainData | null | undefined): ExplainData | null {
+  if (!guessed?.entries) return bundled;
+  if (!bundled) return guessed;
+  return { ...bundled, entries: { ...guessed.entries, ...bundled.entries } };
+}

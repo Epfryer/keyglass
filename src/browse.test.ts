@@ -122,3 +122,13 @@ describe("browse", () => {
     expect(browse(rows, { how: "all", topic: "all", query: "qqqzzz" })).toEqual([]);
   });
 });
+
+describe("everyday search over docs-based explanations", () => {
+  it("still finds Fillet for 'round corner' with the Rhino docs pack", async () => {
+    const data = (await import("../packs/explain/rhino.json")).default as never;
+    const rows = toRows([...pack(rhino), al("F", "_Fillet")], data);
+    const hits = browse(rows, { how: "all", topic: "all", query: "round corner" });
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits.slice(0, 5).map((r) => r.b.command.toLowerCase().replace(/^_/, ""))).toContain("fillet");
+  });
+});

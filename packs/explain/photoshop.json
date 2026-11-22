@@ -4,88 +4,128 @@
   "generated": "rules",
   "entries": {
     "100% zoom": {
-      "title": "View at 100%",
-      "plain": "View an image at 100% magnification to see its actual size.",
+      "title": "View pixels at 100%",
+      "plain": "Show the image at its most accurate view, with each image pixel displayed by one monitor pixel.",
+      "words": [
+        "100%",
+        "Show an image at 100% magnification when you want to view it at that scale.",
+        "Shows the image at its true size, pixel for pixel.",
+        "View an image at 100% magnification to see its actual size.",
+        "View at 100%"
+      ],
       "topic": "Looking around",
       "steps": [
-        "Double-click the Zoom tool.",
-        "Or press Ctrl+1 on Windows, or Command+1 on macOS."
+        "Choose View > 100%.",
+        "View the image at 100% magnification."
       ],
-      "tip": "In Vanishing Point, double-click the Zoom tool to zoom to the center at 100%.",
+      "tip": "The 100% view shows an image as it will appear in a web browser at the current monitor resolution.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "brush tools": {
-      "title": "Use brush tools",
-      "plain": "Paint, repair imperfections, blend colors, or reproduce pixels and selected history states with different brush tools.",
+      "title": "Paint with brush tools",
+      "plain": "Paint with the foreground color using soft brush strokes or hard-edged pencil lines.",
+      "words": [
+        "Brush",
+        "Paint, repair imperfections, blend colors, or reproduce pixels and selected history states with different brush tools.",
+        "Paints with a soft or hard brush.",
+        "Use Photoshop’s brush-based tools to paint, erase, retouch, or work with color.",
+        "Use brush tools"
+      ],
       "topic": "Painting & touch-up",
       "steps": [
-        "Press B to access the Brush, Pencil, Color Replacement, or Mixer Brush tool.",
-        "Press J to access the Spot Healing Brush or Healing Brush tool.",
-        "Press Y to access the History Brush or Art History Brush tool."
+        "Choose a foreground color.",
+        "Select the Brush tool or Pencil tool.",
+        "Choose a brush from the Brushes panel.",
+        "Set options, then click and drag in the image to paint."
       ],
-      "tip": "Hold ~ to toggle between painting and erasing with the same brush.",
+      "tip": "Pressing 1 sets tool opacity to 10%; pressing 0 sets it to 100%.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "This entry combines several brush tools and shortcuts.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/painting-tools.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "clone stamp tools": {
-      "title": "Copy with stamp tools",
-      "plain": "Paint with pixels from another image area or a selected pattern to copy image content.",
+      "title": "Clone pixels or paint patterns",
+      "plain": "Copy pixels from one image area to another or paint an image with a repeating pattern.",
+      "words": [
+        "Clone",
+        "Copies pixels from one spot and paints them onto another.",
+        "Copy pixels from one image area to another for retouching.",
+        "Copy pixels with Clone Stamp",
+        "Copy with stamp tools",
+        "Paint with pixels from another image area or a selected pattern to copy image content."
+      ],
       "topic": "Painting & touch-up",
       "steps": [
-        "Press S to access the Clone Stamp or Pattern Stamp tool.",
-        "Use the Clone Stamp tool to paint with a sample of an image."
+        "Select the Clone Stamp tool, or select the Pattern Stamp tool.",
+        "For Clone Stamp, Alt-click the image to set a source point.",
+        "For Pattern Stamp, select a pattern from the Pattern menu.",
+        "Drag over the target area to apply cloned pixels or paint the pattern."
       ],
-      "tip": "Press S to access both stamp tools.",
+      "tip": "The Clone Stamp tool does not work on adjustment layers.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "This entry combines the Clone Stamp and Pattern Stamp tools.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/retouching-repairing-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "crop tools": {
       "title": "Trim an image",
-      "plain": "Trim an image with the Crop tool.",
+      "plain": "Remove unwanted areas by framing and applying a crop around the part of the image you want to keep.",
+      "words": [
+        "Crop",
+        "Crop a photo",
+        "Cuts away the edges you don't want.",
+        "Trim an image with the Crop tool.",
+        "Trim unwanted areas from a photo to improve its composition."
+      ],
       "topic": "Changing shapes",
       "steps": [
-        "Press C to access the Crop, Perspective Crop, Slice, or Slice Select tool.",
-        "Use the Crop tool to trim images.",
-        "Press Enter on Windows or Return on macOS to accept cropping.",
-        "Press Esc to exit cropping."
+        "Select the Crop tool to display adjustable crop borders.",
+        "Drag a corner or edge handle, or drag across the image to draw a new crop box.",
+        "Press Enter or select Done."
       ],
-      "tip": "Press / to toggle the crop shield off and on.",
+      "tip": "Hover outside a corner to rotate the crop box when the curved arrow appears.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "This entry combines several tools and crop-related shortcuts.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/crop-straighten-photos.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "curves": {
-      "title": "Adjust tone with Curves",
-      "plain": "Adjust the tonality of your composite to change its color and brightness.",
+      "title": "Adjust image tones with Curves",
+      "plain": "Adjust image color and tones by mapping original input values to new output values.",
+      "words": [
+        "Adjust the tonality of your composite to change its color and brightness.",
+        "Adjust tone with Curves",
+        "Curves",
+        "Fine-tunes brightness and contrast by bending a line.",
+        "Open Curves",
+        "Open the Curves dialog box for a Curves adjustment.",
+        "Open the Curves dialog box to adjust an image’s tonal appearance."
+      ],
       "topic": "Color & light",
       "steps": [
-        "Open the Curves dialog box.",
-        "Select points with Shift-click.",
-        "Move a selected point with the arrow keys.",
-        "Delete a selected point with Delete."
+        "Choose a color channel if needed.",
+        "Click the curve and drag a control point to adjust a tonal area.",
+        "Drag up or down to lighten or darken; drag left or right to change contrast.",
+        "Use a preset, sliders, eyedroppers, or up to 14 control points to refine the adjustment."
       ],
-      "tip": "Control-click or Command-click the image to set a point on the composite curve.",
+      "tip": "Remove a control point by dragging it off the graph or pressing Delete.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "Checker: Plain text says Curves changes color; source only says it adjusts tonality of the composite.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/curves-adjustment.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "cycle screen modes": {
@@ -97,130 +137,201 @@
     },
     "decrease brush size": {
       "title": "Decrease brush size",
-      "plain": "Make the brush smaller for more precise painting or editing.",
-      "topic": "Painting & touch-up",
-      "steps": [
-        "Press [.",
-        "The brush size decreases."
+      "plain": "Make the selected brush tip smaller for more precise painting or editing.",
+      "words": [
+        "Brush −",
+        "Decrease the brush size for a smaller brush.",
+        "Make the brush smaller for more precise painting or editing.",
+        "Make the brush smaller for painting or touch-up work.",
+        "Makes the brush smaller."
       ],
-      "tip": "In Camera Raw, use [ or ] to decrease or increase brush size.",
+      "topic": "Painting & touch-up",
+      "steps": [],
+      "tip": "",
       "kind": "command",
-      "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "Checker: Plain text's rationale 'for more precise painting or editing' is not stated in the source.",
+      "basis": "guess",
+      "source": "https://helpx.adobe.com/photoshop/using/painting-tools.html",
+      "issue": "",
       "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "default colors": {
-      "title": "Set default colors",
-      "plain": "Set the default foreground and background colors for Photoshop tools.",
+      "title": "Restore default colors",
+      "plain": "Restore the default foreground and background colors for painting, filling, gradients, and erasing.",
+      "words": [
+        "Default colors",
+        "Resets your two paint colors to black and white.",
+        "Restore the default foreground and background colors.",
+        "Set default colors",
+        "Set the default foreground and background colors for Photoshop tools.",
+        "Set the foreground and background colors to their default colors."
+      ],
       "topic": "Color & light",
       "steps": [
-        "Press D.",
-        "The default foreground and background colors are set."
+        "Set the foreground color to black.",
+        "Set the background color to white.",
+        "In an alpha channel, use white as the foreground and black as the background."
       ],
-      "tip": "",
+      "tip": "Click the Default Colors icon in the toolbox to restore them.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/choosing-colors.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "deselect": {
-      "title": "Deselect selections",
-      "plain": "Remove the current selection so selected areas are no longer active.",
-      "topic": "Picking things",
-      "steps": [
-        "Press Control+D on Windows or Command+D on macOS.",
-        "The selection is deselected."
+      "title": "Deselect the selection",
+      "plain": "Remove the current selection.",
+      "words": [
+        "Deselect",
+        "Deselect a selection",
+        "Deselect everything",
+        "Deselect selections",
+        "Deselect the current selection when you no longer need it.",
+        "Lets go of everything you've picked.",
+        "Remove the current selection so no image area remains selected.",
+        "Remove the current selection so selected areas are no longer active."
       ],
-      "tip": "The same shortcut can deselect pins, Vanishing Point selections, or a Curves point in their respective tools.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "guess",
+      "source": "https://helpx.adobe.com/photoshop/using/adjusting-pixel-selections.html",
+      "issue": "",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "dodge / burn / sponge": {
+      "title": "Lighten, darken, or recolor",
+      "plain": "Choose Dodge, Burn, or Sponge to change image brightness or color saturation by painting over an area.",
+      "words": [
+        "Adjust image areas",
+        "Adjust image areas with the Dodge, Burn, or Sponge tool.",
+        "Adjust image exposure",
+        "Brightens areas as you paint over them.",
+        "Dodge",
+        "Use Dodge and Burn to adjust exposure in image areas.",
+        "Use Dodge, Burn, or Sponge to change image areas."
+      ],
+      "topic": "Painting & touch-up",
+      "steps": [
+        "Choose Dodge, Burn, or Sponge.",
+        "Set the brush options.",
+        "For Dodge or Burn, choose Midtones, Shadows, or Highlights and set Exposure.",
+        "For Sponge, choose Saturate or Desaturate and set Flow, then drag over the image."
+      ],
+      "tip": "Applying Dodge or Burn to the background layer permanently changes the image information.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/dodge-burn-image-areas.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
-    "dodge / burn / sponge": {
-      "title": "Adjust image exposure",
-      "plain": "Use Dodge and Burn to adjust exposure in image areas.",
-      "topic": "Painting & touch-up",
-      "steps": [
-        "Press O to use the Dodge, Burn, or Sponge tool."
-      ],
-      "tip": "Use Shift+Alt+S/M/H on Windows, or Shift+Option+S/M/H on macOS, for shadows, midtones, or highlights.",
-      "kind": "command",
-      "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation gives no further Sponge tool behavior.",
-      "status": "ai-unreviewed",
-      "writer": "openai/gpt-5.6-luna"
-    },
     "eraser tools": {
       "title": "Erase image areas",
-      "plain": "Erase pixels, restore a previously saved state, or make areas transparent.",
+      "plain": "Choose an eraser mode to remove pixels or restore part of the image to an earlier state.",
+      "words": [
+        "Erase image pixels with adjustable edge, opacity, and flow controls.",
+        "Erase pixels, restore a previously saved state, or make areas transparent.",
+        "Eraser",
+        "Rubs things out, like a pencil eraser."
+      ],
       "topic": "Painting & touch-up",
       "steps": [
-        "Press E to use the Eraser, Background Eraser, or Magic Eraser tool.",
-        "Drag with Background Eraser to erase areas to transparency.",
-        "Click a solid-colored area with Magic Eraser to erase it to transparency."
+        "Choose Brush, Pencil, or Block from the Options bar.",
+        "In Brush or Pencil mode, adjust Size, Hardness, Opacity, and Flow.",
+        "Drag over the area to erase.",
+        "To restore earlier image content, choose Erase to History, then drag."
       ],
-      "tip": "In optional plug-ins, Alt/Option toggles between Edge Highlighter and Eraser.",
+      "tip": "Hold Alt while dragging on Windows to temporarily use Erase to History.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/erasing-parts-image.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "eyedropper tools": {
-      "title": "Sample an image color",
-      "plain": "Sample colors in an image to adjust color and tone.",
+      "title": "Sample a color",
+      "plain": "Sample a color from the image or screen to set a new foreground or background color.",
+      "words": [
+        "Choose a color",
+        "Choose colors in Photoshop, including a foreground color from an image.",
+        "Eyedropper",
+        "Picks up a color from your image so you can paint with it.",
+        "Sample an image color",
+        "Sample colors in an image to adjust color and tone.",
+        "Use the Eyedropper tool to choose a color from an image."
+      ],
       "topic": "Color & light",
       "steps": [
-        "Press I to use the listed Eyedropper, Color Sampler, Ruler, or Note tools.",
-        "Hold Alt/Option with a painting or shape tool to select a foreground color from the image.",
-        "With Eyedropper selected, Alt/Option-click to select the background color.",
-        "Hold Shift with Eyedropper to use the Color Sampler tool."
+        "Choose a sample size and choose All Layers or Current Layer.",
+        "Click the image to set the foreground color.",
+        "Alt-click the image on Windows to set the background color.",
+        "Drag while holding the mouse button to preview colors, then release to choose one."
       ],
-      "tip": "With the Paths option selected, Alt/Option does not select a foreground color from the image.",
+      "tip": "The default foreground color is black, and the default background color is white.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/choosing-colors.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "fit on screen": {
-      "title": "Fit the view or layer",
-      "plain": "Fit a layer to the screen, or switch the view to Fit Screen or 100%.",
+      "title": "Fit the image on screen",
+      "plain": "Fit the image to the available screen space by adjusting its zoom level and window size.",
+      "words": [
+        "Fit",
+        "Fit a layer to the screen, or switch the view to Fit Screen or 100%.",
+        "Fit an image on screen",
+        "Fit an image on screen so you can view it.",
+        "Fit the image on screen so you can view it within the available screen area.",
+        "Fit the view or layer",
+        "Fits the whole picture on your screen."
+      ],
       "topic": "Looking around",
       "steps": [
-        "Alt-click a layer on Windows, or Option-click a layer on macOS, to fit layer(s) to screen.",
-        "On macOS, press Command+0 for Fit Screen.",
-        "On macOS, press Command+1 for 100%."
+        "Choose View > Fit On Screen.",
+        "Alternatively, double-click the Hand tool or click Fit On Screen in a zoom tool's Options bar."
       ],
-      "tip": "The documentation lists the Fit Screen and 100% shortcuts only for macOS.",
+      "tip": "",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "No Windows shortcut is provided for Fit Screen or 100%.; Checker: Source lists Command+0 and Command+1 together without assigning Fit Screen to 0 and 100% to 1.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "free transform": {
-      "title": "Transform freely",
-      "plain": "Open Free Transform using its keyboard shortcut.",
+      "title": "Transform an item freely",
+      "plain": "Resize, rotate, skew, distort, apply perspective, or warp an item in one continuous operation.",
+      "words": [
+        "Open Free Transform using its keyboard shortcut.",
+        "Resize, turn or skew what you picked by dragging its handles.",
+        "Transform",
+        "Transform an image or shape",
+        "Transform freely",
+        "Transform images and shapes",
+        "Transform images, shapes, and paths to change their size or shape.",
+        "Transform images, shapes, or paths when you want to change them."
+      ],
       "topic": "Changing shapes",
-      "steps": [],
-      "tip": "Press Control+T on Windows or Command+T on macOS.",
+      "steps": [
+        "Select what you want to transform.",
+        "Choose Edit > Free Transform.",
+        "Adjust the item with handles or the options bar.",
+        "Press Enter to commit, or press Esc to cancel."
+      ],
+      "tip": "Bitmap images become slightly less sharp each time you commit a transformation.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The supplied text gives only the shortcut, not what Free Transform changes.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/free-transformations-images-shapes-paths.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "gradient / paint bucket": {
@@ -231,361 +342,607 @@
       "status": "rules"
     },
     "group layers": {
-      "title": "Group layers",
-      "plain": "Group layers so you can manage them as a group.",
+      "title": "Group selected layers",
+      "plain": "Put selected layers into a group to organize your project and keep the Layers panel uncluttered.",
+      "words": [
+        "Bundles things together so they move as one.",
+        "Group",
+        "Group layers",
+        "Group layers so you can manage them as a group.",
+        "Group layers so you can organize them together in the Layers panel."
+      ],
       "topic": "Layers & groups",
-      "steps": [],
-      "tip": "Use Control+G or Command+G to group; use Control+Shift+G or Command+Shift+G to ungroup.",
+      "steps": [
+        "Select multiple layers in the Layers panel.",
+        "Choose Layer > Group Layers.",
+        "To separate them later, choose Layer > Ungroup Layers."
+      ],
+      "tip": "You can add layers by dragging them to the group folder.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/selecting-grouping-linking-layers.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "hand tool": {
-      "title": "Move an image",
-      "plain": "Move an image within its window while viewing it.",
+      "title": "Pan across an image",
+      "plain": "Move the visible area of an image so you can view another part without changing the image.",
+      "words": [
+        "Hand",
+        "Move an image",
+        "Move an image within its window while viewing it.",
+        "Pan an image",
+        "Pan around an image",
+        "Slides your view around without changing anything.",
+        "Use the Hand tool to scroll an image or move around its view.",
+        "Use the Hand tool to scroll or move around an image without changing its content."
+      ],
       "topic": "Looking around",
       "steps": [
-        "Move the image within its window.",
-        "Hold Spacebar to switch to the Hand tool when not editing text."
+        "Select the Hand tool.",
+        "Drag across the image to view another area.",
+        "Hold the spacebar while dragging to use it temporarily with another tool."
       ],
-      "tip": "Press H to select the Hand tool, or double-click it to fit the image in the window.",
+      "tip": "You can also use the window scroll bars to view another area.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "healing brush tools": {
-      "title": "Repair imperfections",
-      "plain": "Use healing tools to remove blemishes or repair image imperfections.",
+      "title": "Use healing brush tools",
+      "plain": "The provided documentation explains the Clone Stamp tool, not the healing brush tools.",
+      "words": [
+        "Choose healing tools",
+        "Copy pixels from one image area to another for retouching.",
+        "Healing",
+        "Paints with a soft or hard brush.",
+        "Repair imperfections",
+        "Retouch with the Clone Stamp",
+        "Use J to choose the listed healing and retouching tools.",
+        "Use healing tools to remove blemishes or repair image imperfections."
+      ],
       "topic": "Painting & touch-up",
       "steps": [],
-      "tip": "Press J to select the Spot Healing Brush, Healing Brush, Patch, or Red Eye tool.",
+      "tip": "",
       "kind": "command",
-      "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The supplied shortcut groups several tools, so it does not identify one specific tool.",
+      "basis": "guess",
+      "source": "https://helpx.adobe.com/photoshop/using/retouching-repairing-images.html",
+      "issue": "The provided documentation covers Clone Stamp instead.",
       "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "history brush tools": {
-      "title": "Paint with history brushes",
-      "plain": "Paint a copy of a selected state or snapshot into the current image window, using regular or stylized strokes.",
+      "title": "Paint from history",
+      "plain": "Paint from a chosen history state, either recreating it or using it for stylized strokes.",
+      "words": [
+        "Choose a history brush tool",
+        "Choose history tools",
+        "History brush",
+        "Paint a copy of a selected state or snapshot into the current image window, using regular or stylized strokes.",
+        "Paint with history brushes",
+        "Paints back an earlier version of the image.",
+        "Switches to the History Brush or Art History Brush tool.",
+        "Use Y to choose the History Brush or Art History Brush tool."
+      ],
       "topic": "Painting & touch-up",
       "steps": [
-        "Choose the History Brush or Art History Brush tool.",
-        "Paint in the current image window."
+        "In the History panel, click the left column of a state or snapshot to use as the source.",
+        "Select the Art History Brush tool.",
+        "Choose a brush, blending mode, style, area, and tolerance.",
+        "Click and drag in the image to paint."
       ],
-      "tip": "Press Y to select the History Brush or Art History Brush tool.",
+      "tip": "The History Brush recreates source data; the Art History Brush adds chosen colors and artistic styles.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/undo-history.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "hue/saturation": {
-      "title": "Adjust hue and saturation",
-      "plain": "Adjust hue and saturation in an image.",
+      "title": "Adjust color and brightness",
+      "plain": "Adjust hue, saturation, and lightness to enhance or completely transform image colors.",
+      "words": [
+        "Adjust hue and saturation",
+        "Adjust hue and saturation in an image.",
+        "Changes color tones, color intensity, and brightness to enhance or transform image colors.",
+        "Changes the colors and how strong they are.",
+        "Hue/Sat"
+      ],
       "topic": "Color & light",
-      "steps": [],
-      "tip": "",
+      "steps": [
+        "Open the image and select the layer to adjust.",
+        "Choose Layer > New Adjustment Layer > Hue/Saturation.",
+        "Set the new layer options, then adjust Hue, Saturation, and Lightness in Properties.",
+        "Select Colorize to apply one uniform color across the image, if needed."
+      ],
+      "tip": "Select Reset to adjustment defaults in the Properties panel to undo a Hue/Saturation adjustment.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation provides no steps or explanation beyond the command name.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/adjusting-hue-saturation.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "increase brush size": {
       "title": "Increase brush size",
-      "plain": "Increase the brush size for painting.",
+      "plain": "Increase a brush’s size so its strokes cover a larger area.",
+      "words": [
+        "Brush +",
+        "Increase the brush size for painting.",
+        "Increases the brush size for painting.",
+        "Makes the brush bigger."
+      ],
       "topic": "Painting & touch-up",
       "steps": [],
-      "tip": "Press ] to increase brush size.",
+      "tip": "",
       "kind": "command",
-      "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation lists this shortcut in several contexts but gives no general command steps.",
+      "basis": "guess",
+      "source": "https://helpx.adobe.com/photoshop/using/painting-tools.html",
+      "issue": "The supplied documentation discusses changing brush size but does not document this command.",
       "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "inverse selection": {
       "title": "Invert a selection",
-      "plain": "Apply Inverse Selection to the current selection.",
+      "plain": "This command is not described in the supplied documentation.",
+      "words": [
+        "Apply Inverse Selection to the current selection.",
+        "Inverse sel",
+        "Invert the selection",
+        "Runs the Inverse Selection command.",
+        "Swaps what's picked with what isn't.",
+        "Use Inverse Selection",
+        "Use the Inverse Selection command with Shift+F7."
+      ],
       "topic": "Picking things",
       "steps": [],
-      "tip": "Press Shift+F7 to use Inverse Selection.",
+      "tip": "",
       "kind": "command",
-      "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation provides only the command name and shortcut.",
+      "basis": "guess",
+      "source": "https://helpx.adobe.com/photoshop/using/adjusting-pixel-selections.html",
+      "issue": "The supplied document covers moving selections, not inverting them.",
       "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "invert": {
-      "title": "Invert a layer mask",
-      "plain": "Invert a layer mask when using Select and Mask.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "tip": "In Select and Mask, use Control+I on Windows or Command+I on macOS.",
+      "title": "Invert image colors",
+      "plain": "Invert an image’s colors to create an opposite-color effect or help make an edge mask.",
+      "words": [
+        "Flips every color to its opposite, like a photo negative.",
+        "Invert",
+        "Invert a layer mask",
+        "Invert a layer mask when using Select and Mask.",
+        "Invert a layer mask, brush mask, or selection.",
+        "Invert a mask or selection",
+        "Use the invert operation on a layer mask, brush mask, or selection."
+      ],
+      "topic": "Color & light",
+      "steps": [
+        "Choose Image > Adjustments > Invert, or add an Invert adjustment from the Adjustments panel.",
+        "Photoshop changes each pixel value to its inverse on the 256-step color scale."
+      ],
+      "tip": "The direct Image > Adjustments method changes the image layer and discards image information.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The source lists three different Invert shortcuts and uses.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/applying-special-color-effects-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "lasso tools": {
       "title": "Select with lasso tools",
-      "plain": "Make freehand, straight-line, or edge-following selections as you drag.",
+      "plain": "Select an area by drawing a freehand, straight-edged, or edge-snapping border around it.",
+      "words": [
+        "Choose a lasso tool",
+        "Choose a lasso tool to work with selections.",
+        "Lasso",
+        "Make freehand, straight-line, or edge-following selections as you drag.",
+        "Picks an area by drawing around it freehand."
+      ],
       "topic": "Picking things",
       "steps": [
-        "Drag to make a freehand selection.",
-        "Use connecting straight lines for a polygonal selection.",
-        "Drag to make a selection that snaps to image edges."
+        "Select the Lasso, Polygonal Lasso, or Magnetic Lasso tool.",
+        "Set selection options and, if needed, feathering or anti-aliasing in the options bar.",
+        "Draw the selection border around the area.",
+        "Close the border using the method for the selected lasso tool."
       ],
-      "tip": "Press L to use the Lasso, Polygonal Lasso, or Magnetic Lasso tool.",
+      "tip": "The Magnetic Lasso tool is especially useful for complex edges against high-contrast backgrounds.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/selecting-lasso-tools.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "layer via copy": {
-      "title": "Create a layer by copying",
-      "plain": "Create a new layer via copying or cutting.",
+      "title": "Copy selection to a layer",
+      "plain": "Copy a selection into a new layer so you can edit that copy separately.",
+      "words": [
+        "Create a layer by copying",
+        "Create a layer via copy",
+        "Create a new layer via copy.",
+        "Create a new layer via copying or cutting.",
+        "Dup layer",
+        "Makes a copy of the current layer."
+      ],
       "topic": "Layers & groups",
-      "steps": [],
-      "tip": "Use Control+J or Command+J for a new layer via copy.",
+      "steps": [
+        "Make a selection.",
+        "Choose Layer > New > Layer Via Copy.",
+        "Photoshop creates a new layer containing the copied selection."
+      ],
+      "tip": "Smart Objects and shape layers must be rasterized before this command can be used.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The source includes both New layer via copy and New layer via cut.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/create-layers-groups.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "levels": {
-      "title": "Adjust tone with Levels",
-      "plain": "Adjust color and tone with Levels and Curves eyedroppers.",
+      "title": "Adjust image levels",
+      "plain": "Adjust shadows, midtones, highlights, and color balance to correct an image’s tonal range.",
+      "words": [
+        "Adjust color and tone with Levels and Curves eyedroppers.",
+        "Adjust tone with Levels",
+        "Adjusts brightness and contrast using the darkest and lightest points.",
+        "Correct an image’s tonal range and color balance by adjusting shadows, midtones, and highlights.",
+        "Levels",
+        "Open Levels adjustment",
+        "Open the Levels adjustment."
+      ],
       "topic": "Color & light",
       "steps": [
-        "Use the Levels or Curves eyedroppers."
+        "Open Levels from the Adjustments panel, or choose Layer > New Adjustment Layer > Levels.",
+        "Optionally choose a color channel.",
+        "Drag the black and white Input Levels sliders to adjust shadows and highlights.",
+        "Move the middle Input slider to adjust midtones and gamma."
       ],
-      "tip": "",
+      "tip": "The default Output Levels are 0 for black and 255 for white.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The source provides only a tools-page heading, not detailed steps.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/levels-adjustment.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "marquee tools": {
-      "title": "Make a marquee selection",
-      "plain": "Make rectangular, elliptical, horizontal, or vertical selections with marquee tools.",
+      "title": "Select with a marquee",
+      "plain": "Select rectangular, elliptical, one-pixel row, or one-pixel column areas for editing.",
+      "words": [
+        "Make a marquee selection",
+        "Make rectangular, elliptical, horizontal, or vertical selections with marquee tools.",
+        "Marquee",
+        "Picks a rectangle or oval area of the image.",
+        "Select a rectangular, elliptical, single-row, or single-column area of an image.",
+        "Select an area using the Rectangular Marquee or Elliptical Marquee tool.",
+        "Select with marquee tools"
+      ],
       "topic": "Picking things",
       "steps": [
-        "Choose a marquee tool.",
-        "Drag to make the selection.",
-        "Hold Shift while dragging to constrain the shape, when no other selections are active.",
-        "Hold Alt/Option while dragging to draw from the center."
+        "Choose Rectangular, Elliptical, Single Row, or Single Column Marquee.",
+        "Choose a selection option, feathering, and—if needed—a style in the options bar.",
+        "Drag over the area to select, or click and drag for a single row or column.",
+        "Hold Shift while dragging to make a square or circle."
       ],
-      "tip": "Press M to switch to the Rectangular or Elliptical Marquee tool.",
+      "tip": "Hold Alt (Windows) or Option (macOS) after dragging begins to draw from the selection’s center.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/selecting-marquee-tools.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "merge down": {
-      "title": "Copy a layer downward",
-      "plain": "Copy the current layer to the layer below it.",
+      "title": "Merge a layer downward",
+      "plain": "Combine two adjacent visible layers to reduce your image file size after finalizing their content.",
+      "words": [
+        "Combines this layer with the one below it.",
+        "Copy a layer below",
+        "Copy a layer downward",
+        "Copy the current layer to the layer below it.",
+        "Copy the current layer to the layer below.",
+        "Merge a layer down",
+        "Merge down",
+        "Use the Layers panel menu to merge the current layer down."
+      ],
       "topic": "Layers & groups",
       "steps": [
-        "Open the Layers panel pop-up menu.",
-        "Choose Merge Down while holding Alt on Windows or Option on macOS."
+        "Select the top layer in the Layers panel.",
+        "Choose Layer > Merge Down, or choose Merge Down from the Layers panel menu.",
+        "Make sure the bottom layer is a pixel layer."
       ],
-      "tip": "The command is in the Layers panel pop-up menu.",
+      "tip": "After saving the merged document, you cannot return to the unmerged layers.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The source describes this as copying the current layer to the layer below, although the command is named Merge Down.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/layers.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "move tool": {
-      "title": "Move a selection or layer",
-      "plain": "Move a selection or layer to reposition it.",
+      "title": "Move layer content",
+      "plain": "Move selected layer content in the document, or copy it while dragging with a modifier key.",
+      "words": [
+        "Move",
+        "Move a selection or layer",
+        "Move a selection or layer to reposition it.",
+        "Move selected content",
+        "Move selected image content, or copy it while dragging with the Move tool.",
+        "Picks things up and puts them somewhere else."
+      ],
       "topic": "Moving & arranging",
       "steps": [
-        "Choose the Move tool.",
-        "Select a selection or layer.",
-        "Move the selection or layer."
+        "Select the layers containing the objects you want to move.",
+        "Select the Move tool.",
+        "Drag an object on a selected layer in the document window.",
+        "Press an arrow key to move it 1 pixel, or hold Shift and press an arrow key to move it 10 pixels."
       ],
-      "tip": "Press V to switch to the Move tool.",
+      "tip": "If nothing is selected, Alt-dragging (Windows) or Option-dragging (macOS) copies the entire active layer.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/moving-copying-deleting-selected-pixels.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "new layer": {
       "title": "Create a new layer",
-      "plain": "Create a new layer in the Layers panel.",
+      "plain": "Create a layer for separate image content so you can organize your Photoshop composite.",
+      "words": [
+        "Adds a new layer, like a fresh sheet of tracing paper on top.",
+        "Create a new layer for keeping image content separate from other layers.",
+        "Create a new layer in the Layers panel for your image.",
+        "Create a new layer in the Layers panel.",
+        "New layer"
+      ],
       "topic": "Layers & groups",
       "steps": [
-        "Use New layer in the Layers panel.",
-        "Alternatively, press Control+Shift+N on Windows or Command+Shift+N on macOS.",
-        "To create an empty layer with a dialog box, Alt/Option-click the New Layer button.",
-        "To create a layer below the target layer, Control/Command-click the New Layer button."
+        "Choose Layer > New > Layer.",
+        "Set the layer name and any available options, such as color, mode, or opacity.",
+        "Click OK."
       ],
-      "tip": "Control/Command+J creates a new layer via copy; Shift+Control/Command+J creates one via cut.",
+      "tip": "The new layer appears above the selected layer or inside the selected group.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/create-layers-groups.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "object/quick selection, magic wand": {
-      "title": "Select image areas",
-      "plain": "Use Object Selection, Quick Selection, or Magic Wand to select specific areas of an image.",
+      "title": "Select an object quickly",
+      "plain": "Select an object or image area by hovering over it or drawing a rectangle or lasso around it.",
+      "words": [
+        "Picks things so you can work with them.",
+        "Select",
+        "Select a specific object or image region automatically or by drawing around it.",
+        "Select an object",
+        "Select an object or image region automatically or by drawing a rectangle or lasso around it.",
+        "Select an object or region",
+        "Select image areas",
+        "Use Object Selection, Quick Selection, or Magic Wand to select specific areas of an image."
+      ],
       "topic": "Picking things",
       "steps": [
-        "Press W.",
-        "Choose Object Selection, Quick Selection, or Magic Wand.",
-        "Select a specific area of the image."
+        "Select the Object Selection tool.",
+        "Hover over the image to highlight an object or region.",
+        "Choose a selection mode: New, Add, Subtract, or Intersect.",
+        "Use the Options bar to include visible layers or apply sharp selection edges."
       ],
-      "tip": "The Object Selection, Quick Selection, and Magic Wand tools share the W shortcut.",
+      "tip": "Disable Object finder in the Options bar to define the region yourself with a rectangle or lasso.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "",
-      "status": "ai-checked",
+      "source": "https://helpx.adobe.com/photoshop/using/making-quick-selections.html",
+      "issue": "The provided documentation covers Object Selection, not Quick Selection or Magic Wand.",
+      "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "path / direct selection": {
-      "title": "Select paths or segments",
-      "plain": "Use Path Selection or Direct Selection to select shapes or segments with anchor points and direction lines.",
-      "topic": "Picking things",
-      "steps": [
-        "Press A.",
-        "Choose Path Selection or Direct Selection.",
-        "Select a shape or segment.",
-        "View its anchor points, direction lines, and direction points."
+      "title": "Select or edit a path",
+      "plain": "Select path components or segments, then reshape them by moving points, lines, or curves.",
+      "words": [
+        "Choose the Path Selection or Direct Selection tool to work with paths.",
+        "Edit a path",
+        "Edit paths",
+        "Edit paths in Photoshop when you need to work with them.",
+        "Path select",
+        "Picks a drawn path so you can move or change it.",
+        "Select paths or segments",
+        "Use Path Selection or Direct Selection to select shapes or segments with anchor points and direction lines."
       ],
-      "tip": "The Path Selection and Direct Selection tools share the A shortcut.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Choose Path Selection and click inside a path component.",
+        "Choose Direct Selection and click an anchor point or drag over part of a segment.",
+        "Hold Shift while selecting to add more components or segments.",
+        "Drag selected segments, anchor points, or direction points to reshape them."
+      ],
+      "tip": "With Direct Selection active, Alt-click inside a path to select the entire path or component.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/editing-paths.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "pen tools": {
-      "title": "Draw smooth paths",
-      "plain": "Use the Pen tools to draw smooth-edged paths.",
+      "title": "Draw precise paths",
+      "plain": "Create precise paths from straight segments, curved segments, or both.",
+      "words": [
+        "Draw paths with the Pen tool",
+        "Draw precise paths made from straight segments, curves, or both.",
+        "Draw smooth paths",
+        "Draws precise paths and curves by placing points.",
+        "Pen",
+        "Use the Pen tools to draw smooth-edged paths."
+      ],
       "topic": "Drawing",
       "steps": [
-        "Press P.",
-        "Choose the Pen, Freeform Pen, or Curvature Pen tool.",
-        "Draw a smooth-edged path."
+        "Select where you want to start a straight segment, then select again where it should end.",
+        "Continue selecting to add straight segments, or drag to create curves.",
+        "Select the starting point to close the path.",
+        "Hold Shift while selecting to constrain a line to 45-degree angles."
       ],
-      "tip": "The Pen, Freeform Pen, and Curvature Pen tools share the P shortcut.",
+      "tip": "Hold Alt while dragging a direction handle to adjust a curve while drawing.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/drawing-pen-tools.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "quick mask": {
-      "title": "Switch Quick Mask modes",
-      "plain": "Switch between Standard and Quick Mask modes to create a temporary quick mask.",
+      "title": "Edit a selection as a mask",
+      "plain": "Show protected areas with color so you can paint to add to or subtract from a selection.",
+      "words": [
+        "Paint over an area to pick it, then switch back to see it selected.",
+        "Quick mask",
+        "Switch Quick Mask modes",
+        "Switch between Standard and Quick Mask modes to create a temporary quick mask.",
+        "Switch between Standard mode and Quick Mask mode.",
+        "Toggle Quick Mask mode",
+        "Toggle between Standard mode and Quick Mask mode for a temporary quick mask."
+      ],
       "topic": "Picking things",
       "steps": [
-        "Press Q.",
-        "Switch between Standard mode and Quick Mask mode."
+        "Start with a selection, then click the Quick Mask mode button.",
+        "Paint with white to select more of the image or black to deselect areas.",
+        "Paint with gray or another color to create a semitransparent area.",
+        "Click the Standard Mode button to return to the image and turn the mask into a selection."
       ],
-      "tip": "Press Q to toggle between Standard and Quick Mask modes.",
+      "tip": "By default, protected areas use a red, 50% opaque overlay.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/create-temporary-quick-mask.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "rotate view": {
       "title": "Rotate the canvas view",
-      "plain": "Rotate the canvas without permanently changing the image, so you can view it from another angle.",
+      "plain": "Rotate the canvas for easier painting or drawing without transforming the image.",
+      "words": [
+        "Choose Rotate View tool",
+        "Choose the Rotate View tool to work with the image’s viewing angle.",
+        "Choose the Rotate View tool when you need to work with image viewing.",
+        "Rotate the canvas without permanently changing the image, so you can view it from another angle.",
+        "Rotate the view",
+        "Rotate view",
+        "Turns the view around your model, like walking around it."
+      ],
       "topic": "Looking around",
-      "steps": [],
-      "tip": "Press R to use the Rotate View tool.",
+      "steps": [
+        "Select the Rotate View tool.",
+        "Drag in the image to rotate the canvas.",
+        "Enter degrees, or use the circular rotation control.",
+        "Click Reset View to restore the original angle."
+      ],
+      "tip": "OpenGL is required for the Rotate View tool.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "save": {
-      "title": "Save your Photoshop file",
-      "plain": "Save your files in Photoshop so your work is stored.",
+      "title": "Save your work",
+      "plain": "Save the document in its current format and location while preserving its layers and settings.",
+      "words": [
+        "Save",
+        "Save your Photoshop file",
+        "Save your files in Photoshop so your work is stored.",
+        "Saves your work so you don't lose it."
+      ],
       "topic": "Files & saving",
-      "steps": [],
-      "tip": "",
+      "steps": [
+        "Select Save in the Save As dialog box."
+      ],
+      "tip": "Change the default save location in File Handling preferences.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The supplied text lists saving topics but gives no save steps or details.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/saving-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "save as": {
-      "title": "Save a file another way",
-      "plain": "Save files in Photoshop or another graphics format when you need to store or export them.",
+      "title": "Save with a new name",
+      "plain": "Save the document with a new name, location, or format.",
+      "words": [
+        "Save a document with a new name, location, or format.",
+        "Save a file another way",
+        "Save as",
+        "Save files in Photoshop or another graphics format when you need to store or export them.",
+        "Saves a copy under a new name or in a new place."
+      ],
       "topic": "Files & saving",
-      "steps": [],
-      "tip": "",
+      "steps": [
+        "Enter the file name.",
+        "Select the format and location.",
+        "Choose any additional options.",
+        "Select Save."
+      ],
+      "tip": "Another dialog may appear depending on the selected format.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The supplied text lists saving topics but gives no Save As steps or details.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/saving-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "select all": {
-      "title": "Select all pins or layers",
-      "plain": "Select all pins or layers at once in the documented Photoshop contexts.",
+      "title": "Select all pixels",
+      "plain": "Select all pixels on the current layer within the canvas boundaries for editing or applying effects.",
+      "words": [
+        "Picks everything in the file at once.",
+        "Select all",
+        "Select all items, but the supplied documentation does not describe this general command.",
+        "Select all pins in Puppet Warp or all layers in the Layers panel.",
+        "Select all pins or layers",
+        "Select all pins or layers at once in the documented Photoshop contexts.",
+        "Select everything"
+      ],
       "topic": "Picking things",
-      "steps": [],
-      "tip": "In Puppet Warp, press Control+A on Windows or Command+A on macOS to select all pins.",
+      "steps": [
+        "Select the layer in the Layers panel.",
+        "Choose Select > All."
+      ],
+      "tip": "Unselected areas remain untouched until you deselect the selection.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The supplied text documents Select All only for Puppet Warp pins and all layers, not as a general command.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/making-selections.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "shape tools": {
-      "title": "Draw shapes and lines",
-      "plain": "Draw shapes and lines on a normal layer or shape layer, including custom shapes chosen from a list.",
+      "title": "Draw a shape",
+      "plain": "Create a shape on the canvas, then adjust its fill and outline.",
+      "words": [
+        "Create a shape on the canvas and customize its fill and outline.",
+        "Draw shapes and lines",
+        "Draw shapes and lines on a normal layer or shape layer, including custom shapes chosen from a list.",
+        "Draws rectangles, circles and other shapes.",
+        "Shapes"
+      ],
       "topic": "Drawing",
       "steps": [
-        "Choose a shape or Line tool.",
-        "Draw on the image."
+        "Select a shape tool from the Tools panel.",
+        "Click and drag on the canvas to draw the shape.",
+        "Hold Shift while drawing to make the shape proportional.",
+        "Use the Contextual Task Bar to change Fill, Stroke, or duplicate the layer."
       ],
-      "tip": "Press U to select the Rectangle, Ellipse, Polygon, Line, or Custom Shape tool.",
+      "tip": "You can also edit shape properties in the Properties panel or Options bar.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/drawing-shapes.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
@@ -605,98 +962,149 @@
       "status": "rules"
     },
     "toggle last state": {
-      "title": "Toggle a layer lock",
-      "plain": "Toggle transparency locking for the target layer, or apply the last lock you used.",
-      "topic": "Show, hide & lock",
-      "steps": [
-        "Select a target layer in the Layers panel.",
-        "Toggle transparency locking or the last applied lock."
+      "title": "Undo your last action",
+      "plain": "Reverse your last action so you can correct a mistake or try something else.",
+      "words": [
+        "Flips between before and after your last change, so you can compare.",
+        "Toggle a layer lock",
+        "Toggle state",
+        "Toggle the last layer lock",
+        "Toggle transparency lock",
+        "Toggle transparency locking for the target layer or repeat the last applied lock.",
+        "Toggle transparency locking for the target layer or the last applied lock.",
+        "Toggle transparency locking for the target layer, or apply the last lock you used."
       ],
-      "tip": "Press / to toggle this lock.",
+      "topic": "Undo, copy & paste",
+      "steps": [
+        "Choose Edit > Undo to reverse the last action.",
+        "Choose Edit > Redo to reapply an action you just undid.",
+        "Choose File > Revert to undo all changes since your last save."
+      ],
+      "tip": "Edit > Undo shows the specific action name, such as Undo Typing.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "",
-      "status": "ai-checked",
+      "source": "https://helpx.adobe.com/photoshop/using/undo-history.html",
+      "issue": "The documentation describes Undo and Redo rather than a command named Toggle Last State.; Checker: Source gives Ctrl+Alt+Z as Filter Gallery 'Step backward', not a toggle. Text describes Undo, Redo and Revert instead.",
+      "status": "ai-unreviewed",
       "writer": "openai/gpt-5.6-luna"
     },
     "type tools": {
-      "title": "Create type",
-      "plain": "Create type on an image, or create a selection shaped like type.",
+      "title": "Add text",
+      "plain": "Add editable horizontal or vertical text to your image in a new type layer.",
+      "words": [
+        "Adds words to your work.",
+        "Choose a horizontal, vertical, or type-mask tool to create or edit type.",
+        "Choose a type tool",
+        "Create type",
+        "Create type on an image, or create a selection shaped like type.",
+        "Select a horizontal, vertical, or type-mask tool for creating type.",
+        "Select a type tool",
+        "Type"
+      ],
       "topic": "Drawing",
       "steps": [
-        "Choose a horizontal or vertical Type tool or Type mask tool.",
-        "Create type or a type-shaped selection."
+        "Select the Horizontal Type or Vertical Type tool.",
+        "Click to place point text, or drag to create a paragraph text box.",
+        "Choose additional text options, then enter the characters.",
+        "Click Commit, press Enter on the numeric keypad, or select another tool."
       ],
-      "tip": "Press T to select a Type or Type mask tool.",
+      "tip": "Paragraph text wraps inside its bounding box; point text does not wrap.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/creating-type.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "undo": {
-      "title": "Undo the last command",
-      "plain": "Undo the last command so you can reverse your most recent change.",
+      "title": "Undo your last action",
+      "plain": "Reverse your last action so you can correct a mistake or experiment safely.",
+      "words": [
+        "Reverse your last action so you can correct mistakes or experiment safely.",
+        "Takes back your last action. Press again to go further back.",
+        "Undo",
+        "Undo the last command",
+        "Undo the last command so you can reverse your most recent change."
+      ],
       "topic": "Undo, copy & paste",
       "steps": [
-        "Undo the last command."
+        "Choose Edit > Undo to reverse the last action.",
+        "Choose Edit > Redo to reapply an action you just undid.",
+        "Choose File > Revert to undo all changes since your last save."
       ],
-      "tip": "Press Control+Z on Windows or Command+Z on macOS.",
+      "tip": "Edit > Undo shows the specific action name, such as Undo Typing.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/undo-history.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "zoom in": {
       "title": "Zoom in",
-      "plain": "Magnify the image view to inspect details more closely.",
+      "plain": "Enlarge the image view to inspect details more closely.",
+      "words": [
+        "Enlarge the image view so you can inspect an area more closely.",
+        "Magnify the image view to inspect details more closely.",
+        "Moves closer so you can see detail.",
+        "Zoom in to view image details more closely."
+      ],
       "topic": "Looking around",
       "steps": [
-        "Switch to the Zoom In tool with Control+Spacebar (Windows) or Command+Spacebar (macOS).",
-        "Click in the image to zoom in."
+        "Choose View > Zoom In.",
+        "The image view increases to the next preset percentage."
       ],
-      "tip": "In Camera Raw, press Ctrl/Command + + to zoom in.",
+      "tip": "The command is unavailable at the maximum image magnification of 3200%.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation describes Zoom In as a tool switch, not a standalone typed command.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "zoom out": {
       "title": "Zoom out",
-      "plain": "Reduce the image view so you can see more of it at once.",
+      "plain": "Reduce the image view to see more of the image at once.",
+      "words": [
+        "Moves back so you can see more.",
+        "Reduce the image view so you can see more of it at once.",
+        "Reduce the image view so you can see more of the image at once.",
+        "Zoom out to view more of the image at once."
+      ],
       "topic": "Looking around",
       "steps": [
-        "Switch to the Zoom Out tool with Alt+Spacebar (Windows) or Option+Spacebar (macOS).",
-        "Click in the image to zoom out."
+        "Choose View > Zoom Out.",
+        "The image view decreases to the next preset percentage."
       ],
-      "tip": "In Camera Raw, press Ctrl/Command + - to zoom out.",
+      "tip": "The command is unavailable when the image reaches its minimum size of 1 pixel.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
-      "issue": "The documentation describes Zoom Out as a tool switch, not a standalone typed command.",
-      "status": "ai-unreviewed",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"
     },
     "zoom tool": {
-      "title": "Zoom the image",
-      "plain": "Magnify or reduce the image view to inspect details or see more of the image.",
+      "title": "Use the Zoom tool",
+      "plain": "Magnify or reduce an image view around a chosen point or area.",
+      "words": [
+        "Change the image view to work at a different magnification.",
+        "Magnify or reduce the image view to inspect details or see more of the image.",
+        "Moves closer to or farther from your work.",
+        "Zoom",
+        "Zoom the image"
+      ],
       "topic": "Looking around",
       "steps": [
-        "Select the Zoom tool with Z.",
-        "Click in the image to zoom.",
-        "Hold Spacebar while dragging to move the zoom marquee.",
-        "Double-click the Zoom tool to view the image at 100%."
+        "Select the Zoom tool.",
+        "Click the Zoom In or Zoom Out button in the options bar.",
+        "Click the area you want to magnify or reduce.",
+        "Or, drag over an area to display it at the highest possible magnification."
       ],
-      "tip": "You can also magnify to 100% with Ctrl+1 (Windows) or Command+1 (macOS).",
+      "tip": "Hold Alt while using the tool to quickly switch to zoom out mode.",
       "kind": "command",
       "basis": "docs",
-      "source": "https://helpx.adobe.com/photoshop/using/tools.html",
+      "source": "https://helpx.adobe.com/photoshop/using/viewing-images.html",
       "issue": "",
       "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna"

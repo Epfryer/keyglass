@@ -47,13 +47,21 @@ pub fn canonical(keys: &str) -> String {
 }
 
 /// Discovered shortcuts -> `Origin::Discovered` facts (one function per menu item / control).
+/// Tooltips often end with their shortcut: "Bold (Ctrl+B)" -> "Bold".
+fn strip_keys_suffix(name: &str) -> &str {
+    match name.rfind(" (") {
+        Some(i) if name.ends_with(')') && chord_of(&name[i + 2..name.len() - 1]).is_some() => name[..i].trim_end(),
+        _ => name,
+    }
+}
+
 pub fn facts_from_found(found: &[Found]) -> Vec<Function> {
     found
         .iter()
         .filter(|f| matches!(f.kind, "menu" | "accelerator" | "tooltip"))
         .filter_map(|f| {
             let keys = chord_of(&f.keys)?;
-            let name = f.path.rsplit('>').next().unwrap_or(&f.path).trim().to_string();
+            let name = strip_keys_suffix(f.path.rsplit('>').next().unwrap_or(&f.path).trim()).to_string();
             if name.is_empty() {
                 return None;
             }
@@ -76,6 +84,13 @@ mod tests {
 
     fn found(path: &str, keys: &str, kind: &'static str) -> Found {
         Found { path: path.into(), keys: keys.into(), kind }
+    }
+
+    #[test]
+    fn tooltip_names_lose_their_shortcut_suffix() {
+        let facts = facts_from_found(&[found("Bold (Ctrl+B)", "Ctrl+B", "tooltip"), found("Save (as copy)", "Ctrl+S", "tooltip")]);
+        assert_eq!(facts[0].command, "Bold");
+        assert_eq!(facts[1].command, "Save (as copy)");
     }
 
     #[test]

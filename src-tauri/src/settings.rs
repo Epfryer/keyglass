@@ -12,11 +12,13 @@ pub struct Settings {
     pub double_tap_ctrl: bool,
     pub first_run_done: bool,
     pub track_usage: bool,
+    /// Write "best guess" explanations for apps without a pack (src-tauri/src/autoexplain.rs).
+    pub ai_explain: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { star_gesture: true, double_tap_ctrl: true, first_run_done: false, track_usage: false }
+        Settings { star_gesture: true, double_tap_ctrl: true, first_run_done: false, track_usage: false, ai_explain: false }
     }
 }
 
@@ -48,6 +50,7 @@ static CURRENT: Mutex<Settings> = Mutex::new(Settings {
     double_tap_ctrl: true,
     first_run_done: false,
     track_usage: false,
+    ai_explain: false,
 });
 // Read on every mouse move by the input worker, so keep them lock-free.
 static STAR_ON: AtomicBool = AtomicBool::new(true);
@@ -143,7 +146,7 @@ mod tests {
     fn save_then_load_round_trips_and_leaves_no_temp_file() {
         let d = tmp("roundtrip");
         let p = d.join("sub").join("settings.json");
-        let s = Settings { star_gesture: false, double_tap_ctrl: false, first_run_done: true, track_usage: true };
+        let s = Settings { star_gesture: false, double_tap_ctrl: false, first_run_done: true, track_usage: true, ai_explain: true };
         save_to(&p, &s).unwrap();
         assert_eq!(load_from(&p), s);
         let s2 = Settings { first_run_done: false, ..s };

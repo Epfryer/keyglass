@@ -1,0 +1,152 @@
+{
+ "100% zoom": [
+  "viewing-images"
+ ],
+ "zoom in": [
+  "viewing-images"
+ ],
+ "zoom out": [
+  "viewing-images"
+ ],
+ "zoom tool": [
+  "viewing-images"
+ ],
+ "fit on screen": [
+  "viewing-images"
+ ],
+ "hand tool": [
+  "viewing-images"
+ ],
+ "rotate view": [
+  "viewing-images"
+ ],
+ "cycle screen modes": [
+  "workspace-basics"
+ ],
+ "brush tools": [
+  "painting-tools"
+ ],
+ "decrease brush size": [
+  "painting-tools",
+  "brush-presets"
+ ],
+ "increase brush size": [
+  "painting-tools",
+  "brush-presets"
+ ],
+ "clone stamp tools": [
+  "retouching-repairing-images",
+  "painting-pattern"
+ ],
+ "healing brush tools": [
+  "retouching-repairing-images"
+ ],
+ "history brush tools": [
+  "undo-history",
+  "painting-stylized-strokes-art-history"
+ ],
+ "crop tools": [
+  "crop-straighten-photos"
+ ],
+ "curves": [
+  "curves-adjustment"
+ ],
+ "levels": [
+  "levels-adjustment"
+ ],
+ "hue/saturation": [
+  "adjusting-hue-saturation"
+ ],
+ "default colors": [
+  "choosing-colors"
+ ],
+ "swap colors": [
+  "choosing-colors"
+ ],
+ "eyedropper tools": [
+  "choosing-colors"
+ ],
+ "deselect": [
+  "adjusting-pixel-selections"
+ ],
+ "inverse selection": [
+  "adjusting-pixel-selections"
+ ],
+ "select all": [
+  "making-selections",
+  "adjusting-pixel-selections"
+ ],
+ "dodge / burn / sponge": [
+  "dodge-burn-image-areas",
+  "change-color-saturation-sponge-tool"
+ ],
+ "eraser tools": [
+  "erasing-parts-image"
+ ],
+ "free transform": [
+  "free-transformations-images-shapes-paths"
+ ],
+ "gradient / paint bucket": [
+  "gradients",
+  "filling-stroking-selections-layers-paths"
+ ],
+ "group layers": [
+  "selecting-grouping-linking-layers"
+ ],
+ "new layer": [
+  "create-layers-groups"
+ ],
+ "layer via copy": [
+  "create-layers-groups"
+ ],
+ "merge down": [
+  "layers",
+  "layer-basics"
+ ],
+ "stamp visible": [
+  "layers"
+ ],
+ "invert": [
+  "applying-special-color-effects-images"
+ ],
+ "lasso tools": [
+  "selecting-lasso-tools"
+ ],
+ "marquee tools": [
+  "selecting-marquee-tools"
+ ],
+ "move tool": [
+  "moving-copying-deleting-selected-pixels",
+  "moving-stacking-locking-layers"
+ ],
+ "object/quick selection, magic wand": [
+  "making-quick-selections"
+ ],
+ "path / direct selection": [
+  "editing-paths"
+ ],
+ "pen tools": [
+  "drawing-pen-tools"
+ ],
+ "quick mask": [
+  "create-temporary-quick-mask"
+ ],
+ "save": [
+  "saving-images"
+ ],
+ "save as": [
+  "saving-images"
+ ],
+ "shape tools": [
+  "drawing-shapes"
+ ],
+ "type tools": [
+  "creating-type"
+ ],
+ "undo": [
+  "undo-history"
+ ],
+ "toggle last state": [
+  "undo-history"
+ ]
+}

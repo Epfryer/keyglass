@@ -44,7 +44,7 @@ const STOP = new Set(["a", "an", "the", "to", "i", "my", "how", "do", "want", "m
 function score(r: Row, words: string[], raw: string): number {
   const title = norm(r.ex.title);
   const trig = norm(r.b.trigger);
-  const hay = `${title} ${norm(r.ex.plain)} ${norm(r.b.command)} ${trig} ${norm(r.ex.topic)}`;
+  const hay = `${title} ${norm(r.ex.plain)} ${norm(r.b.command)} ${trig} ${norm(r.ex.topic)} ${norm(r.ex.words ?? "")}`;
   let s = 0;
   for (const w of words) {
     if (!hay.includes(w)) return 0; // every word must appear somewhere

@@ -1,4 +1,5 @@
 mod appkey;
+mod autoexplain;
 mod backdrop;
 mod chord;
 mod discovery;
@@ -116,6 +117,12 @@ fn js_log(msg: String) {
     log(&format!("js: {msg}"));
 }
 
+/// "Best guess" explanations KeyGlass wrote for an app without a pack, or null.
+#[tauri::command]
+fn get_user_explain(app: String) -> Option<serde_json::Value> {
+    autoexplain::user_file(&app)
+}
+
 #[tauri::command]
 fn get_settings() -> settings::Settings {
     settings::current()
@@ -214,7 +221,7 @@ pub fn run() {
             tray::create(app.handle())?;
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress])
+        .invoke_handler(tauri::generate_handler![get_backdrop, get_active, get_bindings, search_bindings, hide_overlay, overlay_state, js_log, discover_app, get_settings, set_settings, record_lookup, mute_item, get_progress, get_user_explain])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
 }

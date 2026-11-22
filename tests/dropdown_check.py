@@ -23,6 +23,16 @@ def click(x, y):
     t.u32.mouse_event(0x0002, 0, 0, 0, 0); time.sleep(0.03); t.u32.mouse_event(0x0004, 0, 0, 0, 0)
 
 
+def search_box(r, h):
+    """The search box, in screen pixels. The guide (1100x560 CSS px) sits centred in the overlay,
+    which in stay-open mode covers the whole app window; 76 CSS px down from the guide's top."""
+    sc = t.u32.GetDpiForWindow(h) / 96 or 1
+    w, ht = r.right - r.left, r.bottom - r.top
+    gw, gh = min(1100 * sc, w), min(560 * sc, ht)
+    top = r.top + (ht - gh) / 2
+    return int(r.left + w / 2), int(top + 76 * sc)
+
+
 def log():
     return open(t.LOG).read() if os.path.exists(t.LOG) else ""
 
@@ -49,7 +59,8 @@ t.check("guide has keyboard focus", bool(t.wait_for(lambda: ov and t.fg() == ov,
 time.sleep(0.8)
 t.check("list is closed at first (keyboard visible)", "dropdown open" not in log())
 r = t.rect(ov)
-click((r.left + r.right) // 2, r.top + 76)  # the search box
+SB = search_box(r, ov)
+click(*SB)
 time.sleep(0.8)
 t.check("clicking the search box opens the list", "dropdown open" in log(), log().strip().splitlines()[-1:] if log() else "")
 lines = [l for l in log().splitlines() if "dropdown open" in l]
@@ -62,7 +73,7 @@ if t.fg() == ov:
     t.tap(0x0D); time.sleep(0.8)  # Enter picks the top match
     shot(ov, "kg_dd_picked.png")
     t.check("still focused on KeyGlass after typing", t.fg() == ov)
-    click((r.left + r.right) // 2, r.top + 76); time.sleep(0.4)
+    click(*SB); time.sleep(0.4)
     for _ in range(14): t.tap(0x08, 0.01)  # clear the box
     type_text("save"); time.sleep(0.5); t.tap(0x0D); time.sleep(0.35)
     shot(ov, "kg_dd_flash.png")
