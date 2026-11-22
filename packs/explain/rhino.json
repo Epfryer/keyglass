@@ -4,662 +4,1495 @@
   "generated": "rules",
   "entries": {
     "arrowhead": {
-      "title": "Arrowhead",
-      "plain": "Adds an arrowhead to the end of a curve.",
-      "topic": "Measuring & notes",
-      "steps": [],
-      "status": "rules"
+      "title": "Add an arrowhead",
+      "plain": "Change one end of a curve into an arrowhead for marking direction.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick the curve near the end where you want the arrowhead."
+      ],
+      "tip": "This command is not on a toolbar or menu.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/leader.htm#Arrowhead",
+      "issue": "Checker: 'for marking direction' is an added purpose not stated in the source.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
     },
     "boundingbox": {
-      "title": "Bounding box",
-      "plain": "Draws the smallest box that fits around what you picked.",
+      "title": "Create a bounding box",
+      "plain": "Create a box around selected objects to see their outer limits or report their dimensions.",
       "topic": "Measuring & notes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects.",
+        "Choose CPlane or World coordinates.",
+        "Choose whether to create one box or one per object.",
+        "Choose Solids, Meshes, Curves, or None for the output."
+      ],
+      "tip": "Cumulative is Yes by default, creating one box around the collection.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/boundingbox.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "circle": {
-      "title": "Circle",
-      "plain": "Draws a circle: click the center, then drag out the size.",
+      "title": "Draw a circle",
+      "plain": "Draw a circle from a center and radius when you need a round curve.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Pick the center location.",
+        "Pick a radius location or specify an option."
+      ],
+      "tip": "FitPoints requires at least three points or control points.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/circle.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "circle tangent": {
-      "title": "Circle",
-      "plain": "Draws a circle: click the center, then drag out the size.",
+      "title": "Draw a tangent circle",
+      "plain": "Draw a circle that touches curves at selected locations.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Pick the first tangent location on the first curve.",
+        "Pick the second tangent curve, or type a radius.",
+        "Pick the third tangent curve, or press Enter to use the first two tangent locations."
+      ],
+      "tip": "Press Enter at the third prompt to draw the circle from the first two tangent locations.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/circle.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "commandhistory": {
-      "title": "Cmd history",
-      "plain": "Shows a list of the commands you've used.",
+      "title": "View command history",
+      "plain": "Open a window showing recently used command lines from the current Rhino session.",
       "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Open the Command History window.",
+        "Right-click the text window for options.",
+        "Use Copy All to copy the history or Save As to save it as a text file.",
+        "Close the window when finished."
+      ],
+      "tip": "The window lists the last 500 command lines from the current Rhino session.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/commands.htm#CommandHistory",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "copy": {
-      "title": "Copy (duplicate)",
-      "plain": "Makes a duplicate of the things you pick, placed where you click.",
-      "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
+      "title": "Copy objects",
+      "plain": "Make duplicates of selected objects so you can use the same shapes elsewhere.",
+      "topic": "Undo, copy & paste",
+      "steps": [
+        "Select the objects.",
+        "Pick a point to copy from, or press Enter to use the bounding box center.",
+        "Pick a point to copy to for each copy.",
+        "Press Enter to end the command."
+      ],
+      "tip": "While dragging selected objects, tap Alt to make a copy.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/copy.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "copytoclipboard": {
-      "title": "Copy",
-      "plain": "Copies what you picked so you can paste it somewhere else.",
+      "title": "Copy objects",
+      "plain": "Copies selected objects to the Clipboard so you can paste them elsewhere.",
       "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects to copy."
+      ],
+      "tip": "Object properties and location are stored with the copied object.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cut.htm#CopyToClipboard",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "copytoclipboard paste invert hide": {
-      "title": "Your combo",
-      "plain": "Your own shortcut that does several steps in a row: copy to clipboard → paste → invert → hide.",
-      "topic": "Other",
-      "steps": [],
-      "status": "rules"
+      "title": "Paste objects",
+      "plain": "Inserts objects from the Clipboard into your model.",
+      "topic": "Undo, copy & paste",
+      "steps": [
+        "Paste Rhino objects from the Clipboard.",
+        "Restore their properties and location.",
+        "Create their original layer if it does not exist."
+      ],
+      "tip": "Right-click the Paste toolbar button to paste objects on the current layer.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cut.htm#CopyToClipboard",
+      "issue": "The ID includes “invert” and “hide,” but the provided documentation covers copying and pasting.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
     },
     "cplane object": {
-      "title": "Drawing plane",
-      "plain": "Moves or tilts the flat surface you draw on.",
+      "title": "Set the construction plane",
+      "plain": "Set the active viewport’s drawing surface, origin, and directions to help place geometry accurately.",
       "topic": "Drawing helpers",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Pick a new origin point or choose an option.",
+        "Choose Curve, Object, Surface, View, World, or 3Point to set its orientation.",
+        "Use Elevation or Rotate to change its position or angle.",
+        "Press Undo to restore the previous construction plane."
+      ],
+      "tip": "Each viewport has its own construction plane; the Perspective viewport starts with the World Top plane.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cplane.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "curvaturegraph": {
-      "title": "Smoothness check",
-      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "title": "Show curvature graphs",
+      "plain": "Displays graphs on curves, surfaces, or SubDs to visually evaluate their curvature.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Select curves, surfaces, or SubDs.",
+        "Adjust graph length, frequency, color, and direction in the Curvature Graph dialog box.",
+        "Add or remove objects from the analysis as needed."
+      ],
+      "tip": "Graphs and the dialog box remain until you turn them off.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/curvature.htm#CurvatureGraph",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "curvaturegraphoff": {
-      "title": "Smoothness check",
-      "plain": "Shows how smooth a curve or surface is, with colors or stripes.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "title": "Turn off curvature graphs",
+      "plain": "Turns off the displayed curvature graphs.",
+      "topic": "Measuring & notes",
+      "steps": [
+        "Turn off curvature graph display."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/curvature.htm#CurvatureGraphOff",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "curve": {
-      "title": "Curve",
-      "plain": "Draws a smooth, flowing curve through the points you click.",
+      "title": "Draw a control-point curve",
+      "plain": "Draw a curve from control point locations.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Pick the start of the curve.",
+        "Pick the next points.",
+        "Press Enter to end the curve."
+      ],
+      "tip": "The curve degree is one less than the number of points when points do not exceed the degree setting.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/curve.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "curveboolean": {
-      "title": "Combine shapes",
-      "plain": "Combines shapes, or cuts one out of another.",
+      "title": "Create curves from regions",
+      "plain": "Trim, split, and join overlapping curves to create chosen regions as planar curves.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select two or more curves.",
+        "Click inside the areas you want to keep.",
+        "Click an area again to remove it."
+      ],
+      "tip": "AllRegions selects every region without picking inside the areas.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/curveboolean.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "cut": {
-      "title": "Cut",
-      "plain": "Removes what you picked and keeps it ready to paste somewhere else.",
+      "title": "Cut objects",
+      "plain": "Remove selected objects from the model and place them on the Clipboard for pasting elsewhere.",
       "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects to cut.",
+        "The objects are removed and placed on the Clipboard."
+      ],
+      "tip": "Object properties and location are stored with the object.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cut.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "delete": {
-      "title": "Delete",
-      "plain": "Removes what you picked.",
+      "title": "Delete objects",
+      "plain": "Remove selected objects or parts from the model when you no longer need them.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select objects or subobjects.",
+        "Press Delete or Backspace."
+      ],
+      "tip": "Use Undo to restore accidentally deleted objects.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/delete.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "deletesubcrv": {
-      "title": "Curve",
-      "plain": "Draws a smooth, flowing curve through the points you click.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Delete part of a curve",
+      "plain": "Remove the portion of a curve between two selected locations.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a curve.",
+        "Pick a start for the deletion.",
+        "Pick an end for the deletion or enter a length."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/deletesubcrv.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "dupborder": {
-      "title": "Copy edges as curves",
-      "plain": "Copies the edges of a surface or solid as curves.",
+      "title": "Create boundary curves",
+      "plain": "Create curves around selected objects’ boundaries when you need their outlines as separate curves.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select open surfaces, polysurfaces, meshes, SubDs, faces, or hatches.",
+        "Choose Current to place results on the current layer, or Input to use the input objects’ layer."
+      ],
+      "tip": "Worksession objects are placed on the current layer even when Input is selected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/dupborder.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "dupedge": {
-      "title": "Copy edges as curves",
-      "plain": "Copies the edges of a surface or solid as curves.",
+      "title": "Create edge curves",
+      "plain": "Create curves from selected surface, mesh, or SubD edges for use as separate curves.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the edges of a surface, mesh, or SubD object.",
+        "Ctrl/Cmd-click an edge to deselect it.",
+        "Choose Current for the current layer, or Input for the input objects’ layer."
+      ],
+      "tip": "Double-click an edge to select an entire mesh or SubD edge loop.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/dupedge.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "explode": {
-      "title": "Explode",
-      "plain": "Breaks one combined object back into its separate pieces.",
+      "title": "Break objects apart",
+      "plain": "Break objects into components when you need to work with their individual parts.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select objects.",
+        "Review the resulting component curves, surfaces, meshes, text, or other parts."
+      ],
+      "tip": "Exploding a group leaves its objects grouped.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/explode.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extend": {
-      "title": "Extend",
-      "plain": "Stretches a line until it touches another one.",
+      "title": "Extend a curve",
+      "plain": "Lengthen or shorten a curve to a boundary, a typed length, or a picked point.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select a boundary object, type a length, or press Enter to extend without boundary edges.",
+        "Select a curve or surface edge near the end.",
+        "Pick the end of the extension or type a length.",
+        "Choose how the extension is shaped and whether it is joined, separate, or merged."
+      ],
+      "tip": "Merge is the default Join setting.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extend.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extractsrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Extract faces",
+      "plain": "Separate or copy faces from a polysurface, Extrusion, or SubD so you can work with them independently.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select faces on a polysurface, Extrusion, or SubD.",
+        "Set Copy to Yes to copy faces, or No to separate them.",
+        "Set OutputLayer to Current or Input.",
+        "For SubD faces, set SubDAddCorners as needed."
+      ],
+      "tip": "Extracted faces are removed from the group containing the source object.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extractsrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extractwireframe": {
-      "title": "Copy edges as curves",
-      "plain": "Copies the edges of a surface or solid as curves.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Extract wireframe curves",
+      "plain": "Create curves that duplicate displayed surface, polysurface, and mesh edges for separate use.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select surfaces or polysurfaces.",
+        "Set OutputLayer to Current, Input, or TargetObject.",
+        "Set GroupOutput to group the resulting objects, if needed."
+      ],
+      "tip": "Objects from an attached Worksession model are placed on the current layer.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extractwireframe.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extrude crv": {
-      "title": "Curve",
-      "plain": "Draws a smooth, flowing curve through the points you click.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Extrude a curve",
+      "plain": "Create a surface by tracing a curve in a straight line.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a curve.",
+        "Specify a distance.",
+        "Choose options such as direction, both sides, solid, or deleting the input."
+      ],
+      "tip": "A planar curve extrudes vertically to its curve plane by default.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extrudecrv.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extrudecrvalongcrv": {
-      "title": "Extrude",
-      "plain": "Pulls a flat shape into 3D, like pushing dough through a cookie cutter.",
+      "title": "Extrude along a curve",
+      "plain": "Create a surface by tracing one curve along another curve to follow a curved path.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select a curve.",
+        "Select the path curve.",
+        "Optionally set Solid, DeleteInput, SubCurve, or ToBoundary.",
+        "Choose Surface or SubD for the output."
+      ],
+      "tip": "With SubCurve, the surface starts at the path beginning, not the first picked point.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extrudecrvalongcrv.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "extrudesrf": {
-      "title": "Extrude",
-      "plain": "Pulls a flat shape into 3D, like pushing dough through a cookie cutter.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Extend a surface into a solid",
+      "plain": "Make a solid by tracing a surface’s edges in a straight line.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a surface.",
+        "Specify a distance.",
+        "Optionally choose Direction, BothSides, Solid, DeleteInput, ToBoundary, SplitAtTangents, or SetBasePoint."
+      ],
+      "tip": "Type 0 to set the distance by snapping to the current CPlane origin.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/extrudesrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "fillet": {
-      "title": "Fillet (round a corner)",
-      "plain": "Rounds off a sharp corner.",
+      "title": "Round two curves",
+      "plain": "Add a tangent arc between two curves, trimming or extending them to meet it.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the first curve near its end.",
+        "Select the second curve near its end.",
+        "Adjust Radius, Join, Trim, or extension options if needed."
+      ],
+      "tip": "Dynamic enables an interactive preview while choosing points or entering the radius.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/fillet.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "filletsrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Round between surfaces",
+      "plain": "Create a constant-radius rounded surface between two surfaces.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the first surface.",
+        "Select the second surface.",
+        "Click each surface on the side you want to keep."
+      ],
+      "tip": "If a corner is narrower than the ball radius, the command can fail.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/chamfersrf.htm#FilletSrf",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "grid showgrid toggle": {
-      "title": "Grid",
-      "plain": "Brings back everything you hid.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
+      "title": "Set grid properties",
+      "plain": "Set grid spacing, visibility, axes, and viewport settings for the construction grid.",
+      "topic": "Drawing helpers",
+      "steps": [
+        "Click Options."
+      ],
+      "tip": "ShowGrid toggles construction-plane grid visibility.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/documentproperties/grid.htm#Grid",
+      "issue": "The supplied documentation describes Grid and its ShowGrid option, but not the other names in the ID.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
     },
     "group": {
-      "title": "Group",
-      "plain": "Bundles things together so they move as one.",
+      "title": "Group objects",
+      "plain": "Create one named unit so selected objects can be selected and changed together.",
       "topic": "Layers & groups",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects to group."
+      ],
+      "tip": "Each group gets a unique name like Group1; group names are case sensitive.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/group.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "group explode join dupborder planarsrf delete": {
-      "title": "Your combo",
-      "plain": "Your own shortcut that does several steps in a row: group → explode → join → dupborder → planarsrf → delete.",
-      "topic": "Other",
-      "steps": [],
-      "status": "rules"
-    },
-    "help": {
-      "title": "Help",
-      "plain": "Opens help for whatever you're doing.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "hide": {
-      "title": "Hide",
-      "plain": "Makes what you picked invisible. It's still there, just out of the way.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "intersect": {
-      "title": "Combine solids",
-      "plain": "Combines solid shapes, or cuts one out of another.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "invert": {
-      "title": "Invert colors",
-      "plain": "Flips every color to its opposite, like a photo negative.",
-      "topic": "Color & light",
-      "steps": [],
-      "status": "rules"
-    },
-    "invert hide": {
-      "title": "Hide everything else",
-      "plain": "Hides everything except what you picked.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "invert lock": {
-      "title": "Lock everything else",
-      "plain": "Locks everything except what you picked.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "join": {
-      "title": "Join",
-      "plain": "Connects separate pieces into one.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "lock": {
-      "title": "Lock",
-      "plain": "Freezes things so you can't pick or change them by accident.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "loft": {
-      "title": "Loft",
-      "plain": "Stretches a skin between several curves, like a tent over poles.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "maximize front viewport": {
-      "title": "Front view",
-      "plain": "Looks at your model straight from the front.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
-    },
-    "maximize perspective viewport": {
-      "title": "Persp view",
-      "plain": "Shows your model in 3D, the way your eye sees it.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
-    },
-    "maximize right viewport": {
-      "title": "Right view",
-      "plain": "Looks at your model straight from the right side.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
-    },
-    "maximize top viewport": {
-      "title": "Top view",
-      "plain": "Looks straight down at your model from above, like a floor plan.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
-    },
-    "mirror": {
-      "title": "Mirror",
-      "plain": "Makes a flipped copy, like a reflection in a mirror.",
-      "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
-    },
-    "move": {
-      "title": "Move",
-      "plain": "Picks things up and puts them somewhere else.",
-      "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
-    },
-    "movehole": {
-      "title": "Move hole",
-      "plain": "Moves a hole in a surface.",
-      "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
-    },
-    "networksrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "new": {
-      "title": "New",
-      "plain": "Starts a new, empty file.",
-      "topic": "Files & saving",
-      "steps": [],
-      "status": "rules"
-    },
-    "offset": {
-      "title": "Offset",
-      "plain": "Makes a parallel copy at a set distance, like an outline around a shape.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "offsetcrvonsrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "offsetsrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "open": {
-      "title": "Open",
-      "plain": "Opens a file you saved before.",
-      "topic": "Files & saving",
-      "steps": [],
-      "status": "rules"
-    },
-    "optionspage advancedsettings": {
-      "title": "Options",
-      "plain": "Opens the program's settings.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "optionspage displaymodes": {
-      "title": "Options",
-      "plain": "Opens the program's settings.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "optionspage plugins": {
-      "title": "Options",
-      "plain": "Opens the program's settings.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "orient3pt": {
-      "title": "Orient",
-      "plain": "Moves and turns something to match a new position.",
-      "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
-    },
-    "ortho toggle": {
-      "title": "Ortho",
-      "plain": "Keeps lines perfectly straight: only left-right or up-down.",
-      "topic": "Drawing helpers",
-      "steps": [],
-      "status": "rules"
-    },
-    "paste": {
-      "title": "Paste",
-      "plain": "Puts what you copied or cut into the file.",
-      "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
-    },
-    "planar": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "planarsrf": {
-      "title": "Surface",
-      "plain": "Makes a surface: a thin 3D skin.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "point": {
-      "title": "Point",
-      "plain": "Places a single dot at a spot.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "pointsoff": {
-      "title": "Points off",
-      "plain": "Hides the control points again.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "pointson": {
-      "title": "Points on",
-      "plain": "Shows the control points that shape a curve or surface, so you can drag them.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
-    },
-    "polyline": {
-      "title": "Polyline",
-      "plain": "Draws connected straight lines as one piece.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "print": {
-      "title": "Print",
-      "plain": "Sends your work to a printer or saves it as a PDF.",
-      "topic": "Files & saving",
-      "steps": [],
-      "status": "rules"
-    },
-    "project": {
-      "title": "Project",
-      "plain": "Presses curves onto a surface or the drawing plane.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "projecttocplane": {
-      "title": "Project",
-      "plain": "Presses curves onto a surface or the drawing plane.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "properties": {
-      "title": "Properties",
-      "plain": "Shows details like color, size and layer for what you picked.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "rebuild": {
-      "title": "Smooth",
-      "plain": "Cleans up a curve or surface so it's smoother.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "rectangle": {
-      "title": "Rectangle",
-      "plain": "Draws a rectangle from two corners.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
-    },
-    "redo": {
-      "title": "Redo",
-      "plain": "Brings back what you just undid.",
-      "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
-    },
-    "removefromgroup": {
-      "title": "Group",
-      "plain": "Bundles things together so they move as one.",
+      "title": "Group objects",
+      "plain": "Make selected objects act as one named unit so you can select and apply commands to them together.",
       "topic": "Layers & groups",
       "steps": [],
-      "status": "rules"
+      "tip": "Each new group receives a unique name such as Group<number>.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/group.htm",
+      "issue": "The supplied documentation covers Group and related group commands, but not explode, join, dupborder, planarsrf, or delete.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "help": {
+      "title": "Open command help",
+      "plain": "Open the Help panel to find help for the command currently running.",
+      "topic": "Panels & help",
+      "steps": [
+        "Type a command name to open its help topic."
+      ],
+      "tip": "Press F1 for help linked to the running command or open dialog box.",
+      "kind": "panel",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/help.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "hide": {
+      "title": "Hide objects",
+      "plain": "Conceal selected objects so they are not visible.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Select the objects to hide."
+      ],
+      "tip": "The hyphen form lets you name the hidden object set.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/hide.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "intersect": {
+      "title": "Find where objects meet",
+      "plain": "Create curves or points where two objects meet.",
+      "topic": "Drawing",
+      "steps": [
+        "Select objects."
+      ],
+      "tip": "Use BooleanIntersection to create solid intersections.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/intersect.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "invert": {
+      "title": "Invert the selection",
+      "plain": "Deselect all selected objects and select all visible objects that were not selected.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#Invert",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "invert hide": {
+      "title": "Select the opposite objects",
+      "plain": "Deselect selected objects and select all visible objects that were not selected.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#Invert",
+      "issue": "The ID mentions hiding, but the documentation describes the Invert selection command.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "invert lock": {
+      "title": "Select the opposite objects",
+      "plain": "Deselect selected objects and select all visible objects that were not selected.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#Invert",
+      "issue": "The ID mentions locking, but the documentation describes the Invert selection command.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "join": {
+      "title": "Join objects",
+      "plain": "Connect selected objects into one object, so curves, surfaces, polysurfaces, or meshes act as a single object.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the objects to join.",
+        "Use SelChain to select touching curves, if needed.",
+        "Press Enter when finished selecting."
+      ],
+      "tip": "The selection order determines the layer of the new joined object.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/join.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "lock": {
+      "title": "Lock objects",
+      "plain": "Prevent selected objects from being selected for editing while keeping them visible and available for snapping.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Select the objects to lock.",
+        "Press Enter."
+      ],
+      "tip": "You can lock SubD control points, edit points, and vertices.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/lock.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "loft": {
+      "title": "Loft through curves",
+      "plain": "Create a surface through selected profile curves to define the surface shape.",
+      "topic": "Drawing",
+      "steps": [
+        "Select the curves in the order the surface should pass through them.",
+        "Adjust closed-curve seams if needed.",
+        "Press Enter to continue.",
+        "Choose loft options and cross-section curve options."
+      ],
+      "tip": "Closed loft is available when three shape curves are selected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/loft.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "maximize front viewport": {
+      "title": "Maximize the Rhino window",
+      "plain": "Maximize the Rhino application window to use more screen space.",
+      "topic": "Looking around",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
+      "issue": "The documentation describes the application window, not a front viewport.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "maximize perspective viewport": {
+      "title": "Maximize the Rhino window",
+      "plain": "Maximize the Rhino application window to use more screen space.",
+      "topic": "Looking around",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
+      "issue": "The documentation describes the application window, not a perspective viewport.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "maximize right viewport": {
+      "title": "Maximize the Rhino window",
+      "plain": "Maximize the Rhino application window to use more available space.",
+      "topic": "Looking around",
+      "steps": [],
+      "tip": "Restore returns the Rhino window from maximized.",
+      "kind": "command",
+      "basis": "guess",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
+      "issue": "The documentation describes maximizing the Rhino application window, not a right viewport.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "maximize top viewport": {
+      "title": "Maximize the Rhino window",
+      "plain": "Maximize the Rhino application window to use more available space.",
+      "topic": "Looking around",
+      "steps": [],
+      "tip": "Restore returns the Rhino window from maximized.",
+      "kind": "command",
+      "basis": "guess",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sizeapplicationwindow_commands.htm#Maximize",
+      "issue": "The documentation describes maximizing the Rhino application window, not a top viewport.",
+      "status": "ai-unreviewed",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "mirror": {
+      "title": "Mirror objects",
+      "plain": "Create a mirror-image copy of objects to place matching geometry on the other side of a plane.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the objects.",
+        "Pick the start of the mirror plane.",
+        "Pick the end of the mirror plane.",
+        "Optionally choose a mirror plane or turn copying on or off."
+      ],
+      "tip": "Use object snaps to place the mirror plane accurately, especially before joining a surface and its mirrored copy.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/mirror.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "move": {
+      "title": "Move objects",
+      "plain": "Move selected objects from one point to another, including by dragging or nudging them.",
+      "topic": "Moving & arranging",
+      "steps": [
+        "Select objects.",
+        "Pick a point to move from, or press Enter to use their bounding-box center.",
+        "Pick a point to move to."
+      ],
+      "tip": "While dragging, type a distance to constrain the drag distance.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/move.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "movehole": {
+      "title": "Move holes",
+      "plain": "Move one or more holes in a planar surface to a new location.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select one or more hole boundaries.",
+        "Pick a point to move from.",
+        "Pick a point to move to."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/movehole.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "networksrf": {
+      "title": "Create a network surface",
+      "plain": "Create a surface from crossing curves arranged as a network.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick curves in two directions that form a network.",
+        "Use Windows-selection if needed.",
+        "Set edge, interior, angle, or edge-matching options if needed."
+      ],
+      "tip": "The output surface is always smoothed, even when input curves have kinks.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/networksrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "new": {
+      "title": "Create a new model",
+      "plain": "Create a new Rhino model from a template containing settings such as geometry, layers, units, and tolerances.",
+      "topic": "Files & saving",
+      "steps": [
+        "Select a template for the new model.",
+        "Choose whether to use the selected file when Rhino starts."
+      ],
+      "tip": "No template starts Rhino using the internal defaults.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/new.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "offset": {
+      "title": "Copy a curve at a distance",
+      "plain": "Copies a curve at a specified distance, helping you create a matching outline or boundary.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a curve or edge.",
+        "Move the cursor to choose the offset direction, then click."
+      ],
+      "tip": "Use proportionately small distances and smooth curves to help avoid kinks and doubled-back curves.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/offset.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "offsetcrvonsrf": {
+      "title": "Copy a curve on a surface",
+      "plain": "Copies a curve on a surface at a specified distance while keeping the copied curve on that surface.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a curve on a surface.",
+        "Select the base surface.",
+        "Type the offset distance."
+      ],
+      "tip": "The picked location decides the initial offset direction.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/offsetcrvonsrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "offsetsrf": {
+      "title": "Copy a surface at a distance",
+      "plain": "Copies a surface or polysurface at a specified distance to help create a matching outer or inner surface.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select a surface or polysurface.",
+        "Type the offset distance, then press Enter.",
+        "Type IP to use InfinitePlane options."
+      ],
+      "tip": "Positive values follow the arrows; negative values offset in the other direction.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/offsetsrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "open": {
+      "title": "Open a file",
+      "plain": "Open a Rhino or supported-format file in the current Rhino window.",
+      "topic": "Files & saving",
+      "steps": [
+        "Specify a file type.",
+        "Select a file.",
+        "Click Open."
+      ],
+      "tip": "Imported polygon meshes remain polygon meshes, not NURBS objects.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/insert.htm#Open",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "optionspage advancedsettings": {
+      "title": "Open Advanced options",
+      "plain": "Open the Rhino Options dialog at the Advanced page to manage advanced settings.",
+      "topic": "Panels & help",
+      "steps": [
+        "Open the Rhino Options dialog at the specified page.",
+        "Click an option."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/optionspage.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "optionspage displaymodes": {
+      "title": "Open Display Modes options",
+      "plain": "Open the Rhino Options dialog at Display Modes to manage display settings.",
+      "topic": "Panels & help",
+      "steps": [
+        "Open the Rhino Options dialog at the specified page.",
+        "Click an option."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/optionspage.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "optionspage plugins": {
+      "title": "Open plug-in options",
+      "plain": "Open the Rhino Options dialog at Plug-ins to manage plug-in settings.",
+      "topic": "Panels & help",
+      "steps": [
+        "Open the Rhino Options dialog at the specified page.",
+        "Click an option."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/optionspage.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "orient3pt": {
+      "title": "Orient objects by three points",
+      "plain": "Move or copy and rotate objects by matching three reference points to three target points.",
+      "topic": "Moving & arranging",
+      "steps": [
+        "Select the objects.",
+        "Pick three reference points.",
+        "Pick three matching target points.",
+        "Use Copy to copy, or Scale to resize the objects."
+      ],
+      "tip": "The third target point is used for orientation only.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/orient3pt.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "ortho toggle": {
+      "title": "Restrict cursor movement",
+      "plain": "It restricts cursor movement to multiples of a chosen angle from the last point.",
+      "topic": "Drawing helpers",
+      "steps": [
+        "Toggle Ortho mode on or off."
+      ],
+      "tip": "The default angle is 90 degrees.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/ortho.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "paste": {
+      "title": "Paste objects",
+      "plain": "Insert objects from the Clipboard while restoring their properties and location.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "tip": "Pasted objects keep their original layer; missing layers are created.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/cut.htm#Paste",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "planar": {
+      "title": "Keep points at one elevation",
+      "plain": "It keeps successive picked points at the same construction-plane elevation.",
+      "topic": "Drawing helpers",
+      "steps": [
+        "Turn Planar mode on, off, or toggle it."
+      ],
+      "tip": "Object snaps or elevator mode can override Planar mode.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/planar.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "planarsrf": {
+      "title": "Create a planar surface",
+      "plain": "Create a flat surface from curves that define its edges and lie in the same plane.",
+      "topic": "Drawing",
+      "steps": [
+        "Select planar curves that are all in the same plane."
+      ],
+      "tip": "A curve wholly inside another becomes a hole boundary.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/planarsrf.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "point": {
+      "title": "Place one point",
+      "plain": "Draws one point object at a location you choose.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick a location for the point."
+      ],
+      "tip": "Use Points to draw multiple point objects.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/point.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "pointsoff": {
+      "title": "Turn off points",
+      "plain": "Hide control points and edit points so your objects display without these editing markers.",
+      "topic": "Changing shapes",
+      "steps": [],
+      "tip": "PtOffSelected turns off points only for selected objects.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/pointson.htm#PointsOff",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "pointson": {
+      "title": "Show control points",
+      "plain": "Displays control points or grips so you can change an object’s shape.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select objects."
+      ],
+      "tip": "Polysurface control points cannot be turned on; separate the surfaces first.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/pointson.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "polyline": {
+      "title": "Draw connected segments",
+      "plain": "Draws joined line or arc segments for connected shapes.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick the start of the first segment.",
+        "Pick its end, which starts the next segment.",
+        "Continue picking ends until complete, then press Enter."
+      ],
+      "tip": "Close appears only after three points have been placed.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/polyline.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "print": {
+      "title": "Print a viewport or layout",
+      "plain": "Print an image of viewport contents, with controls for choosing, positioning, scaling, and styling the printed result.",
+      "topic": "Files & saving",
+      "steps": [
+        "Choose a printer, paper size, resolution, orientation, copies, and output type.",
+        "Choose a viewport or layout, then choose the print area.",
+        "Set the scale, margins, position, colors, linetypes, and line widths.",
+        "Preview the result and print it."
+      ],
+      "tip": "Rhino PDF supports saving layers to PDF files.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/print.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "project": {
+      "title": "Project objects onto surfaces",
+      "plain": "Move curves or points in a chosen direction onto target surfaces to create matching curves or points.",
+      "topic": "Drawing",
+      "steps": [
+        "Select the curves and points to project.",
+        "Select the target surface, polysurface, mesh, or SubD.",
+        "Choose a projection direction if needed: construction-plane, view, or custom.",
+        "Set whether to delete the input and where to place the results."
+      ],
+      "tip": "You can select projection objects and target surfaces before starting the command.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/project.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "projecttocplane": {
+      "title": "Flatten objects to a plane",
+      "plain": "Flatten objects onto the construction plane in the current viewport.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the objects.",
+        "Choose whether to keep or delete the input objects.",
+        "The objects project to the construction plane in the viewport current when the command ends."
+      ],
+      "tip": "It works on points, curves, surfaces, polysurfaces, meshes, and block instances.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/projecttocplane.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "properties": {
+      "title": "Manage object properties",
+      "plain": "Manage properties for selected objects, or view viewport properties when nothing is selected.",
+      "topic": "Panels & help",
+      "steps": [
+        "Select the objects whose properties you want to manage.",
+        "Choose a property category in the Properties panel.",
+        "Change the available properties for the selected object types."
+      ],
+      "tip": "Available properties depend on the types of objects selected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/properties.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "rebuild": {
+      "title": "Rebuild curves or surfaces",
+      "plain": "Reconstruct selected curves or surfaces with a chosen degree and number of control points.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select the curves or surfaces.",
+        "Set the point count and degree.",
+        "Click Preview to inspect the result.",
+        "Click OK when satisfied."
+      ],
+      "tip": "Point count must be at least the degree plus one.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/rebuild.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "rectangle": {
+      "title": "Draw a rectangle",
+      "plain": "Draw a closed rectangular outline from two points or by choosing another drawing method.",
+      "topic": "Drawing",
+      "steps": [
+        "Pick two opposite corners.",
+        "Or choose an option such as Center, Vertical, or Rounded.",
+        "If rounded, pick the corner radius."
+      ],
+      "tip": "The default method uses two opposite corners.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/rectangle.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "redo": {
+      "title": "Redo a change",
+      "plain": "Restore a geometry change that you previously reversed with Undo.",
+      "topic": "Undo, copy & paste",
+      "steps": [],
+      "tip": "Redo is available immediately after you use Undo.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/undo.htm#Redo",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "removefromgroup": {
+      "title": "Remove objects from a group",
+      "plain": "Detach selected objects from the group that contains them.",
+      "topic": "Layers & groups",
+      "steps": [],
+      "tip": "The selected objects must belong to a group.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/group.htm#RemoveFromGroup",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "render": {
-      "title": "Display style",
-      "plain": "Changes how your model looks: wireframe, shaded or realistic.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "title": "Render the model",
+      "plain": "Create a color image of your model using the current renderer.",
+      "topic": "Color & light",
+      "steps": [
+        "Render the model.",
+        "In the Render Window, choose File > Save As to save the image."
+      ],
+      "tip": "Without added lights, Rhino uses a default directional light.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/render.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "rotate": {
-      "title": "Rotate",
-      "plain": "Turns things around a point you choose.",
+      "title": "Rotate objects",
+      "plain": "Turn objects around an axis perpendicular to the active construction plane.",
       "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects.",
+        "Pick the center of rotation.",
+        "Type the angle, or pick two reference points."
+      ],
+      "tip": "When Copy is on, a plus sign appears at the cursor.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/rotate.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "rotate3d": {
-      "title": "Rotate",
-      "plain": "Turns things around a point you choose.",
+      "title": "Rotate in 3D",
+      "plain": "Turn objects around an axis you define anywhere in 3-D space.",
       "topic": "Moving & arranging",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects.",
+        "Pick the start of the rotation axis.",
+        "Pick the end of the rotation axis.",
+        "Type the angle, or pick two reference points."
+      ],
+      "tip": "SurfaceNormal defines the axis from a surface point and its normal.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/rotate3d.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "runscript": {
-      "title": "Run script",
-      "plain": "Runs a script or add-on.",
-      "topic": "Panels & help",
-      "steps": [],
-      "status": "rules"
-    },
-    "save": {
-      "title": "Save",
-      "plain": "Saves your work so you don't lose it.",
-      "topic": "Files & saving",
-      "steps": [],
-      "status": "rules"
-    },
-    "scale": {
-      "title": "Scale",
-      "plain": "Makes things bigger or smaller.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "scale1d": {
-      "title": "Scale",
-      "plain": "Makes things bigger or smaller.",
-      "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
-    },
-    "selall": {
-      "title": "Select all",
-      "plain": "Picks everything in the file at once.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selclosedcrv": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selcolor": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selcrv": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selpolysrf": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selpt": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selsrf": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "selwindow": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
-    },
-    "setobjectdisplaymode mode": {
-      "title": "Display style",
-      "plain": "Changes how things look: wireframe, shaded or realistic.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
-    },
-    "setobjectdisplaymode mode trans shaded": {
-      "title": "Your combo",
-      "plain": "Your own shortcut that does several steps in a row: setobjectdisplaymode → mode → trans → shaded.",
+      "title": "Run a script",
+      "plain": "Run a script that was loaded earlier to perform its programmed actions.",
       "topic": "Other",
       "steps": [],
-      "status": "rules"
+      "tip": "Dragging an .rvb file onto the Rhino window loads and runs it.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/information/rhinoscripting.htm#RunScript",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
-    "setobjectdisplaymode mode useview": {
-      "title": "Display style",
-      "plain": "Changes how things look: wireframe, shaded or realistic.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+    "save": {
+      "title": "Save the model",
+      "plain": "Saves your current model so you can keep your work in a file.",
+      "topic": "Files & saving",
+      "steps": [
+        "Type a file name.",
+        "Click Save."
+      ],
+      "tip": "Save textures embeds images used by materials, environments, and decals in the 3DM file.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/save.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
-    "show": {
-      "title": "Show",
-      "plain": "Brings back everything you hid.",
-      "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
+    "scale": {
+      "title": "Scale objects",
+      "plain": "Changes selected objects’ size equally in the X, Y, and Z directions.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select objects.",
+        "Pick a base point, or press Enter to use the selected objects’ bounding-box center.",
+        "Type a scale factor, or pick two reference points."
+      ],
+      "tip": "When scaling by dragging, that scale factor becomes the default next time.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/scale.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
-    "showselected": {
-      "title": "Show selected",
-      "plain": "Picks things so you can work with them.",
+    "scale1d": {
+      "title": "Scale in one direction",
+      "plain": "Change selected objects’ size in one direction without changing their other directions.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select objects.",
+        "Pick a base point, or press Enter to use the selection’s bounding-box center.",
+        "Type a scale factor and direction, or pick two reference points."
+      ],
+      "tip": "A scale factor of 0 flattens the object in the picked direction.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/scale.htm#Scale1D",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selall": {
+      "title": "Select everything",
+      "plain": "Select all objects in the model so you can work with them together.",
       "topic": "Picking things",
       "steps": [],
-      "status": "rules"
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelAll",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selclosedcrv": {
+      "title": "Select closed curves",
+      "plain": "Select all closed curves in the model for editing or other commands.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelClosedCrv",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selcolor": {
+      "title": "Select by display color",
+      "plain": "Select objects with a chosen display color or material color in the active viewport.",
+      "topic": "Picking things",
+      "steps": [
+        "Choose Color to select a color in the Select Color dialog box.",
+        "Or choose RGBA and enter red, green, blue, and alpha values."
+      ],
+      "tip": "Objects inside block instances or groups are not selected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelColor",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selcrv": {
+      "title": "Select all curves",
+      "plain": "Selects every curve in the model so you can work with them together.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelCrv",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selpolysrf": {
+      "title": "Select all polysurfaces",
+      "plain": "Selects every polysurface in the model so you can work with them together.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelPolysrf",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selpt": {
+      "title": "Select all points",
+      "plain": "Selects every point object in the model so you can work with them together.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelPt",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selsrf": {
+      "title": "Select all surfaces",
+      "plain": "Selects every surface in the model so you can work with them together.",
+      "topic": "Picking things",
+      "steps": [],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelSrf",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "selwindow": {
+      "title": "Select inside a window",
+      "plain": "Select objects by dragging a rectangle that fully encloses them.",
+      "topic": "Picking things",
+      "steps": [
+        "Drag a selection rectangle enclosing the objects."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/selection_commands.htm#SelWindow",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "setobjectdisplaymode mode": {
+      "title": "Set object display mode",
+      "plain": "Give selected objects their own display mode in the current viewport.",
+      "topic": "Looking around",
+      "steps": [
+        "Select objects.",
+        "Choose Mode.",
+        "Choose UseView or a display mode."
+      ],
+      "tip": "Other viewports are not affected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/setobjectdisplaymode.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "setobjectdisplaymode mode trans shaded": {
+      "title": "Set object display mode",
+      "plain": "Set how selected objects display in the current viewport without changing their display in other viewports.",
+      "topic": "Looking around",
+      "steps": [
+        "Select objects.",
+        "Specify a command-line option.",
+        "Choose UseView to follow the viewport’s display mode.",
+        "Choose a display mode to override the viewport’s display mode."
+      ],
+      "tip": "ClearAllObjectDisplayModes removes all per-view, per-object display mode overrides.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/setobjectdisplaymode.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "setobjectdisplaymode mode useview": {
+      "title": "Use the viewport display mode",
+      "plain": "Make selected objects follow the display mode of the current viewport.",
+      "topic": "Looking around",
+      "steps": [
+        "Select the objects.",
+        "Choose Mode.",
+        "Choose UseView."
+      ],
+      "tip": "Their display in other viewports is not affected.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/setobjectdisplaymode.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "show": {
+      "title": "Show hidden objects",
+      "plain": "Show all hidden objects again so they are visible.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "If prompted, enter the name of a hidden object set."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/hide.htm#Show",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
+    },
+    "showselected": {
+      "title": "Show selected hidden objects",
+      "plain": "Show selected hidden objects so you can see them again.",
+      "topic": "Show, hide & lock",
+      "steps": [
+        "Select the objects you want to show.",
+        "Press Enter."
+      ],
+      "tip": "Visible objects are temporarily hidden while you select.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/hide.htm#ShowSelected",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "snap toggle": {
-      "title": "Snap",
-      "plain": "Makes your cursor jump to exact spots, like the end or middle of a line.",
+      "title": "Toggle grid snapping",
+      "plain": "Turn grid snapping on or off so the marker moves between evenly spaced grid points.",
       "topic": "Drawing helpers",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Toggle grid snap mode.",
+        "Use object snaps or coordinate input to override grid snapping when needed."
+      ],
+      "tip": "The grid spacing comes from SnapSize or Document Properties > Grid.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/snap.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "split": {
-      "title": "Break / split",
-      "plain": "Splits one object into two.",
+      "title": "Split objects apart",
+      "plain": "Divide objects into parts using other objects as cutters.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the objects to split.",
+        "Select the cutting objects; hold Ctrl or CMD to deselect cutters.",
+        "Press Enter to finish."
+      ],
+      "tip": "Use Untrim to remove a trimming boundary from a surface.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/split.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "srfpts": {
       "title": "Control points",
@@ -669,25 +1502,57 @@
       "status": "rules"
     },
     "sweep1": {
-      "title": "Sweep",
-      "plain": "Slides a cross-section along a path, like piping icing.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Sweep along one rail",
+      "plain": "Make a surface through cross-section curves along one curve that defines an edge.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select one rail curve.",
+        "Select cross-section curves in the order the surface should pass through them.",
+        "Adjust curve seams if multiple closed cross-sections are selected.",
+        "Press Enter to continue."
+      ],
+      "tip": "Freeform is the default frame style.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sweep1.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "sweep2": {
-      "title": "Sweep",
-      "plain": "Slides a cross-section along a path, like piping icing.",
-      "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "title": "Sweep along two rails",
+      "plain": "Make a surface through cross-section curves between two curves that define its edges.",
+      "topic": "Changing shapes",
+      "steps": [
+        "Select two curves as the rails.",
+        "Select cross-section curves in the order the surface should pass through them.",
+        "Adjust seams for closed curves.",
+        "Press Enter to continue."
+      ],
+      "tip": "With one section curve, the entire rail lengths are used for the surface.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/sweep2.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "trim": {
-      "title": "Trim",
-      "plain": "Cuts off the part of a line that sticks past another line.",
+      "title": "Trim away parts",
+      "plain": "Cut and delete selected parts of an object where they meet another object.",
       "topic": "Changing shapes",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the cutting objects.",
+        "Select the parts to remove.",
+        "Shift-click near a curve end to extend it to the cutting objects."
+      ],
+      "tip": "If selecting parts is difficult, use Split, then delete the unwanted parts.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/trim.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "tsinsertedgeexact": {
       "title": "Smooth shapes (mesh/SubD)",
@@ -711,32 +1576,67 @@
       "status": "rules"
     },
     "tweencurves sample points": {
-      "title": "In-between curves",
-      "plain": "Draws in-between curves that blend from one curve to another.",
+      "title": "Create curves between curves",
+      "plain": "Create curves between two open or closed curves to make intermediate shapes.",
       "topic": "Drawing",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select the first curve.",
+        "Select the second curve.",
+        "Adjust the curves if necessary.",
+        "Click a curve endpoint to change its direction."
+      ],
+      "tip": "SampleNumber can be set from 2 to 9999.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/tweencurves.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "undo": {
-      "title": "Undo",
-      "plain": "Takes back your last action. Press again to go further back.",
+      "title": "Undo a change",
+      "plain": "Reverse recent changes to objects when you want to return to an earlier result.",
       "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Undo the recent change."
+      ],
+      "tip": "File, viewport, and construction-plane changes cannot be undone with Undo.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/undo.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "undoview": {
-      "title": "Undo",
-      "plain": "Takes back your last action. Press again to go further back.",
-      "topic": "Undo, copy & paste",
-      "steps": [],
-      "status": "rules"
+      "title": "Undo a view change",
+      "plain": "Reverse recent changes to the view when you want to return to an earlier view.",
+      "topic": "Looking around",
+      "steps": [
+        "Undo the recent view change."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/undoview.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "ungroup": {
-      "title": "Ungroup",
-      "plain": "Splits a group back into separate pieces.",
+      "title": "Ungroup selected objects",
+      "plain": "Remove the group status from a selected group so its objects are no longer grouped.",
       "topic": "Layers & groups",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Select a group."
+      ],
+      "tip": "UngroupAll also ungroups nested groups at once.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/group.htm#Ungroup",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "units": {
       "title": "Units",
@@ -746,67 +1646,147 @@
       "status": "rules"
     },
     "unlock": {
-      "title": "Unlock",
-      "plain": "Lets you pick and change locked things again.",
+      "title": "Unlock objects",
+      "plain": "Unlocks all locked objects so you can edit them again.",
       "topic": "Show, hide & lock",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Enter the name of a set of locked objects to unlock."
+      ],
+      "tip": "Type -Unlock to access command-line options.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/lock.htm#Unlock",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "viewportproperties": {
-      "title": "Viewports",
-      "plain": "Switches to (or sets up) the view windows on screen.",
-      "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "title": "Manage viewport properties",
+      "plain": "Open the View page in the Properties panel to manage viewport properties.",
+      "topic": "Panels & help",
+      "steps": [
+        "View the View page in the Properties panel.",
+        "For command-line options, type a hyphen before the command name.",
+        "Set camera, target, lens, rotation, projection, size, title, or wallpaper options."
+      ],
+      "tip": "Toggle changes projection between Parallel and Perspective.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/viewportproperties.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom": {
-      "title": "Zoom",
-      "plain": "Moves closer to or farther from your work.",
+      "title": "Zoom the view",
+      "plain": "Move the viewport camera toward or away from a target point to see more or less of your model.",
       "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Choose Window to draw a rectangle defining the view.",
+        "Choose All, Extents, Selected, or another documented option.",
+        "For Dynamic, drag the mouse up or down to zoom."
+      ],
+      "tip": "Window is the default option.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom all extents": {
-      "title": "Zoom to everything",
-      "plain": "Zooms out so you can see everything at once.",
+      "title": "Show all objects everywhere",
+      "plain": "Show all objects in every viewport so the whole model is visible.",
       "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Choose All.",
+        "Choose Extents."
+      ],
+      "tip": "Shortcut: Ctrl (CMD) + Alt + E.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom all selected": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
+      "title": "Show selected objects everywhere",
+      "plain": "Show all selected objects in every viewport so you can view them together.",
+      "topic": "Looking around",
+      "steps": [
+        "Choose All.",
+        "Choose Selected."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom extents": {
-      "title": "Zoom to everything",
-      "plain": "Zooms out so you can see everything at once.",
+      "title": "Show all objects",
+      "plain": "Show all objects in the current view so the whole model is visible.",
       "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Choose Extents."
+      ],
+      "tip": "Shortcut: Ctrl (CMD) + Shift + E.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom selected": {
-      "title": "Select",
-      "plain": "Picks things so you can work with them.",
-      "topic": "Picking things",
-      "steps": [],
-      "status": "rules"
+      "title": "Show selected objects",
+      "plain": "Show all selected objects in the current view so you can focus on them.",
+      "topic": "Looking around",
+      "steps": [
+        "Choose Selected."
+      ],
+      "tip": "",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom target": {
-      "title": "Zoom",
-      "plain": "Moves closer to or farther from your work.",
+      "title": "Zoom around a target",
+      "plain": "Zoom toward or away from a chosen center point, especially useful for rotating a perspective view around that point.",
       "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Choose Target.",
+        "Pick a location for the view center.",
+        "Drag a rectangular window to define the zoom."
+      ],
+      "tip": "Afterward, rotating the view rotates the scene around the target.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     },
     "zoom window": {
-      "title": "Zoom window",
-      "plain": "Drag a box around an area to zoom into just that part.",
+      "title": "Zoom to a window",
+      "plain": "Zoom to the area inside a rectangle so you can focus on part of your drawing.",
       "topic": "Looking around",
-      "steps": [],
-      "status": "rules"
+      "steps": [
+        "Drag a rectangle in the viewport to define the view."
+      ],
+      "tip": "Window is the default Zoom option.",
+      "kind": "command",
+      "basis": "docs",
+      "source": "https://docs.mcneel.com/rhino/8/help/en-us/commands/zoom.htm",
+      "issue": "",
+      "status": "ai-checked",
+      "writer": "openai/gpt-5.6-luna"
     }
   }
 }

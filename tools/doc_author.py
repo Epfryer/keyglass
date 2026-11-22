@@ -2,6 +2,7 @@
 
 usage:
   python tools/doc_author.py --app autocad [--only-status rules] [--limit N] [--dry-run]
+  python tools/doc_author.py --app notepad --from-discovered notepad.exe --app-name Notepad   (no docs: status "ai-guess")
       [--writer openai/gpt-5.6-luna] [--checker anthropic/claude-haiku-5.5]
 
 Steps per command:
@@ -13,7 +14,7 @@ Steps per command:
      otherwise "ai-unreviewed" with the reason in "issue". "reviewed" and "hand_edited" entries are never touched.
      Commands with no official page are left as they are and listed at the end.
 Model choice: see docs/explanations.md (benchmark). Key: OPENROUTER_API_KEY env or Hermes .env. Never printed.
-Only AutoCAD has a doc source so far.
+Doc sources: AutoCAD (Autodesk help), Rhino (docs.mcneel.com), Photoshop (Adobe help, archived copies in sources/).
 """
 import argparse, concurrent.futures as cf, html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 
@@ -25,7 +26,7 @@ TOPICS = ["Files & saving", "Undo, copy & paste", "Picking things", "Looking aro
           "Painting & touch-up", "Color & light", "Panels & help", "Other"]
 
 WRITER = f"""You write the explanations in KeyGlass, a shortcut guide for complete beginners ("For Dummies", but modern and calm).
-For each AutoCAD LT command or setting you get the OFFICIAL documentation text. Use ONLY facts from that text; never add facts,
+For each {{APP}} command, tool or setting you get the OFFICIAL documentation text. Use ONLY facts from that text; never add facts,
 shortcuts, defaults or history that the text does not state. Write for someone who has never used CAD: no jargon, or explain it in 3 words.
 Return strict JSON {{"items":[{{"id","kind","title","plain","steps","tip","topic","basis","issue"}}]}}:
 - kind: "command", "setting" (a system variable you switch/set), "panel" (opens/closes a palette), or "obsolete" (removed).
@@ -37,6 +38,7 @@ Return strict JSON {{"items":[{{"id","kind","title","plain","steps","tip","topic
 - basis: "docs" if the doc covers it, "guess" if the doc is about something else.
 - issue: empty, or a short note for the human reviewer about a real doubt. Do NOT mention AutoCAD vs AutoCAD LT; that is tracked separately.
 """
+APP_NAMES = {"autocad": "AutoCAD LT", "rhino": "Rhino 8", "photoshop": "Adobe Photoshop"}
 
 CHECKER = """You fact-check beginner help text against its SOURCE (official documentation). For each item, list every statement in
 title/plain/steps/tip that the SOURCE does not support or contradicts. Wording simplifications are fine; new facts are not.
@@ -88,6 +90,56 @@ def autocad_doc(cid):
     return None
 
 
+def rhino_doc(cid):
+    """McNeel's Rhino 8 command page (docs.mcneel.com), or None."""
+    names = [re.sub(r"[^a-z0-9]", "", cid.lower()), re.sub(r"[^a-z0-9]", "", cid.split()[0].lower())]
+    t = url = word = None
+    for word in dict.fromkeys(n for n in names if n):
+        url = f"https://docs.mcneel.com/rhino/8/help/en-us/commands/{word}.htm"
+        try:
+            h = get(url)
+            m = re.search(r'(?i)http-equiv="refresh"[^>]*url=([^"\'>]+)', h)
+            if m:  # moved pages: "Redirecting to topic" -> follow to the real page (and its #section)
+                target = urllib.parse.urljoin(url, m.group(1))
+                page, _, anchor = target.partition("#")
+                h = get(page); url = target
+                if anchor:
+                    i = h.find(f'id="{anchor}"') if f'id="{anchor}"' in h else h.find(f'name="{anchor}"')
+                    if i > 0: h = h[max(0, h.rfind("<", 0, i)):]
+            t = text_of(h); break
+        except Exception:
+            t = None
+    if not t or "Redirecting to topic" in t[:3000]: return None
+    t = re.sub(r"^.*?(?=The \w+ command)", "", t, count=1, flags=re.S) or t  # drop toolbar/menu chrome
+    return {"title": f"Rhino 8 help: {word}", "url": url, "text": t[:15000]} if len(t) > 80 else None
+
+
+_PS = None
+
+
+def photoshop_doc(cid):
+    """Snippets about a Photoshop tool/action from Adobe's tools page and shortcut list (archived copies in sources/)."""
+    global _PS
+    if _PS is None:
+        d = os.path.join(ROOT, "packs", "explain", "sources")
+        _PS = [open(os.path.join(d, f), encoding="utf-8").read() for f in ("photoshop-tools.txt", "photoshop-shortcuts.txt") if os.path.exists(os.path.join(d, f))]
+    if not _PS: return None
+    words = [w for w in re.split(r"[^a-z0-9%]+", cid.lower()) if len(w) > 2 and w not in ("tool", "tools", "the", "and")]
+    if not words: return None
+    snips = []
+    tools, shortcuts = (_PS + ["", ""])[:2]
+    for l in tools.splitlines():              # sentences describing the tool
+        if all(w in l.lower() for w in words[:2]): snips.append("TOOLS PAGE: " + l.strip())
+    for l in shortcuts.splitlines():          # whole shortcut rows only (no neighbouring rows)
+        if all(w in l.lower() for w in words[:2]): snips.append("SHORTCUT: " + l.strip())
+    if not snips: return None
+    return {"title": "Adobe Photoshop help (tools page + default shortcuts, archived 2025)",
+            "url": "https://helpx.adobe.com/photoshop/using/tools.html", "text": "\n".join(dict.fromkeys(snips))[:6000]}
+
+
+DOC_SOURCES = {"autocad": autocad_doc, "rhino": rhino_doc, "photoshop": photoshop_doc}
+
+
 def chat(key, model, system, user, timeout=240):
     body = {"model": model, "temperature": 0.2, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
@@ -115,6 +167,55 @@ def atomic_json(path, data):
     os.replace(tmp, path)
 
 
+MENU_WRITER = f"""You write the explanations in KeyGlass, a shortcut guide for complete beginners ("For Dummies", but modern and calm).
+You get menu items that KeyGlass read from a Windows program's own menus: the menu path and its shortcut. There is no
+documentation, so explain only what a menu item with that name does in that kind of program, in the plainest words.
+If the name is ambiguous or program-specific, keep it general and set "unsure": true. Never invent extra shortcuts or options.
+Return strict JSON {{"items":[{{"id","title","plain","topic","unsure"}}]}}:
+- title: <= 40 chars, verb-first ("Save your file"). plain: ONE sentence <= 20 words. topic: one of {TOPICS}.
+"""
+
+
+def explain_id(command):
+    """Same as explainId() in src/plain.ts."""
+    return " ".join(w for w in (re.sub(r"^[*_!'\-]+", "", x) for x in command.split()) if w).lower()
+
+
+def from_discovered(a, key):
+    """Explanations for an app with no pack, from the shortcuts KeyGlass read out of its menus (no docs -> 'ai-guess')."""
+    exe = a.from_discovered.lower()
+    disc = os.path.join(os.environ.get("APPDATA", ""), "KeyGlass", "discovered", f"{exe}.json")
+    if not os.path.exists(disc): sys.exit(f"No discovered shortcuts for {exe} yet. Open the guide over that app once.")
+    found = [f for f in json.load(open(disc, encoding="utf-8")).get("found", []) if f.get("kind") != "keytip"]
+    path = os.path.join(ROOT, "packs", "explain", f"{a.app.replace(':', '_')}.json")
+    E = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"schema": 1, "app": a.app, "generated": "menus", "entries": {}}
+    items = {}
+    for f in found:
+        cmd = f["path"].split(" > ")[-1].strip()
+        i = explain_id(cmd)
+        if i and i not in items and E["entries"].get(i, {}).get("status") not in ("reviewed",) and not E["entries"].get(i, {}).get("hand_edited"):
+            items[i] = {"id": i, "menu_path": f["path"], "shortcut": f["keys"]}
+    print(f"{a.app}: {len(items)} menu items from {exe}")
+    if a.dry_run or not items: return 0
+    name = a.app_name or exe.rsplit(".", 1)[0].title()
+    prompt = MENU_WRITER + f"\nThe program is: {name} ({exe})."
+    ids = list(items); cost = 0.0; out = {}
+    with cf.ThreadPoolExecutor(3) as ex:
+        for got, c in ex.map(lambda b: chat(key, a.writer, prompt, json.dumps({"items": [items[i] for i in b]}, ensure_ascii=False)), [ids[j:j + 20] for j in range(0, len(ids), 20)]):
+            cost += c
+            for it in got:
+                if isinstance(it, dict) and it.get("id") in items: out[it["id"]] = it
+    for i, o in out.items():
+        if not str(o.get("title") or "").strip() or not str(o.get("plain") or "").strip(): continue
+        E["entries"][i] = {"title": str(o["title"]).strip()[:60], "plain": str(o["plain"]).strip(), "topic": o.get("topic") if o.get("topic") in TOPICS else "Other",
+                           "steps": [], "tip": "", "kind": "command", "basis": "menu", "source": f"{name} menu: {items[i]['menu_path']}",
+                           "issue": "Written from the menu name only; no documentation." + (" Unsure." if o.get("unsure") else ""),
+                           "status": "ai-guess", "writer": a.writer}
+    atomic_json(path, E)
+    print(f"saved {len(out)} to {os.path.relpath(path, ROOT)}; ${cost:.3f}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", default="autocad")
@@ -123,10 +224,17 @@ def main(argv=None):
     ap.add_argument("--writer", default="openai/gpt-5.6-luna")
     ap.add_argument("--checker", default="anthropic/claude-haiku-5.5")
     ap.add_argument("--context-chars", type=int, default=3000, help="how much of each doc page the writer sees")
+    ap.add_argument("--refetch", action="store_true", help="fetch every doc again instead of using the cache")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--from-discovered", metavar="EXE", help="no docs: explain the shortcuts read from this exe's menus (e.g. notepad.exe)")
+    ap.add_argument("--app-name", help="display name for --from-discovered (e.g. Notepad)")
     a = ap.parse_args(argv)
-    if a.app != "autocad":
-        sys.exit("Only AutoCAD has an official doc source so far.")
+    if a.from_discovered:
+        return from_discovered(a, api_key())
+    if a.app not in DOC_SOURCES:
+        sys.exit(f"No official doc source for {a.app} yet (have: {', '.join(DOC_SOURCES)}).")
+    find_doc = DOC_SOURCES[a.app]
+    writer_prompt = WRITER.replace("{APP}", APP_NAMES[a.app])
     path = os.path.join(ROOT, "packs", "explain", f"{a.app}.json")
     srcp = os.path.join(ROOT, "packs", "explain", "sources", f"{a.app}-docs.json")
     E = json.load(open(path, encoding="utf-8"))
@@ -139,9 +247,10 @@ def main(argv=None):
 
     t0 = time.time()
     # retry earlier misses; refetch pages cached shorter than the context we now want
-    need = [k for k in todo if not docs.get(k) or (len(docs[k].get("text", "")) in (3500,) and a.context_chars > 3000)]
+    need = [k for k in todo if not docs.get(k) or (len(docs[k].get("text", "")) in (3500,) and a.context_chars > 3000)
+            or a.refetch or "Redirecting to topic" in docs[k].get("text", "")[:3000]]
     with cf.ThreadPoolExecutor(8) as ex:
-        for k, d in zip(need, ex.map(autocad_doc, need)):
+        for k, d in zip(need, ex.map(find_doc, need)):
             docs[k] = d
     os.makedirs(os.path.dirname(srcp), exist_ok=True)
     atomic_json(srcp, docs)
@@ -157,7 +266,7 @@ def main(argv=None):
     batches = [have[i:i + per] for i in range(0, len(have), per)]
     cost = 0.0
     def write(b):
-        return chat(key, a.writer, WRITER, json.dumps({"items": [payload[k] for k in b]}, ensure_ascii=False))
+        return chat(key, a.writer, writer_prompt, json.dumps({"items": [payload[k] for k in b]}, ensure_ascii=False))
     out = {}
     with cf.ThreadPoolExecutor(3) as ex:
         for got, c in ex.map(write, batches):
@@ -182,7 +291,7 @@ def main(argv=None):
         title, plain = str(o.get("title") or "").strip(), str(o.get("plain") or "").strip()
         if not title or not plain: continue
         v = verdict.get(k, {"ok": False, "problems": "not fact-checked"})
-        full_only = "[full AutoCAD doc]" in docs[k]["title"] or "[ACD" in docs[k]["title"]
+        full_only = a.app == "autocad" and ("[full AutoCAD doc]" in docs[k]["title"] or "[ACD" in docs[k]["title"])
         own = str(o.get("issue") or "").strip()
         if re.search(r"(?i)full AutoCAD|AutoCAD LT|not exist in LT", own): own = ""
         issue = "; ".join(x for x in [own, "" if v.get("ok") else f"Checker: {v.get('problems') or 'flagged'}"] if x)
@@ -193,7 +302,7 @@ def main(argv=None):
                            "steps": [str(s).strip() for s in (o.get("steps") or []) if str(s).strip()][:4],
                            "tip": str(o.get("tip") or "").strip(), "kind": o.get("kind") or "command", "basis": basis,
                            "source": docs[k]["url"], "issue": issue, "status": status, "writer": a.writer,
-                           "editions": "AutoCAD (not LT)" if full_only else "AutoCAD and AutoCAD LT"}
+                           **({"editions": "AutoCAD (not LT)" if full_only else "AutoCAD and AutoCAD LT"} if a.app == "autocad" else {})}
     atomic_json(path, E)
     print(f"saved: {counts['ai-checked']} ai-checked, {counts['ai-unreviewed']} ai-unreviewed; total ${cost + ccost:.3f}; {round(time.time() - t0)} s")
     if nodoc: print("no official page (left unchanged):", ", ".join(nodoc))

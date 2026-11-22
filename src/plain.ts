@@ -294,6 +294,8 @@ export interface Explained {
   steps?: string[]; // what the app asks next, in order
   tip?: string; // one "good to know" line
   editions?: string; // e.g. "AutoCAD (not LT)"
+  /** Written from the menu name only (no official docs). */
+  guess?: boolean;
 }
 
 /** One reviewed explanation as stored in packs/explain/<app>.json. */
@@ -302,7 +304,7 @@ export interface ExplainDataEntry {
   plain: string | null;
   topic: string | null;
   steps: string[];
-  status: "rules" | "ai-unreviewed" | "ai-checked" | "reviewed" | "unknown";
+  status: "rules" | "ai-unreviewed" | "ai-checked" | "ai-guess" | "reviewed" | "unknown";
   unsure?: boolean;
   tip?: string;
   kind?: string;
@@ -402,7 +404,8 @@ export function explainFromData(b: Binding, data?: ExplainData | null): Explaine
     const steps = (entry.steps ?? []).map((s) => s.trim()).filter(Boolean);
     const tip = entry.tip?.trim() || undefined;
     const editions = entry.editions?.trim() || undefined;
-    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}) };
+    const guess = entry.status === "ai-guess";
+    return { title, plain, topic, known: true, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}), ...(guess ? { guess } : {}) };
   }
   return explain(b);
 }
@@ -413,5 +416,6 @@ export function moreLines(ex: Explained): string[] {
   if (ex.steps?.length) out.push(`Then: ${ex.steps.map((x) => x.replace(/\.$/, "")).join(" → ")}`);
   if (ex.tip) out.push(`Tip: ${ex.tip}`);
   if (ex.editions && /not LT/i.test(ex.editions)) out.push("Only in full AutoCAD, not AutoCAD LT.");
+  if (ex.guess) out.push("Best guess from the menu name, not from the app's help.");
   return out;
 }

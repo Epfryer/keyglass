@@ -1,0 +1,482 @@
+SOURCE: Adobe, Photoshop tools (helpx.adobe.com/photoshop/using/tools.html), as archived by the Wayback Machine 2025-06-17.
+User Guide 
+ Cancel 
+ Tool galleries
+ Search 
+ Last updated on 
+ Dec 3, 2024 
+ Photoshop 
+ Open on web 
+ Photoshop User Guide 
+ Introduction to Photoshop
+ Dream it. Make it. 
+ What's new in Photoshop 
+ Edit your first photo 
+ Create documents 
+ Photoshop | Common Questions 
+ Photoshop system requirements 
+ Photoshop system requirements 
+ Get to know Photoshop 
+ Keep Photoshop up to date 
+ Photoshop and other Adobe products and services
+ Work with Illustrator artwork in Photoshop 
+ Work with Photoshop files in InDesign 
+ Substance 3D Materials for Photoshop 
+ Use the Capture in-app extension in Photoshop 
+ Photoshop on mobile (not available in mainland China)
+ User guide 
+ What's New  
+ Technical requirements     
+ Photoshop on the iPad (not available in mainland China)
+ Photoshop on the iPad | Common questions 
+ Get to know the workspace 
+ System requirements | Photoshop on the iPad 
+ Create, open, and export documents 
+ Add photos 
+ Work with layers 
+ Draw and paint with brushes 
+ Make selections and add masks 
+ Retouch your composites 
+ Work with adjustment layers 
+ Adjust the tonality of your composite with Curves 
+ Apply transform operations 
+ Crop and rotate your composites 
+ Rotate, pan, zoom, and reset the canvas 
+ Work with Type layers 
+ Work with Photoshop and Lightroom 
+ Get missing fonts in Photoshop on the iPad 
+ Japanese Text in Photoshop on the iPad 
+ Manage app settings 
+ Touch shortcuts and gestures 
+ Keyboard shortcuts 
+ Edit your image size 
+ Livestream as you create in Photoshop on the iPad 
+ Correct imperfections with the Healing Brush 
+ Create brushes in Capture and use them in Photoshop on the iPad 
+ Work with Camera Raw files 
+ Create and work with Smart Objects 
+ Adjust exposure in your images with Dodge and Burn 
+ Auto adjustment commands in Photoshop on the iPad 
+ Smudge areas in your images with Photoshop on the iPad 
+ Saturate or desaturate your images using Sponge tool 
+ Content aware fill for iPad 
+ Photoshop on the web (not available in mainland China)
+ User guide 
+ What's new in Photoshop 
+ Technical requirements 
+ Common questions 
+ Draw and edit Shapes 
+ Work with anyone on the web 
+ Photoshop (beta) (not available in mainland China)
+ Get started with Creative Cloud Beta apps 
+ Photoshop (beta) on the desktop 
+ Reference Image 
+ Generative AI (not available in mainland China) 
+ Common questions on generative AI in Photoshop 
+ Generative Fill in Photoshop on the desktop 
+ Generate Image with descriptive text prompts 
+ Generative Expand in Photoshop on the desktop 
+ Replace background with Generate background 
+ Get new variations with Generate Similar 
+ Generative Fill in Photoshop on the iPad 
+ Generative Expand in Photoshop on the iPad 
+ Generative AI features in Photoshop on the web 
+ Content authenticity (not available in mainland China)
+ Content credentials in Photoshop 
+ Identity and provenance for NFTs 
+ Connect accounts for creative attribution 
+ Cloud documents (not available in mainland China)
+ Photoshop cloud documents | Common questions 
+ Photoshop cloud documents | Workflow questions 
+ Manage and work with cloud documents in Photoshop 
+ Upgrade cloud storage for Photoshop 
+ Unable to create or save a cloud document 
+ Solve Photoshop cloud document errors 
+ Collect cloud document sync logs 
+ Invite others to edit your cloud documents 
+ Share files and comment in-app 
+ Workspace
+ Workspace basics 
+ Preferences 
+ Learn faster with the Photoshop Discover Panel 
+ Create documents 
+ Place files 
+ Default keyboard shortcuts 
+ Customize keyboard shortcuts 
+ Tool galleries 
+ Performance preferences 
+ Contextual Task Bar 
+ Use tools 
+ Presets 
+ Grid and guides 
+ Touch gestures 
+ Use the Touch Bar with Photoshop 
+ Touch capabilities and customizable workspaces 
+ Technology previews 
+ Metadata and notes 
+ Place Photoshop images in other applications 
+ Rulers 
+ Show or hide non-printing Extras 
+ Specify columns for an image 
+ Undo and history 
+ Panels and menus 
+ Position elements with snapping 
+ Position with the Ruler tool 
+ Image and color basics
+ How to resize images 
+ Work with raster and vector images 
+ Image size and resolution 
+ Acquire images from cameras and scanners 
+ Create, open, and import images 
+ View images 
+ Invalid JPEG Marker error | Opening images 
+ Viewing multiple images 
+ Customize color pickers and swatches 
+ High dynamic range images 
+ Match colors in your image 
+ Convert between color modes 
+ Color modes 
+ Erase parts of an image 
+ Blending modes 
+ Choose colors 
+ Customize indexed color tables 
+ Image information 
+ Distort filters are unavailable 
+ About color 
+ Color and monochrome adjustments using channels 
+ Choose colors in the Color and Swatches panels 
+ Sample 
+ Color mode or Image mode 
+ Color cast 
+ Add a conditional mode change to an action 
+ Add swatches from HTML CSS and SVG 
+ Bit depth and preferences 
+ Layers
+ Layer basics 
+ Nondestructive editing 
+ Create and manage layers and groups 
+ Select, group, and link layers 
+ Place images into frames 
+ Layer opacity and blending 
+ Mask layers 
+ Apply Smart Filters 
+ Layer comps 
+ Move, stack, and lock layers 
+ Mask layers with vector masks 
+ Manage layers and groups 
+ Layer effects and styles 
+ Edit layer masks 
+ Extract assets 
+ Reveal layers with clipping masks 
+ Generate image assets from layers 
+ Work with Smart Objects 
+ Blending modes 
+ Combine multiple images into a group portrait 
+ Combine images with Auto-Blend Layers 
+ Align and distribute layers 
+ Copy CSS from layers 
+ Load selections from a layer or layer mask's boundaries 
+ Knockout to reveal content from other layers 
+ Selections
+ Get started with selections 
+ Make selections in your composite 
+ Select and Mask workspace 
+ Select with the marquee tools 
+ Select with the lasso tools 
+ Adjust pixel selections 
+ Move, copy, and delete selected pixels 
+ Create a temporary quick mask 
+ Select a color range in an image 
+ Convert between paths and selection borders 
+ Channel basics 
+ Save selections and alpha channel masks 
+ Select the image areas in focus 
+ Duplicate, split, and merge channels 
+ Channel calculations 
+ Image adjustments
+ Replace object colors 
+ Perspective warp 
+ Reduce camera shake blurring 
+ Healing brush examples 
+ Export color lookup tables 
+ Adjust image sharpness and blur 
+ Understand color adjustments 
+ Apply a Brightness/Contrast adjustment 
+ Adjust shadow and highlight detail 
+ Levels adjustment 
+ Adjust hue and saturation 
+ Adjust vibrance 
+ Adjust color saturation in image areas 
+ Make quick tonal adjustments 
+ Apply special color effects to images 
+ Enhance your image with color balance adjustments 
+ High dynamic range images 
+ View histograms and pixel values 
+ Match colors in your image 
+ Crop and straighten photos 
+ Convert a color image to black and white 
+ Adjustment and fill layers 
+ Curves adjustment 
+ Blending modes 
+ Target images for press 
+ Adjust color and tone with Levels and Curves eyedroppers 
+ Adjust HDR exposure and toning 
+ Dodge or burn image areas 
+ Make selective color adjustments 
+ Adobe Camera Raw
+ Camera Raw system requirements 
+ What's new in Camera Raw 
+ Introduction to Camera Raw 
+ Create panoramas 
+ Supported lenses 
+ Vignette, grain, and dehaze effects in Camera Raw 
+ Default keyboard shortcuts 
+ Automatic perspective correction in Camera Raw 
+ Radial Filter in Camera Raw 
+ Manage Camera Raw settings 
+ Open, process, and save images in Camera Raw 
+ Repair images with the Enhanced Spot Removal tool in Camera Raw 
+ Rotate, crop, and adjust images 
+ Adjust color rendering in Camera Raw 
+ Process versions in Camera Raw 
+ Make local adjustments in Camera Raw 
+ Image repair and restoration
+ Remove Tool 
+ Remove objects from your photos with Content-Aware Fill 
+ Content-Aware Patch and Move 
+ Retouch and repair photos 
+ Correct image distortion and noise 
+ Basic troubleshooting steps to fix most issues 
+ Image enhancement and transformation
+ Replace sky in your images 
+ Transform objects 
+ Adjust crop, rotation, and canvas size 
+ How to crop and straighten photos 
+ Create and edit panoramic images 
+ Warp images, shapes, and paths 
+ Vanishing Point 
+ Content-aware scaling 
+ Transform images, shapes, and paths 
+ Drawing and painting
+ Paint symmetrical patterns 
+ Draw rectangles and modify stroke options 
+ About drawing 
+ Draw and edit shapes 
+ Painting tools 
+ Create and modify brushes 
+ Blending modes 
+ Add color to paths 
+ Edit paths 
+ Paint with the Mixer Brush 
+ Brush presets 
+ Gradients 
+ Gradient interpolation 
+ Fill and stroke selections, layers, and paths 
+ Draw with the Pen tools 
+ Create patterns 
+ Generate a pattern using the Pattern Maker 
+ Manage paths 
+ Manage pattern libraries and presets 
+ Draw or paint with a graphics tablet 
+ Create textured brushes 
+ Add dynamic elements to brushes 
+ Gradient 
+ Paint stylized strokes with the Art History Brush 
+ Paint with a pattern 
+ Sync presets on multiple devices 
+ Migrate presets, actions, and settings 
+ Text
+ Add and edit the text 
+ Unified Text Engine 
+ Work with OpenType SVG fonts 
+ Format characters 
+ Format paragraphs 
+ How to create type effects 
+ Edit text 
+ Line and character spacing 
+ Arabic and Hebrew type 
+ Fonts 
+ Troubleshoot fonts 
+ Asian type 
+ Create type 
+ Filters and effects
+ Use the Blur Gallery 
+ Filter basics 
+ Filter effects reference 
+ Add Lighting Effects 
+ Use the Adaptive Wide Angle filter 
+ Use the Oil Paint filter 
+ Use the Liquify filter 
+ Layer effects and styles 
+ Apply specific filters 
+ Smudge image areas 
+ Saving and exporting
+ Save your files in Photoshop 
+ Export your files in Photoshop 
+ Supported file formats 
+ Save files in graphics formats 
+ Move designs between Photoshop and Illustrator 
+ Save and export video and animations 
+ Save PDF files 
+ Digimarc copyright protection 
+ Color Management
+ Understanding color management 
+ Keeping colors consistent 
+ Color settings 
+ Duotones 
+ Work with color profiles 
+ Color-managing documents for online viewing 
+ Color-managing documents when printing 
+ Color-managing imported images 
+ Proofing colors 
+ Web, screen, and app design
+ Photoshop for design 
+ Artboards 
+ Device Preview 
+ Copy CSS from layers 
+ Slice web pages 
+ HTML options for slices 
+ Modify slice layout 
+ Work with web graphics 
+ Create web photo galleries 
+ Video and animation
+ Video editing in Photoshop 
+ Edit video and animation layers 
+ Video and animation overview 
+ Preview video and animations 
+ Paint frames in video layers 
+ Import video files and image sequences 
+ Create frame animations 
+ Creative Cloud 3D Animation (Preview) 
+ Create timeline animations 
+ Create images for video 
+ Printing
+ Print 3D objects 
+ Print from Photoshop 
+ Print with color management 
+ Contact Sheets and PDF Presentations 
+ Print photos in a picture package layout 
+ Print spot colors 
+ Print images to a commercial printing press 
+ Improve color prints from Photoshop 
+ Troubleshoot printing problems | Photoshop 
+ Automation
+ Creating actions 
+ Create data-driven graphics 
+ Scripting 
+ Process a batch of files 
+ Play and manage actions 
+ Add conditional actions 
+ About actions and the Actions panel 
+ Record tools in actions 
+ Add a conditional mode change to an action 
+ Photoshop UI toolkit for plug-ins and scripts 
+ Troubleshooting
+ Fixed issues  
+ Known issues 
+ Optimize Photoshop performance 
+ Basic troubleshooting 
+ Troubleshoot crash or freeze 
+ Troubleshoot program errors 
+ Troubleshoot scratch disk full errors 
+ Troubleshoot scratch disk full errors 
+ Troubleshoot GPU and graphics driver issues 
+ Find missing tools 
+ Photoshop 3D | Common questions around discontinued features 
+     As of July 2024, Photoshop’s legacy 3D features have been removed. However, now in the Photoshop (beta) app you can seamlessly add 3D objects to your 2D Photoshop design using the Adobe Substance 3D Viewer (beta) app.  Click here  for more details.
+ Try it in the app 
+Learn to work with the Tools panel in a few simple steps.
+ Open Photoshop 
+ When you start Photoshop, the Tools panel appears at the left of the screen. Some tools in the Tools panel have options that appear in the context-sensitive options bar.
+ You can expand some tools to show hidden tools beneath them. A small triangle at the lower right of the tool icon signals the presence of hidden tools.
+ You can view information about any tool by positioning the pointer over it. The name of the tool appears in a tooltip below the pointer.
+ Some workspaces shipped with Photoshop CC 2015 and later, customized the toolbar. When you switch to one of such workspaces, some tools may seem missing from the toolbar. To learn how to resolve this issue, see the video below or check out  Tools missing from the toolbar .
+ If you're looking for general information on how to use tools in Photoshop, see Using tools. 
+ Rich tooltips 
+ Figuring out what Photoshop tools do is now easier than ever before! When you hover the pointer over certain tools in the Tools panel, Photoshop displays a description and a short video of the tool in action.
+ You can choose not to view rich tooltips. To do so, deselect the  Preferences  >  Tools  >  Show Rich Tooltips  preference.
+ Customize the toolbar
+ You can customize the Photoshop toolbar to organize tools in a group and do much more.
+ Do one of the following:
+ Select Edit > Toolbar  
+ Long press  , located at the bottom of the toolbar and then select Edit Toolbar .
+ The Customize Toolbar dialog 
+ The Customize Toolbar dialog 
+ In the Customize Toolbar dialog box, do one or more the following:
+ Drag and drop tools and/or groups to re-organize the toolbar.
+ Move excess, unused, or low priority tools to Extra Tools .
+ To access extra tools, long press   at the bottom of the toolbar.
+ To save the custom toolbar, click Save Preset . 
+ To open a previously saved custom toolbar, click Load Preset .
+ To restore the default toolbar, click Restore Defaults .
+ To move all the tools to Extra Tools , click Clear Tools .
+ Select the non-tool widgets to show/hide them at the bottom of the toolbar.
+ A. Show/Hide Extra Tools |  B. Show/Hide Foreground/Background Colors |  C. Show/Hide Quick Mask Mode |  D. Show/Hide Screen Mode 
+ Tool galleries
+ Use the Move Tool  to move a selection or layer. 
+ Use marquee tools, such as Rectangular Marquee , Elliptical Marquee , Single Row , and Single Column , to make rectangular, elliptical, horizontal, and vertical selections.  
+ Use lasso tools, such as Lasso , Polygonal Lasso , and Magnetic Lasso , to make freehand or polygonal (connecting straight lines) selections or those that snap to edges in an image as you drag.  
+ Use selection tools like the Quick Selection ,  Magic Wand , and Object Selection tools to select specific areas of an image.
+ Use stamp tools like the Clone Stamp tool  and  Pattern Stamp tool  to paint with pixels from another part of your image or from a selected pattern.
+ The Crop tool trims images. 
+ The Slice tool creates slices. 
+ The Slice Select tool selects slices. 
+ The Spot Healing Brush tool removes blemishes and objects. 
+ The Healing Brush tool paints with a sample or pattern to repair imperfections in a image. 
+ The Patch tool repairs imperfections in a selected area of an image using a sample or pattern. 
+ The Red Eye tool removes the red reflection caused by a flash. 
+ The Clone Stamp tool paints with a sample of an image. 
+ The Pattern Stamp tool paints with part of an image as a pattern. 
+ The Eraser tool erases pixels and restores parts of an image to a previously saved state. 
+ The Background Eraser tool erases areas to transparency by dragging. 
+ The Magic Eraser tool erases solid-colored areas to transparency with a single click. 
+ The Blur tool blurs hard edges in an image. 
+ The Sharpen tool sharpens soft edges in an image. 
+ The Smudge tool smudges data in an image. 
+ The Dodge tool lightens areas in an image. 
+ The Burn tool darkens areas in an image. 
+ The Sponge tool changes the color saturation of an area. 
+ The Brush tool paints brush strokes. 
+ The Pencil tool paints hard-edged strokes. 
+ The Color Replacement tool replaces a selected color with a new color. 
+ The Mixer Brush tool Simulates realistic painting techniques such as blending canvas colors and varying paint wetness. 
+ The History Brush tool paints a copy of the selected state or snapshot into the current image window. 
+ The Art History Brush tool paints with stylized strokes that simulate the look of different paint styles, using a selected state or snapshot. 
+ The gradient tools create straight-line, radial, angle, reflected, and diamond blends between colors. 
+ The Paint Bucket tool fills similarly colored areas with the foreground color. 
+ The path selection tools make shape or segment selections showing anchor points, direction lines, and direction points. 
+ The type tools create type on an image. 
+ The type mask tools create a selection in the shape of type. 
+ The pen tools let you draw smooth-edged paths. 
+ The shape tools and Line tool draw shapes and lines in a normal layer or a shape layer. 
+ The Custom Shape tool makes customized shapes selected from a custom shape list. 
+ The Hand tool moves an image within its window. 
+ The Rotate View tool non-destructively rotates the canvas. 
+ The Zoom tool magnifies and reduces the view of an image. 
+ The Note tool makes notes that can be attached to an image. 
+ The Eyedropper tool samples colors in an image. 
+ The Color Sampler tool displays color values for up to four areas. 
+ The Ruler tool measures distances, locations, and angles. 
+ The Count tool counts objects in an image. 
+ More like this
+ Tools missing from the toolbar 
+ Quick tips: Find missing Photoshop tools 
+ Get help faster and easier 
+ Sign in 
+ New user?
+ Create an account › 
+ Manage account 
+ Quick links
+ View all your plans 
+ Manage your plans 
+ View quick links
+ Hide quick links
+ Legal Notices    |    Online Privacy Policy 
+ Edit photos anywhere with Photoshop on the web 
+Use text prompts to generate amazing images and more, all available with your Photoshop membership.
+ Open the app 
+ Open the app 
+ Share this page
+ Copied 
+ Language Navigation
+ Language Navigation

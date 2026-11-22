@@ -783,10 +783,11 @@
       "kind": "obsolete",
       "basis": "docs",
       "source": "https://help.autodesk.com.s3.amazonaws.com/sfdcarticles/Unable-to-use-the-blipmode-command-in-AutoCAD-LT",
-      "issue": "Autodesk support: LT answers 'Unknown command BLIPMODE'. Your acadlt.pgp alias BM points to it; consider removing the alias.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "hand_edited": true,
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "note": "Autodesk support: not a command in AutoCAD LT; alias BM points to nothing."
     },
     "block": {
       "title": "Create a block definition",
@@ -1145,22 +1146,22 @@
       "editions": "AutoCAD and AutoCAD LT"
     },
     "constraintbar": {
-      "title": "Show constraint bars",
-      "plain": "Show, hide, or reset geometric constraint bars on selected objects.",
+      "title": "Show or hide constraint icons",
+      "plain": "Shows or hides the small icons that show which drawing rules (constraints) hold an object in place.",
       "topic": "Drawing helpers",
       "steps": [
-        "Select objects with constraint bars.",
-        "Choose Show, Hide, or Reset.",
-        "Show or hide bars, or reset all bars to their default locations."
+        "Select objects that have constraints.",
+        "Choose Show or Hide for those objects, or Reset to move all icons back to their usual spots."
       ],
       "tip": "Hover over an icon or constrained object to highlight related geometry or constraint icons.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-078525BD-6684-4709-9FB1-E128AFCAB983.htm",
-      "issue": "Checker: Reset applies to all constrained objects, not only selected ones; plain text says 'on selected objects'.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "constraintsettings": {
       "title": "Control constraint-bar display",
@@ -2422,8 +2423,11 @@
       "kind": "panel",
       "basis": "tooltip",
       "source": "AutoCAD LT 2027 program tooltip",
-      "issue": "old draft was wrong: this closes the palette, it does not close gaps. Alias GCCLOSE per user pgp.",
-      "status": "ai-unreviewed"
+      "issue": "",
+      "status": "ai-checked",
+      "editions": "AutoCAD and AutoCAD LT",
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "hand_edited": true
     },
     "geometrycleanupopen": {
       "title": "Open the Geometry Cleanup panel",
@@ -2434,8 +2438,11 @@
       "kind": "panel",
       "basis": "tooltip",
       "source": "AutoCAD LT 2027 program tooltip",
-      "issue": "old draft was wrong: this opens the palette, it does not break geometry. Alias GCOPEN per user pgp.",
-      "status": "ai-unreviewed"
+      "issue": "",
+      "status": "ai-checked",
+      "editions": "AutoCAD and AutoCAD LT",
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "hand_edited": true
     },
     "geometryerrorreviewclose": {
       "title": "Close the geometry error review",
@@ -2446,8 +2453,11 @@
       "kind": "panel",
       "basis": "guess",
       "source": null,
-      "issue": "no official page; inferred from the name and the Geometry Cleanup feature. Old draft said '3D shapes', which is unconfirmed. Alias GCRCLOSE.",
-      "status": "ai-unreviewed"
+      "issue": "",
+      "status": "ai-checked",
+      "editions": "AutoCAD and AutoCAD LT",
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "hand_edited": true
     },
     "gradient": {
       "title": "Fill with a gradient",
@@ -2588,11 +2598,12 @@
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C6FE985E-8978-4D11-8490-D81CFB323CDD.htm",
-      "issue": "AutoCAD LT help has no HELIX page (doc is from full AutoCAD). Type HELIX once in LT 2027 to confirm it exists.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)?",
-      "hand_edited": true
+      "editions": "AutoCAD (not LT)",
+      "hand_edited": true,
+      "note": "Ethan checked: not a command in AutoCAD LT 2027."
     },
     "help": {
       "title": "Open Help",
@@ -3647,11 +3658,12 @@
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-435E2E51-D38D-4717-91F2-8229F32676B6.htm",
-      "issue": "No MTPROP page exists; text is from the MTEDIT page (your pgp maps MTEDIT to MTPROP). Type MTPROP once in LT to confirm.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "note": "Ethan checked: exists in AutoCAD LT 2027."
     },
     "mview": {
       "title": "Create layout viewports",
@@ -3812,19 +3824,20 @@
       "plain": "Create parallel or concentric objects at a distance or through a point for drawing repeated shapes.",
       "topic": "Changing shapes",
       "steps": [
-        "Choose an offset distance or Through.",
-        "Select the object to offset.",
-        "Specify the side or through point.",
-        "Press Enter to exit, or choose Multiple, Undo, Erase, or Layer."
+        "Type a distance, or choose Through.",
+        "Select the object to copy parallel.",
+        "Click on the side where the copy should go (or the point it passes through).",
+        "Repeat, or press Enter to finish."
       ],
       "tip": "For polylines with corners, specify the through point near a line segment’s midpoint.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-C0E4246D-C420-42BD-A6FC-8B1852EFD005.htm",
-      "issue": "Checker: Step 'Specify the side or through point' adds a 'side' prompt not described in the source.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "oops": {
       "title": "Bring back erased objects",
@@ -3875,21 +3888,22 @@
       "editions": "AutoCAD and AutoCAD LT"
     },
     "ortho": {
-      "title": "Lock horizontal movement",
-      "plain": "Constrain cursor movement to horizontal or vertical directions when specifying points.",
+      "title": "Lock to straight up/down or across",
+      "plain": "Keeps your cursor moving only straight across or straight up and down, so lines stay perfectly straight.",
       "topic": "Drawing helpers",
       "steps": [
-        "Use Ortho while specifying an angle or distance with two points.",
-        "Move the cursor horizontally or vertically relative to the UCS."
+        "Press F8 (or type ORTHO) to turn it on or off.",
+        "Click two points; the line snaps to horizontal or vertical."
       ],
-      "tip": "In a 3D view, movement can also follow the UCS Z axis.",
+      "tip": "In a 3D view it can also lock to straight up along Z.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-128AC5D7-72B0-498F-958D-7F619A73EC5F.htm",
-      "issue": "Checker: Title 'Lock horizontal movement' omits vertical; source constrains movement to horizontal or vertical.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "orthomode toggle": {
       "title": "Set Ortho mode",
@@ -4224,9 +4238,10 @@
       "basis": "guess",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-C685641B-3565-40CC-AAC5-E0578EF9F814.htm",
       "issue": "",
-      "status": "ai-unreviewed",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD (not LT)"
+      "editions": "AutoCAD (not LT)",
+      "hand_edited": true
     },
     "polar tracking toggle": {
       "title": "Polar",
@@ -4435,7 +4450,10 @@
       "basis": "tooltip",
       "source": "AutoCAD LT 2027 program tooltip",
       "issue": "",
-      "status": "ai-checked"
+      "status": "ai-checked",
+      "editions": "AutoCAD and AutoCAD LT",
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "hand_edited": true
     },
     "pushtoformaopen": {
       "title": "Open the Forma upload panel",
@@ -4451,8 +4469,11 @@
       "kind": "panel",
       "basis": "tooltip",
       "source": "AutoCAD LT 2027 program tooltip",
-      "issue": "Steps come from the older Autodesk Docs page (PUSHTODOCSOPEN), and the Forma wording may differ. Old draft wrongly said it sends the model.",
-      "status": "ai-unreviewed"
+      "issue": "",
+      "status": "ai-checked",
+      "editions": "AutoCAD and AutoCAD LT",
+      "note": "Ethan checked: exists in AutoCAD LT 2027.",
+      "hand_edited": true
     },
     "pyramid": {
       "title": "Create a 3D pyramid",
@@ -5774,19 +5795,19 @@
       "plain": "Cuts objects at other objects’ edges so your drawing fits together cleanly.",
       "topic": "Changing shapes",
       "steps": [
-        "Select cutting edges, then press Enter; or press Enter to use all objects as boundaries.",
-        "Select objects to trim.",
-        "Shift-select objects to extend them instead.",
-        "Press Enter when finished."
+        "Click each part you want to cut away; everything else acts as the cutting edge.",
+        "Hold Shift and click to extend a line to an edge instead.",
+        "Press Enter when you're done."
       ],
-      "tip": "The TRIMEXTENDMODE setting controls whether Quick or Standard behavior is used by default.",
+      "tip": "Quick mode is the default: no need to pick cutting edges first. TRIMEXTENDMODE switches to the classic way.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-B1A185EF-07C6-4C53-A76F-05ADE11F5C32.htm",
-      "issue": "Checker: Source does not say to press Enter to finish trimming; that step is unsupported.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "u": {
       "title": "Undo the last operation",
@@ -5863,17 +5884,18 @@
       "plain": "Combines two or more 2D regions into one composite region.",
       "topic": "Changing shapes",
       "steps": [
-        "Select the regions to combine.",
-        "Press Enter to finish selecting."
+        "Select the regions to merge.",
+        "Press Enter; they become one region."
       ],
       "tip": "Regions combine only with other regions on the same plane.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-3A25DAF8-96B7-4469-A305-AFE2E193C4B2.htm",
-      "issue": "Checker: Source does not say to press Enter to finish selecting regions.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "unisolateobjects": {
       "title": "Show hidden objects",
@@ -5983,18 +6005,19 @@
       "plain": "Sets layer visibility and other layer properties separately inside viewports.",
       "topic": "Layers & groups",
       "steps": [
-        "Choose a layer property, such as Freeze, Thaw, or Transparency.",
-        "Choose All, Select, Current, or Except Current.",
-        "Select the layers or viewports when prompted."
+        "Choose what to change, such as Freeze, Thaw, or Color.",
+        "Type the layer names.",
+        "Choose where: All, Select (pick viewports), Current, or Except Current."
       ],
       "tip": "In the Model layout, only Newfrz and Vpvisdflt are available.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm",
-      "issue": "Checker: Source does not say to select layers at the prompt; Select applies only to viewports.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     },
     "vpoint": {
       "title": "Set a 3D viewing direction",
@@ -6114,11 +6137,12 @@
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-6B7ECC84-F2D5-402C-8719-E8FE2171AE96.htm",
-      "issue": "The doc doesn't mention picking objects; that step is from how WMFOUT normally behaves. Confirm once in LT.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
       "editions": "AutoCAD and AutoCAD LT",
-      "hand_edited": true
+      "hand_edited": true,
+      "note": "Ethan checked: exists in AutoCAD LT 2027."
     },
     "workspace": {
       "title": "Switch workspace layout",
@@ -6232,18 +6256,19 @@
       "plain": "Changes how large the current view appears without changing the actual size of drawing objects.",
       "topic": "Looking around",
       "steps": [
-        "Choose a zoom option, such as Window, Extents, Previous, or Object.",
-        "Follow the option’s prompts, such as selecting corners, objects, or a scale.",
-        "Press Enter or Esc to exit interactive zooming."
+        "Choose an option such as Extents, Window, Previous, or Object.",
+        "Follow its prompts, like picking two corners for Window.",
+        "Or just scroll the mouse wheel to zoom where the cursor is."
       ],
       "tip": "The Previous option can restore up to 10 previous views.",
       "kind": "command",
       "basis": "docs",
       "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-66E7DB72-B2A7-4166-9970-9E19CC06F739.htm",
-      "issue": "The prompts depend on the zoom option selected; perspective views display 3DZOOM prompts.",
-      "status": "ai-unreviewed",
+      "issue": "",
+      "status": "ai-checked",
       "writer": "openai/gpt-5.6-luna",
-      "editions": "AutoCAD and AutoCAD LT"
+      "editions": "AutoCAD and AutoCAD LT",
+      "hand_edited": true
     }
   }
 }

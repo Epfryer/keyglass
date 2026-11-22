@@ -86,3 +86,12 @@ describe("steps and tips from data", () => {
     }
   });
 });
+
+describe("menu-only guesses", () => {
+  it("are labelled as guesses", () => {
+    const data = { schema: 1, app: "exe:notepad.exe", entries: { "word wrap": { title: "Wrap long lines", plain: "Fits long lines inside the window.", topic: "Looking around", status: "ai-guess" as const } } };
+    const ex = explainFromData(sc("Alt+O W", "Word Wrap", "Word Wrap"), data as never);
+    expect(ex.title).toBe("Wrap long lines");
+    expect(moreLines(ex)).toContain("Best guess from the menu name, not from the app's help.");
+  });
+});

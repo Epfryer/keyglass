@@ -15,9 +15,7 @@ import { defaultPos, makeDraggable } from "./widgets/drag";
 import { Backdrop } from "./backdrop";
 import type { ExplainData } from "./plain";
 import { moreLines } from "./plain";
-import autocadExplain from "../packs/explain/autocad.json";
-import rhinoExplain from "../packs/explain/rhino.json";
-import photoshopExplain from "../packs/explain/photoshop.json";
+import { explainFor } from "./explainfiles";
 import { layerOf, parseTrigger } from "./keys";
 import { toRows, type Row } from "./browse";
 
@@ -67,7 +65,7 @@ let gold = new Set<string>();
 let progress: { today: string[]; gold: string[]; queue: string[]; streakWeeks: number } = { today: [], gold: [], queue: [], streakWeeks: 0 };
 
 function explainData(app: string | null): ExplainData | null {
-  return (app === "autocad" ? autocadExplain : app === "rhino" ? rhinoExplain : app === "photoshop" ? photoshopExplain : null) as ExplainData | null;
+  return explainFor(app);
 }
 
 function pickLayer(app: string): Layer {
