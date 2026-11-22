@@ -95,3 +95,15 @@ describe("menu-only guesses", () => {
     expect(moreLines(ex)).toContain("Best guess from the menu name, not from the app's help.");
   });
 });
+
+describe("unchecked explanations are labelled", () => {
+  it("says when the text hasn't been double-checked", () => {
+    const b = { kind: "shortcut" as const, trigger: "Ctrl+Q", command: "Quux", source: "bundled" as const };
+    const data = { schema: 1, app: "x", generated: "t", entries: { quux: { title: "Quux it", plain: "Does quux.", topic: "Other", steps: [], status: "ai-unreviewed" as const } } };
+    const ex = explainFromData(b, data);
+    expect(ex.unchecked).toBe(true);
+    expect(moreLines(ex).join(" ")).toMatch(/not yet double-checked/);
+    data.entries.quux.status = "ai-checked" as never;
+    expect(moreLines(explainFromData(b, data))).toEqual([]);
+  });
+});

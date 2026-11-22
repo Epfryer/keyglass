@@ -296,6 +296,8 @@ export interface Explained {
   editions?: string; // e.g. "AutoCAD (not LT)"
   /** Written from the menu name only (no official docs). */
   guess?: boolean;
+  /** AI-written from the docs but not yet double-checked (status "ai-unreviewed"). */
+  unchecked?: boolean;
   /** Extra everyday words for search only (e.g. the rules text "round a corner" behind a docs-based title). */
   words?: string;
 }
@@ -409,8 +411,9 @@ export function explainFromData(b: Binding, data?: ExplainData | null): Explaine
     const tip = entry.tip?.trim() || undefined;
     const editions = entry.editions?.trim() || undefined;
     const guess = entry.status === "ai-guess";
+    const unchecked = entry.status === "ai-unreviewed";
     const words = [base.title, base.plain, ...(entry.words ?? [])].join(" ");
-    return { title, plain, topic, known: true, words, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}), ...(guess ? { guess } : {}) };
+    return { title, plain, topic, known: true, words, ...(steps.length ? { steps } : {}), ...(tip ? { tip } : {}), ...(editions ? { editions } : {}), ...(guess ? { guess } : {}), ...(unchecked ? { unchecked } : {}) };
   }
   return explain(b);
 }
@@ -422,5 +425,6 @@ export function moreLines(ex: Explained): string[] {
   if (ex.tip) out.push(`Tip: ${ex.tip}`);
   if (ex.editions && /not LT/i.test(ex.editions)) out.push("Only in full AutoCAD, not AutoCAD LT.");
   if (ex.guess) out.push("Best guess from the menu name, not from the app's help.");
+  else if (ex.unchecked) out.push("Written from the app's help, not yet double-checked.");
   return out;
 }
