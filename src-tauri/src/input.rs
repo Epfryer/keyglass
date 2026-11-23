@@ -26,6 +26,10 @@ enum Ev {
     Used(String, String),
     /// A known typed command alias was entered (app key, alias). Never any other text.
     Typed(String, String),
+    /// Letters are held in the typed buffer but no known alias has completed yet. Length only —
+    /// this exists so a real-app session can tell "the hook never saw the letters" apart from
+    /// "the word was dropped or is not a known alias". Never carries the letters.
+    TypedPartial(usize),
 }
 
 static TX: OnceLock<Sender<Ev>> = OnceLock::new();
@@ -65,6 +69,12 @@ unsafe extern "system" fn kb_proc(code: i32, wp: WPARAM, lp: LPARAM) -> LRESULT 
         if (down || up) && !keyglass_in_front() {
             if let Some((app, alias)) = usage::on_typed_key(k.vkCode, down) {
                 send(Ev::Typed(app, alias));
+            } else if down {
+                // Diagnostic only: proves the hook saw a letter that has not completed yet.
+                let held = usage::typed_pending();
+                if held > 0 {
+                    send(Ev::TypedPartial(held));
+                }
             }
         }
     }
@@ -131,17 +141,23 @@ pub fn spawn(app: AppHandle) {
                 }
                 Ev::Typed(key, alias) => {
                     if !keyglass_in_front() {
-                        // Only control identity is logged (class/id/role), never text.
+                        // Only control identity is logged (class/id/role) plus the word's length —
+                        // never the letters. A one-letter alias has too small a space for a hash to
+                        // hide it, so length is the only safe shape to record.
                         let ctx = crate::typedctx::capture();
                         let ok = keyglass_core::typed::context_allows(&key, &ctx);
                         debug(&format!(
-                            "typed alias {alias} counted={ok} owned={} text_entry={} class={} id={}",
-                            ctx.in_owned_window, ctx.focus_is_text_entry, ctx.focus_class, ctx.focus_automation_id
+                            "typed alias len={} counted={ok} owned={} text_entry={} caret={} class={} id={}",
+                            alias.chars().count(),
+                            ctx.in_owned_window, ctx.focus_is_text_entry, ctx.caret_visible, ctx.focus_class, ctx.focus_automation_id
                         ));
                         if ok {
                             learning::record_use_and_notify(&app, &key, &alias);
                         }
                     }
+                }
+                Ev::TypedPartial(held) => {
+                    debug(&format!("typed buffer len={held}"));
                 }
                 Ev::ButtonDown => {
                     taps.other_input(); // Ctrl+click is not a tap

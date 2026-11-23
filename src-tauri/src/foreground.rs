@@ -11,8 +11,8 @@ use windows::Win32::System::Threading::{
 use windows::Win32::UI::Accessibility::{SetWinEventHook, HWINEVENTHOOK};
 use windows::Win32::UI::WindowsAndMessaging::{
     DispatchMessageW, GetAncestor, GetClassNameW, GetForegroundWindow, GetMessageW, GetWindowTextW, GetWindowThreadProcessId,
-    TranslateMessage,
-    EVENT_SYSTEM_FOREGROUND, GA_ROOTOWNER, MSG, WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
+    PeekMessageW, TranslateMessage, EVENT_SYSTEM_FOREGROUND, GA_ROOTOWNER, MSG, PM_NOREMOVE,
+    WINEVENT_OUTOFCONTEXT, WINEVENT_SKIPOWNPROCESS,
 };
 
 // The hook callback is a bare fn pointer, so it reaches the worker through a global channel.
@@ -132,6 +132,20 @@ unsafe extern "system" fn on_foreground(
     }
 }
 
+fn window_class(h: HWND) -> String {
+    let mut buf = [0u16; 128];
+    let n = unsafe { windows::Win32::UI::WindowsAndMessaging::GetClassNameW(h, &mut buf) };
+    String::from_utf16_lossy(&buf[..n.max(0) as usize])
+}
+
+/// Full caption of a window, for diagnostics only. Unlike `is_excluded`, which compares a
+/// deliberately truncated title, this reads enough to be useful in a debug log.
+fn window_title(h: HWND) -> String {
+    let mut buf = [0u16; 256];
+    let n = unsafe { GetWindowTextW(h, &mut buf) };
+    String::from_utf16_lossy(&buf[..n.max(0) as usize])
+}
+
 fn exe_path(pid: u32) -> Option<String> {
     unsafe {
         let h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
@@ -150,10 +164,18 @@ pub fn spawn(app: AppHandle) {
 
     // Thread 1: owns the WinEvent hook + message loop (required for out-of-context hooks).
     std::thread::spawn(|| unsafe {
-        SetWinEventHook(
+        // The hook needs a message queue on this thread. Priming it first means the install
+        // cannot fail for the "no queue yet" reason, and the app context follows focus from the
+        // first switch instead of staying on whatever was in front at startup.
+        let mut prime = MSG::default();
+        let _ = PeekMessageW(&mut prime, HWND::default(), 0, 0, PM_NOREMOVE);
+        let hook = SetWinEventHook(
             EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, HMODULE::default(), Some(on_foreground),
             0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS,
         );
+        if hook.0.is_null() {
+            crate::log("foreground hook failed to install: app tracking will not follow focus");
+        }
         let mut msg = MSG::default();
         while GetMessageW(&mut msg, HWND::default(), 0, 0).as_bool() {
             let _ = TranslateMessage(&msg);
@@ -168,17 +190,69 @@ pub fn spawn(app: AppHandle) {
     unsafe { GetWindowThreadProcessId(fg, Some(&mut pid)) };
     let _ = TX.get().unwrap().send((pid, fg.0 as isize));
 
+    // Resolve the seed synchronously, before the keyboard hook is armed: the worker thread needs
+    // time to pick the event up, and a letter typed in that gap had no app context and was dropped
+    // without a trace (a real-app session then looked like a product failure). Doing the same work
+    // here means counting starts from the first keystroke.
+    if !is_excluded(fg) {
+        match exe_path(pid).as_deref().and_then(appkey::key_for_exe) {
+            Some(key) => {
+                *app.state::<AppState>().active.lock().unwrap() = Some(ActiveApp::from_key(&key));
+                crate::refresh_usage(&app);
+                crate::usage::foreground_changed(pid, &window_class(fg));
+                let _ = app.emit("active-app", Some(key));
+            }
+            // Silent failure here is what made a real-app session look like a product bug: the
+            // first key typed after startup is dropped as "no-alias-table app=None" with no clue
+            // that the seed never resolved. Say why.
+            None => crate::debug(&format!(
+                "seed app unresolved class={} title={:?} pid={pid}",
+                window_class(fg),
+                window_title(fg)
+            )),
+        }
+    } else {
+        crate::debug(&format!(
+            "seed window excluded class={} title={:?} pid={pid}",
+            window_class(fg),
+            window_title(fg)
+        ));
+    }
+
     // Thread 2: resolve pid -> app, update state, notify the UI only on change.
     std::thread::spawn(move || {
         let mut last: Option<Option<String>> = None;
+        let mut last_pid: Option<u32> = None;
         for (pid, hwnd) in rx {
             crate::overlay::cleanup_dead(&app);
+            // Normalize to the top-level owner first. A floating palette, dialog or dynamic-input
+            // popup belongs to the app behind it; resolving the raw event window made a popup with
+            // no title look like "no app", and every key typed right after it was dropped.
+            let raw = HWND(hwnd as _);
+            let root = unsafe { GetAncestor(raw, GA_ROOTOWNER) };
+            let h = if root.0.is_null() { raw } else { root };
             if pid != std::process::id() {
-                let root = unsafe { GetAncestor(HWND(hwnd as _), GA_ROOTOWNER) };
-                note_app(if root.0.is_null() { HWND(hwnd as _) } else { root });
+                note_app(h);
             }
-            let current = if is_excluded(HWND(hwnd as _)) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
-            crate::usage::focus_changed(); // a half-typed command never carries across windows
+            let resolved = if is_excluded(h) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
+            let current = match resolved {
+                Some(key) => Some(key),
+                None => {
+                    // A transient/untitled window of the app already in front is not a context
+                    // change: keep counting in that app instead of falling back to "no app".
+                    let keep = if last_pid == Some(pid) { last.clone().flatten() } else { None };
+                    // crate::debug already self-gates on KEYGLASS_DEBUG=1; no extra check needed.
+                    crate::debug(&format!(
+                        "foreground app unresolved class={} title={:?} pid={pid} kept={:?}",
+                        window_class(h),
+                        window_title(h),
+                        keep
+                    ));
+                    keep
+                }
+            };
+            // A half-typed command never carries across windows.
+            crate::usage::foreground_changed(pid, &window_class(h));
             if last.as_ref() == Some(&current) {
                 continue;
             }

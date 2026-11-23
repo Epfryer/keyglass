@@ -42,8 +42,8 @@ pub fn refresh_usage(app: &tauri::AppHandle) {
         Some(a) => state.library.lock().unwrap().alias_triggers(&a.key),
         None => Vec::new(),
     };
-    usage::set_context(active.map(|a| a.key), known);
-    usage::set_aliases(aliases);
+    // One lock: a key must never land between "context set" and "aliases set".
+    usage::set_app_context(active.map(|a| a.key), known, aliases);
 }
 
 /// Tray "Rescan shortcut files": re-read the user's own files, keep what was discovered.

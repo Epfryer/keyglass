@@ -26,13 +26,20 @@ pub struct FocusContext {
     pub focus_is_text_entry: bool,
     pub focus_class: String,
     pub focus_automation_id: String,
+    /// The focused thread shows a text caret (diagnostic for in-canvas editors such as MText).
+    pub caret_visible: bool,
 }
 
 /// Known command-line controls, as (app, class name, automation id); an empty field matches any.
 /// Typing straight into the drawing/viewport goes to the command line without the command
 /// line taking focus, so that case already counts. These entries cover clicking into the
 /// command line itself; they must be captured from the real apps before they are added.
-pub const COMMAND_LINE_CONTROLS: [(&str, &str, &str); 0] = [];
+pub const COMMAND_LINE_CONTROLS: [(&str, &str, &str); 1] = [
+    // AutoCAD LT 2027 command line, captured 2026-11-22 by clicking into it and typing an alias:
+    // owned=true text_entry=true caret=true class=Edit id=1. Without this entry every command
+    // typed into AutoCAD's command line was refused as ordinary text.
+    ("autocad", "Edit", "1"),
+];
 
 fn win32_text_class(class: &str) -> bool {
     let c = class.to_ascii_lowercase();
@@ -48,6 +55,23 @@ pub fn context_allows(app: &str, ctx: &FocusContext) -> bool {
     });
     if command_line {
         return true;
+    }
+    if app == "rhino" {
+        // Measured in Rhino 8: viewport and command line are MFC `Afx:` windows; the command
+        // autocomplete list is an owned `ListBox`; panels such as Layers are WPF `HwndWrapper`
+        // windows whose rename boxes do not report as text entry. Count only the first two.
+        let autocomplete = ctx.in_owned_window && ctx.focus_class == "ListBox";
+        let mfc = !ctx.in_owned_window && ctx.focus_class.starts_with("Afx:") && !ctx.focus_is_text_entry;
+        return autocomplete || mfc;
+    }
+    if app == "autocad" {
+        // Measured 2026-11-22 in AutoCAD LT 2027: the in-place MText editor keeps focus on the
+        // drawing frame (`Afx:… id=59648`), identical to the frame a drawing-area keystroke
+        // reports, and `caret` flipped between runs, so neither field separates typed text from
+        // a command. Until a drawing-area keystroke is captured completing with a different
+        // identity, AutoCAD counts only its command line above: under-counting is the safe
+        // failure, counting letters typed into text is not.
+        return false;
     }
     !ctx.in_owned_window && !ctx.focus_is_text_entry && !win32_text_class(&ctx.focus_class)
 }
@@ -69,6 +93,16 @@ fn blocking_modifier(vk: u32) -> Option<usize> {
         0x5B | 0x5C => Some(2),
         _ => None,
     }
+}
+
+/// Enter or Space: the keys that end a typed word. Diagnostics only.
+pub fn terminates(vk: u32) -> bool {
+    matches!(vk, VK_RETURN | VK_SPACE)
+}
+
+/// A letter or digit key. Diagnostics only: lets the app say why a keystroke left no trace.
+pub fn is_letter(vk: u32) -> bool {
+    alnum(vk).is_some()
 }
 
 /// Letter or digit (top row or numpad) as an uppercase char.
@@ -179,6 +213,17 @@ impl TypedMatcher {
     }
 
     /// Letters currently held (for tests: proves the cap). Never exposed outside the crate.
+    /// Letters currently held (count only, for diagnostics; never the letters).
+    pub fn pending_len(&self) -> usize {
+        self.buf.len()
+    }
+
+    /// How many aliases this context knows (count only). A zero here means every letter typed
+    /// is ignored in silence, which is what a real-app session needs to be able to see.
+    pub fn alias_count(&self) -> usize {
+        self.aliases.len()
+    }
+
     #[cfg(test)]
     fn buffered(&self) -> &str {
         &self.buf
@@ -365,13 +410,43 @@ mod tests {
     }
 
     fn ctx(owned: bool, text: bool, class: &str) -> FocusContext {
-        FocusContext { in_owned_window: owned, focus_is_text_entry: text, focus_class: class.into(), focus_automation_id: String::new() }
+        FocusContext { in_owned_window: owned, focus_is_text_entry: text, focus_class: class.into(), ..Default::default() }
     }
 
     #[test]
     fn alias_typed_into_the_drawing_area_counts() {
-        assert!(context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")));
+        // Rhino keeps counting frame typing; AutoCAD does not, because its frame is shared with
+        // the MText editor (see `autocad_frame_typing_is_refused_until_it_is_told_apart_from_mtext`).
         assert!(context_allows("rhino", &ctx(false, false, "Afx:viewport")));
+    }
+
+    #[test]
+    fn diagnostics_tell_a_word_ending_key_from_a_letter() {
+        assert!(terminates(VK_RETURN) && terminates(VK_SPACE));
+        assert!(!terminates(VK_ESCAPE) && !terminates(vk('L')));
+        assert!(is_letter(vk('L')) && is_letter(0x60)); // numpad 0
+        assert!(!is_letter(VK_RETURN) && !is_letter(VK_ESCAPE) && !is_letter(0x25)); // left arrow
+    }
+
+    #[test]
+    fn alias_count_reports_an_empty_table() {
+        assert_eq!(m(&[]).alias_count(), 0);
+        assert_eq!(m(&["L", "CO"]).alias_count(), 2);
+    }
+
+    #[test]
+    fn autocad_frame_typing_is_refused_until_it_is_told_apart_from_mtext() {
+        // Captured 2026-11-22 in AutoCAD LT 2027's in-place MText editor: it reports the drawing
+        // frame with an automation id and counted, so frame-level typing is refused outright.
+        let mtext = FocusContext {
+            in_owned_window: false,
+            focus_is_text_entry: false,
+            focus_class: "Afx:00007FF702620000:28:0000000000000000:0000000000000002:0000000000022043".into(),
+            focus_automation_id: "59648".into(),
+            caret_visible: false,
+        };
+        assert!(!context_allows("autocad", &mtext), "MText must never count");
+        assert!(!context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")), "drawing-area typing waits for its own capture");
     }
 
     #[test]
@@ -388,7 +463,48 @@ mod tests {
     }
 
     #[test]
-    fn no_command_line_controls_are_assumed_before_real_app_capture() {
-        assert!(COMMAND_LINE_CONTROLS.is_empty());
+    fn rhino_counts_viewport_and_autocomplete_but_not_panels() {
+        // Focus identities captured from real Rhino 8 on 2026-11-22.
+        assert!(context_allows("rhino", &ctx(false, false, "Afx:00007FFEC1390000:28")));
+        assert!(context_allows("rhino", &ctx(true, false, "ListBox")));
+        // Layers panel rename box: WPF, not reported as text entry, must still not count.
+        assert!(!context_allows("rhino", &ctx(false, false, "HwndWrapper[DefaultDomain;;9bafd307-c7fb-470e-b14e-b6a69a6f265e]")));
+        assert!(!context_allows("rhino", &ctx(true, false, "Button")));
+        assert!(!context_allows("rhino", &ctx(false, false, "Edit")));
+    }
+
+    #[test]
+    fn autocad_command_line_is_the_captured_control() {
+        // Captured 2026-11-22 in AutoCAD LT 2027: clicking the command line and typing an alias
+        // reported owned=true text_entry=true caret=true class=Edit id=1, so the default text-entry
+        // denial refused every command typed there.
+        assert_eq!(COMMAND_LINE_CONTROLS, [("autocad", "Edit", "1")]);
+        let command_line = FocusContext {
+            in_owned_window: true,
+            focus_is_text_entry: true,
+            focus_class: "Edit".into(),
+            focus_automation_id: "1".into(),
+            caret_visible: true,
+        };
+        assert!(context_allows("autocad", &command_line));
+    }
+
+    #[test]
+    fn command_line_allow_list_does_not_leak_into_other_boxes() {
+        let other_id = FocusContext {
+            in_owned_window: true,
+            focus_is_text_entry: true,
+            focus_class: "Edit".into(),
+            focus_automation_id: "2".into(),
+            caret_visible: true,
+        };
+        assert!(!context_allows("autocad", &other_id), "a different Edit box is not the command line");
+        let no_id = FocusContext { focus_class: "Edit".into(), focus_is_text_entry: true, ..Default::default() };
+        assert!(!context_allows("autocad", &no_id));
+        // The allow-list entry is per app: Rhino's command line is an owned ListBox.
+        assert!(!context_allows("rhino", &ctx(true, true, "Edit")));
+        let mut rhino_line = other_id;
+        rhino_line.focus_automation_id = "1".into();
+        assert!(!context_allows("rhino", &rhino_line));
     }
 }

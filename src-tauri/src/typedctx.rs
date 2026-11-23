@@ -8,7 +8,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED};
 use windows::Win32::UI::Accessibility::{CUIAutomation, IUIAutomation, UIA_DocumentControlTypeId, UIA_EditControlTypeId};
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetClassNameW, GetForegroundWindow, GetGUIThreadInfo, GetWindow, GetWindowThreadProcessId, GUITHREADINFO, GW_OWNER,
+    GetClassNameW, GetForegroundWindow, IsChild, GetGUIThreadInfo, GetWindow, GetWindowThreadProcessId, GUITHREADINFO, GW_OWNER,
 };
 
 thread_local! {
@@ -26,11 +26,15 @@ fn class_of(h: HWND) -> String {
 pub fn capture() -> FocusContext {
     unsafe {
         let fg = GetForegroundWindow();
-        let in_owned_window = GetWindow(fg, GW_OWNER).is_ok_and(|o| !o.0.is_null());
+        let owned = GetWindow(fg, GW_OWNER).is_ok_and(|o| !o.0.is_null());
         let thread = GetWindowThreadProcessId(fg, None);
         let mut gui = GUITHREADINFO { cbSize: std::mem::size_of::<GUITHREADINFO>() as u32, ..Default::default() };
         let focus = if GetGUIThreadInfo(thread, &mut gui).is_ok() && !gui.hwndFocus.0.is_null() { gui.hwndFocus } else { fg };
-        let mut ctx = FocusContext { in_owned_window, focus_is_text_entry: true, focus_class: class_of(focus), focus_automation_id: String::new() };
+        // An owned window only counts as "a dialog is in front" if it holds keyboard focus.
+        // Autocomplete/tooltips are owned popups that leave focus in the drawing/viewport.
+        let in_owned_window = owned && (focus == fg || IsChild(fg, focus).as_bool());
+        let caret_visible = !gui.hwndCaret.0.is_null() && (gui.flags.0 & 0x1) != 0; // GUI_CARETBLINKING
+        let mut ctx = FocusContext { in_owned_window, focus_is_text_entry: true, focus_class: class_of(focus), focus_automation_id: String::new(), caret_visible };
         let uia = UIA.with(|c| {
             c.get_or_init(|| {
                 let _ = CoInitializeEx(None, COINIT_MULTITHREADED);
