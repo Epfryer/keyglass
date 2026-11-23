@@ -15,6 +15,8 @@ from pathlib import Path
 WINDOWS_KEY = "windows"  # virtual key: cross-app fallback pack, not a real app
 MODIFIERS = {"ctrl", "alt", "shift", "win", "windows", "meta"}
 KINDS = {"shortcut", "alias"}
+# Data files that live beside the packs but are not packs themselves.
+DATA_FILES = {"apps.json", "targets.json"}
 BUNDLED = re.compile(r'include_str!\(\s*"[^"]*packs/([^"/]+\.json)"\s*\)')
 
 
@@ -57,7 +59,7 @@ def check(root="."):
 
     funclib = root / "src-tauri" / "src" / "funclib.rs"
     included = set(BUNDLED.findall(funclib.read_text(encoding="utf-8"))) if funclib.exists() else set()
-    on_disk = {p.name for p in packs_dir.glob("*.json") if p.name != "apps.json"}
+    on_disk = {p.name for p in packs_dir.glob("*.json") if p.name not in DATA_FILES}
     if funclib.exists():
         for name in sorted(on_disk - included):
             out.append(("error", f"packs/{name} is not listed in funclib.rs include_str!, so it never loads"))
@@ -66,7 +68,7 @@ def check(root="."):
 
     covered = set()
     for path in sorted(packs_dir.glob("*.json")):
-        if path.name == "apps.json":
+        if path.name in DATA_FILES:
             continue
         name = f"packs/{path.name}"
         try:
