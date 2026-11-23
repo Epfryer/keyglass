@@ -9,10 +9,11 @@ use serde::Serialize;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-const BUNDLED: [&str; 3] = [
+const BUNDLED: [&str; 4] = [
     include_str!("../../packs/autocad-default.json"),
     include_str!("../../packs/rhino-default.json"),
     include_str!("../../packs/photoshop-default.json"),
+    include_str!("../../packs/illustrator-default.json"),
 ];
 
 type Facts = HashMap<String, Vec<Function>>;
