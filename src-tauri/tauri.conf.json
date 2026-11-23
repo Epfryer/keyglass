@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "KeyGlass",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "identifier": "com.def.keyglass",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -20,6 +20,11 @@
     "targets": [
       "nsis"
     ],
+    "publisher": "D.EF Studio",
+    "copyright": "© 2026 Ethan Fryer",
+    "category": "Productivity",
+    "shortDescription": "Shortcuts for the app in front of you.",
+    "longDescription": "KeyGlass sits in the tray and shows the shortcuts for whatever app is in front. It learns what you actually use, and counts typed CAD commands in AutoCAD and Rhino without ever storing your text.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -28,8 +33,17 @@
       "icons/icon.ico"
     ],
     "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
       "nsis": {
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "installerHooks": "installer.nsh",
+        "languages": [
+          "English"
+        ],
+        "displayLanguageSelector": false
       }
     }
   }
