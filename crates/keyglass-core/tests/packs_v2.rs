@@ -36,7 +36,10 @@ fn bundled_packs_load_into_function_libraries() {
     let mut count = 0;
     for entry in std::fs::read_dir(dir).unwrap() {
         let path = entry.unwrap().path();
-        if path.extension().and_then(|s| s.to_str()) != Some("json") || path.file_name().unwrap() == "apps.json" { continue; }
+        // Data files that sit beside the packs: the app registry and the sourcing backlog.
+        // Everything else in this directory must parse as a pack.
+        if path.extension().and_then(|s| s.to_str()) != Some("json") { continue; }
+        if matches!(path.file_name().and_then(|s| s.to_str()), Some("apps.json" | "targets.json")) { continue; }
         let json = std::fs::read_to_string(&path).unwrap();
         let parsed = parse_any(&json).unwrap_or_else(|error| panic!("{}: {error}", path.display()));
         let facts = match parsed {

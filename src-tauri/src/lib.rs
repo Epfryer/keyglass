@@ -11,6 +11,7 @@ mod livedisc;
 mod maintenance;
 mod menuscan;
 pub(crate) mod overlay;
+mod report;
 pub(crate) mod settings;
 mod tray;
 mod typedctx;
@@ -373,7 +374,8 @@ pub fn run() {
             scan_menus,
             get_essentials,
             get_ai_status,
-            reset_progress
+            reset_progress,
+            report::report_preview
         ])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
