@@ -68,9 +68,12 @@ pub fn context_allows(app: &str, ctx: &FocusContext) -> bool {
         // Measured 2026-11-22 in AutoCAD LT 2027: the in-place MText editor keeps focus on the
         // drawing frame (`Afx:… id=59648`), identical to the frame a drawing-area keystroke
         // reports, and `caret` flipped between runs, so neither field separates typed text from
-        // a command. Until a drawing-area keystroke is captured completing with a different
-        // identity, AutoCAD counts only its command line above: under-counting is the safe
-        // failure, counting letters typed into text is not.
+        // a command. Confirmed 2026-11-22 23:2x on master: a drawing-area keystroke completed
+        // and logged `class=Edit id=59648 caret=true text_entry=false` — the same identity as
+        // MText — so the drawing area is NOT separable from the text editor on this build and
+        // the "viewport keystrokes already count" assumption in COMMAND_LINE_CONTROLS does not
+        // hold for AutoCAD. AutoCAD therefore counts only its command line above: under-counting
+        // is the safe failure, counting letters typed into text is not.
         return false;
     }
     !ctx.in_owned_window && !ctx.focus_is_text_entry && !win32_text_class(&ctx.focus_class)
