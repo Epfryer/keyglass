@@ -26,14 +26,20 @@ pub struct FocusContext {
     pub focus_is_text_entry: bool,
     pub focus_class: String,
     pub focus_automation_id: String,
-    /// The focused thread shows a text caret (diagnostic for in-canvas editors such as MText).
-    pub caret_visible: bool,
+    /// The focused thread owns a text caret (diagnostic for in-canvas editors such as MText).
+    /// Presence only: requiring `GUI_CARETBLINKING` made the same editor read "no caret" during
+    /// the blink-off half of every cycle. Sampled 2026-11-22 in AutoCAD LT 2027: the drawing area
+    /// owns no caret at all.
+    pub caret_present: bool,
+    /// Class names of the focused window's direct children, `|`-separated (diagnostic only). An
+    /// in-place editor that is its own window shows up here as a class the frame does not have.
+    pub focus_children: String,
 }
 
 /// Known command-line controls, as (app, class name, automation id); an empty field matches any.
-/// Typing straight into the drawing/viewport goes to the command line without the command
-/// line taking focus, so that case already counts. These entries cover clicking into the
-/// command line itself; they must be captured from the real apps before they are added.
+/// Every entry must be captured from the real app before it is added: an unlisted control is
+/// treated as ordinary text, which is the safe default. AutoCAD's dynamic input is deliberately
+/// not listed here — it needs `!focus_is_text_entry` as well, so it lives in the `autocad` branch.
 pub const COMMAND_LINE_CONTROLS: [(&str, &str, &str); 1] = [
     // AutoCAD LT 2027 command line, captured 2026-11-22 by clicking into it and typing an alias:
     // owned=true text_entry=true caret=true class=Edit id=1. Without this entry every command
@@ -76,6 +82,18 @@ pub fn context_allows(app: &str, ctx: &FocusContext) -> bool {
         return false;
     }
     !ctx.in_owned_window && !ctx.focus_is_text_entry && !win32_text_class(&ctx.focus_class)
+}
+
+/// The caret-based candidate rule for AutoCAD controls that are not on the allow-list. It only
+/// labels refusals in the debug log — it never changes what is counted. A passive sample of the
+/// open app showed the drawing area owns no caret at all; if a real session confirms that split for
+/// every keystroke, this can widen coverage to controls nobody has captured yet.
+pub fn autocad_would_count(ctx: &FocusContext) -> bool {
+    !ctx.in_owned_window
+        && !ctx.focus_is_text_entry
+        && !ctx.caret_present
+        && !win32_text_class(&ctx.focus_class)
+        && ctx.focus_class.starts_with("Afx:")
 }
 
 const VK_BACK: u32 = 0x08;
@@ -445,7 +463,8 @@ mod tests {
             focus_is_text_entry: false,
             focus_class: "Afx:00007FF702620000:28:0000000000000000:0000000000000002:0000000000022043".into(),
             focus_automation_id: "59648".into(),
-            caret_visible: false,
+            caret_present: false,
+            ..Default::default()
         };
         assert!(!context_allows("autocad", &mtext), "MText must never count");
         // Dynamic input: typed straight into the drawing area without clicking the command
@@ -455,11 +474,28 @@ mod tests {
             focus_is_text_entry: false,
             focus_class: "Edit".into(),
             focus_automation_id: "59648".into(),
-            caret_visible: false,
+            caret_present: false,
+            ..Default::default()
         };
         assert!(context_allows("autocad", &dynamic), "dynamic input must count");
         // Viewport frame typing: still refused until separately captured.
         assert!(!context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")), "viewport typing still needs its own capture");
+    }
+
+    #[test]
+    fn autocad_caret_candidate_only_labels_unlisted_controls() {
+        // Diagnostic only: it reports what the caret hypothesis would do with an AutoCAD control
+        // nobody has captured, and never changes what context_allows counts.
+        let unlisted = FocusContext {
+            focus_class: "Afx:00007FF702620000:28:0000000000000000".into(),
+            ..Default::default()
+        };
+        assert!(!context_allows("autocad", &unlisted), "an uncaptured control is still ordinary text");
+        assert!(autocad_would_count(&unlisted));
+        assert!(!autocad_would_count(&FocusContext { caret_present: true, ..unlisted.clone() }));
+        assert!(!autocad_would_count(&FocusContext { in_owned_window: true, ..unlisted.clone() }));
+        assert!(!autocad_would_count(&FocusContext { focus_is_text_entry: true, ..unlisted.clone() }));
+        assert!(!autocad_would_count(&ctx(false, false, "AfxMDIFrame140u")));
     }
 
     #[test]
@@ -497,7 +533,8 @@ mod tests {
             focus_is_text_entry: true,
             focus_class: "Edit".into(),
             focus_automation_id: "1".into(),
-            caret_visible: true,
+            caret_present: true,
+            ..Default::default()
         };
         assert!(context_allows("autocad", &command_line));
     }
@@ -509,7 +546,8 @@ mod tests {
             focus_is_text_entry: true,
             focus_class: "Edit".into(),
             focus_automation_id: "2".into(),
-            caret_visible: true,
+            caret_present: true,
+            ..Default::default()
         };
         assert!(!context_allows("autocad", &other_id), "a different Edit box is not the command line");
         let no_id = FocusContext { focus_class: "Edit".into(), focus_is_text_entry: true, ..Default::default() };

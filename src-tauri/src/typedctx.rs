@@ -8,7 +8,8 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::System::Com::{CoCreateInstance, CoInitializeEx, CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED};
 use windows::Win32::UI::Accessibility::{CUIAutomation, IUIAutomation, UIA_DocumentControlTypeId, UIA_EditControlTypeId};
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetClassNameW, GetForegroundWindow, IsChild, GetGUIThreadInfo, GetWindow, GetWindowThreadProcessId, GUITHREADINFO, GW_OWNER,
+    GetClassNameW, GetForegroundWindow, IsChild, GetGUIThreadInfo, GetWindow, GetWindowThreadProcessId, GUITHREADINFO,
+    GW_CHILD, GW_HWNDNEXT, GW_OWNER,
 };
 
 thread_local! {
@@ -19,6 +20,22 @@ fn class_of(h: HWND) -> String {
     let mut buf = [0u16; 128];
     let n = unsafe { GetClassNameW(h, &mut buf) };
     String::from_utf16_lossy(&buf[..n.max(0) as usize])
+}
+
+/// Class names of a window's direct children, `|`-separated, capped at four. AutoCAD's drawing
+/// frame owns exactly one `ACADDM_CHILD_DXGI_FLIP_MODE_VIEW_CLASS` view, so an in-place editor
+/// that is its own window would be visible here as an extra class.
+fn child_classes(h: HWND) -> String {
+    let mut out: Vec<String> = Vec::new();
+    let mut child = unsafe { GetWindow(h, GW_CHILD) };
+    while let Ok(c) = child {
+        if c.0.is_null() || out.len() == 4 {
+            break;
+        }
+        out.push(class_of(c));
+        child = unsafe { GetWindow(c, GW_HWNDNEXT) };
+    }
+    out.join("|")
 }
 
 /// Focus identity right now. Any failure yields a context that does not count (text entry),
@@ -33,8 +50,19 @@ pub fn capture() -> FocusContext {
         // An owned window only counts as "a dialog is in front" if it holds keyboard focus.
         // Autocomplete/tooltips are owned popups that leave focus in the drawing/viewport.
         let in_owned_window = owned && (focus == fg || IsChild(fg, focus).as_bool());
-        let caret_visible = !gui.hwndCaret.0.is_null() && (gui.flags.0 & 0x1) != 0; // GUI_CARETBLINKING
-        let mut ctx = FocusContext { in_owned_window, focus_is_text_entry: true, focus_class: class_of(focus), focus_automation_id: String::new(), caret_visible };
+        // Presence only. The first version also required GUI_CARETBLINKING (0x1), which is set
+        // only during the blink-on half of a caret's cycle, so one in-place editor read "no caret"
+        // on roughly half of all samples. Sampled 2026-11-22 in AutoCAD LT 2027: the drawing area
+        // owns no caret at all, an in-canvas editor does.
+        let caret_present = !gui.hwndCaret.0.is_null();
+        let mut ctx = FocusContext {
+            in_owned_window,
+            focus_is_text_entry: true,
+            focus_class: class_of(focus),
+            focus_automation_id: String::new(),
+            caret_present,
+            focus_children: child_classes(focus),
+        };
         let uia = UIA.with(|c| {
             c.get_or_init(|| {
                 let _ = CoInitializeEx(None, COINIT_MULTITHREADED);

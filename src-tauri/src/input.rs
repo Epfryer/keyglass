@@ -146,10 +146,20 @@ pub fn spawn(app: AppHandle) {
                         // hide it, so length is the only safe shape to record.
                         let ctx = crate::typedctx::capture();
                         let ok = keyglass_core::typed::context_allows(&key, &ctx);
+                        // For AutoCAD only, say what the candidate drawing-area rule would have
+                        // decided. It never changes what is counted; it makes one ordinary session
+                        // decisive, because the log then shows whether a caret is present for every
+                        // in-place MText keystroke and absent for every drawing-area one.
+                        let would = if key == "autocad" {
+                            keyglass_core::typed::autocad_would_count(&ctx).to_string()
+                        } else {
+                            "-".to_string()
+                        };
                         debug(&format!(
-                            "typed alias len={} counted={ok} owned={} text_entry={} caret={} class={} id={}",
+                            "typed alias len={} counted={ok} would={would} owned={} text_entry={} caret={} class={} id={} children={}",
                             alias.chars().count(),
-                            ctx.in_owned_window, ctx.focus_is_text_entry, ctx.caret_visible, ctx.focus_class, ctx.focus_automation_id
+                            ctx.in_owned_window, ctx.focus_is_text_entry, ctx.caret_present,
+                            ctx.focus_class, ctx.focus_automation_id, ctx.focus_children
                         ));
                         if ok {
                             learning::record_use_and_notify(&app, &key, &alias);

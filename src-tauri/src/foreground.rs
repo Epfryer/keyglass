@@ -121,6 +121,28 @@ pub fn is_excluded(h: HWND) -> bool {
     }
 }
 
+/// The facts a foreground event resolves to. Pure, so the rules can be tested without a desktop.
+struct ForegroundEvent {
+    /// Pid of the top-level window the event window belongs to. That window's exe decides the
+    /// app — never the event window's own pid, which can belong to a helper process.
+    owner_pid: u32,
+    /// Desktop, taskbar or an untitled window: never an app.
+    excluded: bool,
+    /// The app already in front, when the previous event came from the same top-level window.
+    keep: Option<String>,
+}
+
+/// Which app a foreground event belongs to. A known owner key wins; otherwise the app already in
+/// front is kept only when the same top-level window is still in front. An excluded window always
+/// clears the app. Resolving the *event* window's pid instead of the owner's made a window in a
+/// helper process read as "no app" while the frame behind it was the real app.
+fn resolve_app<F: Fn(u32) -> Option<String>>(ev: &ForegroundEvent, key_of: F) -> Option<String> {
+    if ev.excluded {
+        return None;
+    }
+    key_of(ev.owner_pid).or_else(|| ev.keep.clone())
+}
+
 unsafe extern "system" fn on_foreground(
     _hook: HWINEVENTHOOK, _event: u32, hwnd: HWND, _obj: i32, _child: i32, _thread: u32, _time: u32,
 ) {
@@ -222,8 +244,8 @@ pub fn spawn(app: AppHandle) {
     // Thread 2: resolve pid -> app, update state, notify the UI only on change.
     std::thread::spawn(move || {
         let mut last: Option<Option<String>> = None;
-        let mut last_pid: Option<u32> = None;
-        for (pid, hwnd) in rx {
+        let mut last_owner_pid: Option<u32> = None;
+        for (raw_pid, hwnd) in rx {
             crate::overlay::cleanup_dead(&app);
             // Normalize to the top-level owner first. A floating palette, dialog or dynamic-input
             // popup belongs to the app behind it; resolving the raw event window made a popup with
@@ -231,28 +253,37 @@ pub fn spawn(app: AppHandle) {
             let raw = HWND(hwnd as _);
             let root = unsafe { GetAncestor(raw, GA_ROOTOWNER) };
             let h = if root.0.is_null() { raw } else { root };
-            if pid != std::process::id() {
+            // The app is decided by the window we resolved to, so its pid comes from there too.
+            // AutoCAD's frame hosts a Chrome webview and a D3D view in other processes; resolving
+            // the event window's pid read those as "no app" while the frame was acadlt.exe.
+            let owner_pid = unsafe {
+                let mut p = raw_pid;
+                GetWindowThreadProcessId(h, Some(&mut p));
+                p
+            };
+            if owner_pid != std::process::id() {
                 note_app(h);
             }
-            let resolved = if is_excluded(h) { None } else { exe_path(pid).as_deref().and_then(appkey::key_for_exe) };
-            let current = match resolved {
-                Some(key) => Some(key),
-                None => {
-                    // A transient/untitled window of the app already in front is not a context
-                    // change: keep counting in that app instead of falling back to "no app".
-                    let keep = if last_pid == Some(pid) { last.clone().flatten() } else { None };
-                    // crate::debug already self-gates on KEYGLASS_DEBUG=1; no extra check needed.
-                    crate::debug(&format!(
-                        "foreground app unresolved class={} title={:?} pid={pid} kept={:?}",
-                        window_class(h),
-                        window_title(h),
-                        keep
-                    ));
-                    keep
-                }
+            let ev = ForegroundEvent {
+                owner_pid,
+                excluded: is_excluded(h),
+                // A transient/untitled window of the app already in front is not a context
+                // change: keep counting in that app instead of falling back to "no app".
+                keep: if last_owner_pid == Some(owner_pid) { last.clone().flatten() } else { None },
             };
+            let current = resolve_app(&ev, |pid| exe_path(pid).as_deref().and_then(appkey::key_for_exe));
+            if current.is_none() {
+                // crate::debug already self-gates on KEYGLASS_DEBUG=1; no extra check needed.
+                crate::debug(&format!(
+                    "foreground app unresolved class={} title={:?} pid={owner_pid} raw_pid={raw_pid} kept={:?}",
+                    window_class(h),
+                    window_title(h),
+                    ev.keep
+                ));
+            }
             // A half-typed command never carries across windows.
-            crate::usage::foreground_changed(pid, &window_class(h));
+            crate::usage::foreground_changed(owner_pid, &window_class(h));
+            last_owner_pid = Some(owner_pid);
             if last.as_ref() == Some(&current) {
                 continue;
             }
@@ -262,4 +293,47 @@ pub fn spawn(app: AppHandle) {
             let _ = app.emit("active-app", current);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Keys only pid 7, as acadlt.exe would be keyed; every other pid resolves to nothing.
+    fn key_of(pid: u32) -> Option<String> {
+        if pid == 7 {
+            Some("autocad".to_string())
+        } else {
+            None
+        }
+    }
+
+    fn ev(owner_pid: u32, excluded: bool, keep: Option<&str>) -> ForegroundEvent {
+        ForegroundEvent { owner_pid, excluded, keep: keep.map(str::to_string) }
+    }
+
+    #[test]
+    fn owner_exe_decides_the_app() {
+        // The event window's own pid is ignored: AutoCAD's frame hosts a Chrome webview and a
+        // D3D view in other pids, and resolving those read as "no app" while the frame was
+        // acadlt.exe.
+        assert_eq!(resolve_app(&ev(7, false, None), key_of), Some("autocad".to_string()));
+    }
+
+    #[test]
+    fn excluded_window_clears_the_app() {
+        // Desktop, taskbar or an untitled window: never an app, even for a keyed pid.
+        assert_eq!(resolve_app(&ev(7, true, Some("autocad")), key_of), None);
+    }
+
+    #[test]
+    fn unknown_owner_keeps_the_app_in_the_same_window() {
+        // A transient window of the app already in front is not a context change.
+        assert_eq!(resolve_app(&ev(9, false, Some("autocad")), key_of), Some("autocad".to_string()));
+    }
+
+    #[test]
+    fn unknown_owner_without_keep_is_no_app() {
+        assert_eq!(resolve_app(&ev(9, false, None), key_of), None);
+    }
 }
