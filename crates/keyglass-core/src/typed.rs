@@ -65,15 +65,14 @@ pub fn context_allows(app: &str, ctx: &FocusContext) -> bool {
         return autocomplete || mfc;
     }
     if app == "autocad" {
-        // Measured 2026-11-22 in AutoCAD LT 2027: the in-place MText editor keeps focus on the
-        // drawing frame (`Afx:… id=59648`), identical to the frame a drawing-area keystroke
-        // reports, and `caret` flipped between runs, so neither field separates typed text from
-        // a command. Confirmed 2026-11-22 23:2x on master: a drawing-area keystroke completed
-        // and logged `class=Edit id=59648 caret=true text_entry=false` — the same identity as
-        // MText — so the drawing area is NOT separable from the text editor on this build and
-        // the "viewport keystrokes already count" assumption in COMMAND_LINE_CONTROLS does not
-        // hold for AutoCAD. AutoCAD therefore counts only its command line above: under-counting
-        // is the safe failure, counting letters typed into text is not.
+        // Dynamic input (typing straight into the drawing area, bypassing the command line
+        // focus): measured 2026-11-22 — class=Edit id=59648 with UIA text_entry=false (the
+        // dynamic-input overlay is not a UIA text box). MText also reports id=59648 but with
+        // class=Afx:..., so the class name distinguishes the two.
+        if ctx.focus_class == "Edit" && ctx.focus_automation_id == "59648" && !ctx.focus_is_text_entry {
+            return true;
+        }
+        // Everything else is refused unless the explicit command line (caught above).
         return false;
     }
     !ctx.in_owned_window && !ctx.focus_is_text_entry && !win32_text_class(&ctx.focus_class)
@@ -438,9 +437,9 @@ mod tests {
     }
 
     #[test]
-    fn autocad_frame_typing_is_refused_until_it_is_told_apart_from_mtext() {
-        // Captured 2026-11-22 in AutoCAD LT 2027's in-place MText editor: it reports the drawing
-        // frame with an automation id and counted, so frame-level typing is refused outright.
+    fn autocad_dynamic_input_counts_while_mtext_and_viewport_are_refused() {
+        // MText: captured 2026-11-22 in AutoCAD LT 2027's in-place MText editor — it reports
+        // a class=Afx:... identity, distinguished from dynamic input by the class name.
         let mtext = FocusContext {
             in_owned_window: false,
             focus_is_text_entry: false,
@@ -449,7 +448,18 @@ mod tests {
             caret_visible: false,
         };
         assert!(!context_allows("autocad", &mtext), "MText must never count");
-        assert!(!context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")), "drawing-area typing waits for its own capture");
+        // Dynamic input: typed straight into the drawing area without clicking the command
+        // line. Measured identity: class=Edit id=59648 text_entry=false.
+        let dynamic = FocusContext {
+            in_owned_window: false,
+            focus_is_text_entry: false,
+            focus_class: "Edit".into(),
+            focus_automation_id: "59648".into(),
+            caret_visible: false,
+        };
+        assert!(context_allows("autocad", &dynamic), "dynamic input must count");
+        // Viewport frame typing: still refused until separately captured.
+        assert!(!context_allows("autocad", &ctx(false, false, "AfxFrameOrView140u")), "viewport typing still needs its own capture");
     }
 
     #[test]

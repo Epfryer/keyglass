@@ -8,8 +8,8 @@ How we build KeyGlass with several AI developers working in parallel, without st
 | Product owner | Ethan | Sets priorities, accepts or rejects content and UX decisions, gets only the decisions that need him |
 | Lead / integrator | Hermes (main session) | Splits work into independent tickets, reviews, merges to `master`, runs the Sandbox desktop suite, writes the memory note |
 | Developers | Subagents (strong model) | One ticket each, in their own git worktree and branch, test-first, unit tests only |
-| Content writer | Cheap model (DeepSeek v4.1 Flash via OpenRouter) | Drafts explanations from official docs (`tools/doc_author.py`) |
-| Content checker | A different model family | Fact-checks drafts against the docs; only disagreements go to Ethan |
+| Content writer | OpenRouter GPT-5.6 Luna (model-scout writer winner) | Drafts explanations from official docs (`tools/doc_author.py`) |
+| Content checker | An explicitly selected independent model; if none is available, keep the output `ai-unreviewed` | Fact-checks drafts against the docs; only disagreements go to Ethan |
 | QA | Lead, in Windows Sandbox | `python tests/sandbox/run_sandbox.py <suites>` (one Sandbox at a time) |
 
 ## Rules for developers
@@ -21,6 +21,7 @@ How we build KeyGlass with several AI developers working in parallel, without st
 6. Commit on your branch with a clear message. Don't merge. Report: what changed, test counts, any open questions, and anything the lead must check on the desktop.
 6. Never print or commit API keys. The OpenRouter key comes from the environment or the Hermes `.env` via the helpers in `tools/doc_author.py`.
 7. Before using an LLM API for inference, check `docs/model-scout.md`; use its role-specific quality gate and cost/time benchmark. The read-only scout never spends money or changes settings; model/provider A/B runs need Ethan's explicit spend-cap approval.
+8. Hermes subagent routing is configured separately from the main chat model and from script flags. The current default profile pins delegated agents to `openrouter` / `openai/gpt-5.6-luna`; existing children are not changed retroactively. `doc_author.py` and `lesson_author.py` default writers to Luna; checkers must be explicitly selected with `--checker`. Without one, generated content remains `ai-unreviewed`. Do not switch a checker to Anthropic while its quota is unavailable. The scout measured explanation-writing quality, not code or checker quality; keep those claims separate and retain the existing content review/status gates.
 
 ## Flow
 ticket → worktree → test-first implementation → unit tests green → branch commit → lead reviews diff → merge to master → release build → Sandbox suite → commit → memory note.

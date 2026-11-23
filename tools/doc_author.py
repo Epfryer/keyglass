@@ -3,15 +3,15 @@
 usage:
   python tools/doc_author.py --app autocad [--only-status rules] [--limit N] [--dry-run]
   python tools/doc_author.py --app notepad --from-discovered notepad.exe --app-name Notepad   (no docs: status "ai-guess")
-      [--writer openai/gpt-5.6-luna] [--checker anthropic/claude-haiku-5.5]
+      [--writer openai/gpt-5.6-luna] [--checker <independent-model>]
 
 Steps per command:
   1. Find its official Autodesk help page (AutoCAD LT 2026 help, then full AutoCAD) and cache the text in
      packs/explain/sources/<app>-docs.json (free, no key needed).
   2. Writer model writes title / plain / steps / tip / kind / topic from that text only.
-  3. Checker model compares the answer with the source and lists anything unsupported.
-  4. Saved to packs/explain/<app>.json: "ai-checked" if source-backed and the checker found nothing,
-     otherwise "ai-unreviewed" with the reason in "issue". "reviewed" and "hand_edited" entries are never touched.
+  3. An optional, explicitly selected checker compares the answer with the source and lists anything unsupported.
+  4. Saved to packs/explain/<app>.json: "ai-checked" only if source-backed and an explicit checker found nothing;
+     without a checker, entries remain "ai-unreviewed". "reviewed" and "hand_edited" entries are never touched.
      Commands with no official page are left as they are and listed at the end.
 Model choice: see docs/explanations.md (benchmark). Key: OPENROUTER_API_KEY env or Hermes .env. Never printed.
 Doc sources: AutoCAD (Autodesk help), Rhino (docs.mcneel.com), Photoshop (Adobe help, archived copies in sources/).
@@ -21,6 +21,8 @@ import argparse, concurrent.futures as cf, html, json, os, re, sys, time, urllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OR = "https://openrouter.ai/api/v1"
+WRITER_MODEL = "openai/gpt-5.6-luna"
+CHECKER_MODEL = None
 TOPICS = ["Files & saving", "Undo, copy & paste", "Picking things", "Looking around", "Drawing", "Changing shapes",
           "Moving & arranging", "Show, hide & lock", "Layers & groups", "Measuring & notes", "Drawing helpers",
           "Painting & touch-up", "Color & light", "Panels & help", "Other"]
@@ -266,8 +268,8 @@ def main(argv=None):
     ap.add_argument("--app", default="autocad")
     ap.add_argument("--only-status", default="rules", help="which entries to (re)write: rules | flagged | ai-unreviewed | doc-author (redo this tool's own output) | all")
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--writer", default="openai/gpt-5.6-luna")
-    ap.add_argument("--checker", default="anthropic/claude-haiku-5.5")
+    ap.add_argument("--writer", default=WRITER_MODEL)
+    ap.add_argument("--checker", default=CHECKER_MODEL)
     ap.add_argument("--context-chars", type=int, default=3000, help="how much of each doc page the writer sees")
     ap.add_argument("--refetch", action="store_true", help="fetch every doc again instead of using the cache")
     ap.add_argument("--dry-run", action="store_true")
@@ -282,8 +284,13 @@ def main(argv=None):
     writer_prompt = WRITER.replace("{APP}", APP_NAMES[a.app])
     path = os.path.join(ROOT, "packs", "explain", f"{a.app}.json")
     srcp = os.path.join(ROOT, "packs", "explain", "sources", f"{a.app}-docs.json")
-    E = json.load(open(path, encoding="utf-8"))
-    docs = json.load(open(srcp, encoding="utf-8")) if os.path.exists(srcp) else {}
+    with open(path, encoding="utf-8") as f:
+        E = json.load(f)
+    if os.path.exists(srcp):
+        with open(srcp, encoding="utf-8") as f:
+            docs = json.load(f)
+    else:
+        docs = {}
     todo = [k for k, e in E["entries"].items() if e.get("status") != "reviewed" and not e.get("hand_edited") and (a.only_status == "all" or e.get("status") == a.only_status
             or (a.only_status == "doc-author" and e.get("writer"))
             or (a.only_status == "flagged" and e.get("status") == "ai-unreviewed"))]
@@ -320,16 +327,19 @@ def main(argv=None):
                 if isinstance(it, dict) and it.get("id") in payload: out[it["id"]] = it
     print(f"writer {a.writer}: {len(out)}/{len(have)} written, ${cost:.3f}")
 
-    def check(b):
-        items = [{"id": k, "SOURCE": payload[k]["context"], "ANSWER": {f: out[k].get(f) for f in ("title", "plain", "steps", "tip")}} for k in b if k in out]
-        return chat(key, a.checker, CHECKER, json.dumps({"items": items}, ensure_ascii=False))
     verdict, ccost = {}, 0.0
-    with cf.ThreadPoolExecutor(3) as ex:
-        for got, c in ex.map(check, [list(out)[i:i + 10] for i in range(0, len(out), per)]):
-            ccost += c
-            for it in got:
-                if isinstance(it, dict) and it.get("id") in out: verdict[it["id"]] = it
-    print(f"checker {a.checker}: {len(verdict)} checked, ${ccost:.3f}")
+    if a.checker:
+        def check(b):
+            items = [{"id": k, "SOURCE": payload[k]["context"], "ANSWER": {f: out[k].get(f) for f in ("title", "plain", "steps", "tip")}} for k in b if k in out]
+            return chat(key, a.checker, CHECKER, json.dumps({"items": items}, ensure_ascii=False))
+        with cf.ThreadPoolExecutor(3) as ex:
+            for got, c in ex.map(check, [list(out)[i:i + 10] for i in range(0, len(out), per)]):
+                ccost += c
+                for it in got:
+                    if isinstance(it, dict) and it.get("id") in out: verdict[it["id"]] = it
+        print(f"checker {a.checker}: {len(verdict)} checked, ${ccost:.3f}")
+    else:
+        print("checker skipped: pass --checker <independent-model>; generated entries will remain ai-unreviewed")
 
     counts = {"ai-checked": 0, "ai-unreviewed": 0}
     for k, o in out.items():

@@ -1,6 +1,6 @@
 """Write KeyGlass lessons: short "how do I..." paths built ONLY from commands that already have a
-checked explanation in packs/explain/<app>.json. GPT-5.6 Luna writes, Claude Haiku 5.5 checks each
-lesson against those explanations, code rejects any step that names an unknown command.
+checked explanation in packs/explain/<app>.json. GPT-5.6 Luna writes. An explicit independent
+checker validates each lesson; without one, lessons are saved as ai-unreviewed.
 
   python tools/lesson_author.py --app autocad [--count 10] [--dry-run]
 Output: packs/lessons/<app>.json (lessons marked "reviewed" or hand_edited are kept).
@@ -15,6 +15,9 @@ APPS = {
     "rhino": ("Rhino 8", "3D modelling: simple forms, surfaces, solids, architectural massing"),
     "photoshop": ("Adobe Photoshop", "photo editing: retouching, cutting things out, adjusting colour, simple layouts"),
 }
+
+WRITER_MODEL = "openai/gpt-5.6-luna"
+CHECKER_MODEL = None
 
 WRITER = """You write LESSONS for KeyGlass, a shortcut guide for complete beginners ("For Dummies", but modern and calm).
 A lesson is a short real task ("Draw a simple floor plan", "Cut someone out of a photo") done in a few steps.
@@ -63,13 +66,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True, choices=sorted(APPS))
     ap.add_argument("--count", type=int, default=10)
-    ap.add_argument("--writer", default="openai/gpt-5.6-luna")
-    ap.add_argument("--checker", default="anthropic/claude-haiku-5.5")
+    ap.add_argument("--writer", default=WRITER_MODEL)
+    ap.add_argument("--checker", default=CHECKER_MODEL, help="independent checker model; omit to leave generated lessons ai-unreviewed")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--add", action="store_true", help="keep checked lessons and write new, different ones")
     a = ap.parse_args(argv)
     name, use = APPS[a.app]
-    E = json.load(open(os.path.join(ROOT, "packs", "explain", f"{a.app}.json"), encoding="utf-8"))["entries"]
+    with open(os.path.join(ROOT, "packs", "explain", f"{a.app}.json"), encoding="utf-8") as f:
+        E = json.load(f)["entries"]
     ok = {k: e for k, e in E.items() if e.get("status") in ("ai-checked", "reviewed") and e.get("plain")}
     menu = [{"id": k, "title": e["title"], "does": e["plain"]} for k, e in sorted(ok.items())]
     out_p = os.path.join(ROOT, "packs", "lessons", f"{a.app}.json")
@@ -103,17 +107,25 @@ def main(argv=None):
 
     ccost, lessons = 0.0, list(keep)
     have = {l["id"] for l in keep}
-    with cf.ThreadPoolExecutor(3) as ex:
-        first = list(ex.map(check, good))
-        ccost += sum(c for _, _, c in first)
-        passed = [(l, r) for l, r, _ in first if r.get("ok")]
-        repaired = list(ex.map(fix, [(l, r) for l, r, _ in first if not r.get("ok")]))
-        ccost += sum(c for _, _, c in repaired)
-        print(f"check: {len(passed)} passed first time; repair fixed {sum(r.get('ok', False) for _, r, _ in repaired)} of {len(repaired)}")
-        for l, r in passed + [(l, r) for l, r, _ in repaired]:
+    if a.checker:
+        with cf.ThreadPoolExecutor(3) as ex:
+            first = list(ex.map(check, good))
+            ccost += sum(c for _, _, c in first)
+            passed = [(l, r) for l, r, _ in first if r.get("ok")]
+            repaired = list(ex.map(fix, [(l, r) for l, r, _ in first if not r.get("ok")]))
+            ccost += sum(c for _, _, c in repaired)
+            print(f"check: {len(passed)} passed first time; repair fixed {sum(r.get('ok', False) for _, r, _ in repaired)} of {len(repaired)}")
+            for l, r in passed + [(l, r) for l, r, _ in repaired]:
+                if l["id"] in have: continue
+                l["status"] = "ai-checked" if r.get("ok") else "ai-unreviewed"
+                if not r.get("ok"): l["issue"] = str(r.get("issue") or "")[:200]
+                lessons.append(l); have.add(l["id"])
+    else:
+        print("checker skipped: pass --checker <independent-model>; generated lessons will remain ai-unreviewed")
+        for l in good:
             if l["id"] in have: continue
-            l["status"] = "ai-checked" if r.get("ok") else "ai-unreviewed"
-            if not r.get("ok"): l["issue"] = str(r.get("issue") or "")[:200]
+            l["status"] = "ai-unreviewed"
+            l["issue"] = "No independent checker supplied."
             lessons.append(l); have.add(l["id"])
     os.makedirs(os.path.dirname(out_p), exist_ok=True)
     atomic_json(out_p, {"schema": 1, "app": a.app, "writer": a.writer, "checker": a.checker, "lessons": lessons})
