@@ -201,4 +201,26 @@ The tables above are the **original baseline**, not the current implementation i
 
 The normal build and full frontend/Rust suites passed after the production fixes. Added tests do not change the executable. Neither V2 as a whole nor master integration is declared complete by this reconciliation.
 
+## 6. Adherence review — 2026-11-23 (master `5a57310`)
+
+Checked the table above against the repository, not against its own prose.
+
+| Claim | Check | Verdict |
+|---|---|---|
+| G3 "31 universal Windows shortcuts" | `packs/windows-common.json` holds 31 entries | Verified by count; the Microsoft sourcing was not re-checked. |
+| G5 / A15 | `src-tauri/src/autoexplain.rs` present | Verified. |
+| G10 | `livedisc::refresh` present | Verified. |
+| A7 / A8 | `maintenance.rs` bounded diagnostics present | Verified. |
+| First-run handoff | `first-run-lesson` and `palette.startLesson` present in `src/` | Verified. |
+| G7 | Contexts encoded in `typed.rs` with tests; 178 Rust, 857 frontend, 18 Python tests green | Verified in code; the live count delta is still open. |
+| Hard constraint: no keystroke injection | No `SendInput`, `keybd_event` or `mouse_event` in `src-tauri/src` or `crates/*/src`; `CallNextHookEx` 3× in `input.rs` | Holds. |
+| G12 "15/15 in `sandbox-out-user-packs-qa-final/user_packs_check.log`" | File absent from disk and from `git log --all` | **Evidence missing** — the claim now rests on prose alone. |
+| VS Code trust "`tools/test_explanation_provenance.py` passes" | File exists only in `.worktrees/vscode` (branch `feat/vscode`, unmerged) | Not reproducible from `master`. |
+| G14 "record_lookup remains an audit item" | `record_lookup` has unit tests in `learning.rs` | Backend covered; the mocked frontend lookup contract was not re-checked. |
+
+Two documentation defects found:
+
+1. The baseline checklist still shows `[ ]` for G7, G10, A8 and A10 while §5 calls all four implemented. The "baseline, not inventory" note explains it, but a reader who trusts the checkboxes gets the opposite answer.
+2. The merge gate hash `7e5558ec…` is not the current executable (`05d87a601cd8afd1…`). Any acceptance recorded against it describes an older binary.
+
 **Item 4 (content review): second-AI pass.** A different model re-checks every flagged/unreviewed explanation and hidden lesson against the official docs; only disagreements go to Ethan (docs/review-disagreements.md). Agreed items become `ai-checked`; disputed ones stay labelled "not yet checked".
