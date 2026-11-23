@@ -82,6 +82,19 @@ mod tests {
 
     #[test]
     fn bundled_registry_parses() {
-        assert_eq!(Registry::bundled().apps.len(), 7);
+        let registry = Registry::bundled();
+        // Not the exact count: the registry grows with coverage (226 apps in the backlog),
+        // and a hardcoded size turns every registration into a test failure. Assert what
+        // actually has to hold instead.
+        assert!(registry.apps.len() >= 7, "registry lost entries: {}", registry.apps.len());
+        for app in &registry.apps {
+            assert!(!app.key.is_empty() && !app.name.is_empty(), "{app:?}");
+            assert!(!app.exes.is_empty(), "{} has no executables", app.key);
+            for exe in &app.exes {
+                assert_eq!(exe, &exe.to_ascii_lowercase(), "{}: {exe} must be lowercase", app.key);
+            }
+        }
+        // Apps registered by the coverage pass must actually resolve.
+        assert_eq!(registry.key_for_exe("illustrator.exe"), Some("illustrator".into()));
     }
 }

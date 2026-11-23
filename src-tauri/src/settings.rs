@@ -48,7 +48,12 @@ pub fn load_from(path: &Path) -> Settings {
     match std::fs::read_to_string(path) {
         Ok(text) => match serde_json::from_str::<Settings>(&text) {
             Ok(s) => s.normalized(),
-            Err(_) => { crate::log("corrupt settings file: using safe defaults; open Help and settings to choose again"); Settings::default() }
+            // Name the file and the parse error: a bare "corrupt settings" line sent someone
+            // hunting through the log for a problem that had already been fixed.
+            Err(e) => {
+                crate::log(&format!("corrupt settings file {} ({e}): using safe defaults; open Help and settings to choose again", path.display()));
+                Settings::default()
+            }
         },
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Settings::default(),
         Err(_) => { crate::log("could not read settings: using safe defaults"); Settings::default() }
