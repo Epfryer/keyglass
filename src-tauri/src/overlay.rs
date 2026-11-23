@@ -278,6 +278,15 @@ pub fn open_from_tray(app: &AppHandle) {
     }
 }
 
+/// Tray -> "Send my usage data…": open the guide, then tell it to show the report card.
+/// The overlay window is persistent, so its listeners are already live by the time this
+/// event arrives; `overlay-show` is emitted first by `show`, so the panel opens on top of
+/// a visible guide rather than into a hidden window.
+pub fn open_report(app: &AppHandle) {
+    open_from_tray(app);
+    let _ = app.emit_to(LABEL, "open-report", ());
+}
+
 /// Opened over the desktop or taskbar: cover the screen with the guide's "no app here" card
 /// instead of silently doing nothing.
 fn show_no_app(app: &AppHandle) {

@@ -222,6 +222,49 @@ pub fn report_preview() -> serde_json::Value {
     collect()
 }
 
+/// Days since the unix epoch -> (year, month, day). Howard Hinnant's civil_from_days:
+/// no date crate for one filename, and the algorithm is exact for every day we care about.
+fn civil_from_days(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as i64; // day of era [0, 146096]
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365; // year of era [0, 399]
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100); // day of year [0, 365]
+    let mp = (5 * doy + 2) / 153; // month shifted so March is 0
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if m <= 2 { y + 1 } else { y }, m, d)
+}
+
+fn stamp() -> String {
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs() as i64);
+    let (y, m, d) = civil_from_days(secs / 86_400);
+    let rem = secs % 86_400;
+    format!("{y:04}{m:02}{d:02}T{:02}{:02}{:02}", rem / 3600, (rem % 3600) / 60, rem % 60)
+}
+
+/// The real Desktop: OneDrive moves it on many work machines, so try the plain path first
+/// and fall back to the redirected one.
+fn desktop_dir() -> Option<std::path::PathBuf> {
+    let home = std::path::PathBuf::from(std::env::var_os("USERPROFILE")?);
+    let candidates = [home.join("Desktop"), home.join("OneDrive").join("Desktop")];
+    candidates.into_iter().find(|p| p.is_dir()).or(Some(home))
+}
+
+/// Write the report beside him, so it can be attached to a message without hunting for
+/// `%APPDATA%`. Returns the path that was written.
+#[tauri::command]
+pub fn report_save() -> Result<String, String> {
+    let text = serde_json::to_string_pretty(&collect()).map_err(|e| format!("could not encode the report: {e}"))?;
+    let dir = desktop_dir().ok_or("no Desktop folder found")?;
+    let path = dir.join(format!("keyglass-report-{}.json", stamp()));
+    std::fs::write(&path, text).map_err(|e| format!("could not write {}: {e}", path.display()))?;
+    Ok(path.display().to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -293,6 +336,34 @@ mod tests {
             assert!(ALLOWED_TOP_LEVEL.contains(&k.as_str()), "unexpected field {k} escaped the allowlist");
         }
         assert_eq!(keys.len(), ALLOWED_TOP_LEVEL.len(), "a field went missing from the report");
+    }
+
+    #[test]
+    fn report_save_writes_a_readable_file_and_cleans_up() {
+        // End to end on this machine: folder resolution, filename, pretty JSON, cleanup.
+        let path = report_save().expect("save the report");
+        let written = std::path::PathBuf::from(&path);
+        let text = std::fs::read_to_string(&written).expect("read back what was written");
+        let value: serde_json::Value = serde_json::from_str(&text).expect("valid json");
+        assert_eq!(value["schema"], 1);
+        assert!(value["usage"].is_object(), "usage must be an object even when empty");
+        assert!(path.ends_with(".json"), "{path}");
+        std::fs::remove_file(&written).expect("remove the test file");
+    }
+
+    #[test]
+    fn civil_dates_match_known_days() {
+        assert_eq!(civil_from_days(0), (1970, 1, 1));
+        assert_eq!(civil_from_days(20_780), (2026, 11, 23));
+        assert_eq!(civil_from_days(19_782), (2024, 2, 29), "leap day");
+    }
+
+    #[test]
+    fn stamp_is_a_sortable_local_filename() {
+        let s = stamp();
+        assert_eq!(s.len(), 15, "{s}");
+        assert_eq!(&s[8..9], "T", "{s}");
+        assert!(s[..8].chars().all(|c| c.is_ascii_digit()), "{s}");
     }
 
     #[test]

@@ -31,8 +31,9 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
     let usage = CheckMenuItem::with_id(app, "usage", "Count which shortcuts I use (stays on this PC; in AutoCAD and Rhino also typed commands like L or C)", true, s.track_usage, None::<&str>)?;
     let ai = CheckMenuItem::with_id(app, "ai", "Explain other apps with my local AI (best guesses)", true, s.ai_explain, None::<&str>)?;
     let rescan = MenuItem::with_id(app, "rescan", "Rescan shortcut files", true, None::<&str>)?;
+    let report = MenuItem::with_id(app, "report", "Send my usage data…", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quit KeyGlass", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&open, &star, &ctrl, &usage, &ai, &rescan, &quit])?;
+    let menu = Menu::with_items(app, &[&open, &star, &ctrl, &usage, &ai, &rescan, &report, &quit])?;
     app.manage(Toggles { star, ctrl, usage, ai });
     TrayIconBuilder::new()
         .icon(app.default_window_icon().expect("bundle icon missing").clone())
@@ -70,6 +71,10 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
             }
             "rescan" => {
                 crate::rescan(app);
+            }
+            "report" => {
+                let app = app.clone();
+                std::thread::spawn(move || crate::overlay::open_report(&app));
             }
             "quit" => app.exit(0),
             _ => {}

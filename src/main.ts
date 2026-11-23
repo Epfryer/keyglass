@@ -25,6 +25,7 @@ import { fitKeyUnit, normalizeSettings, normalizeTextSize } from "./textsize";
 import { keyUnit, setKeyUnit } from "./keyboard";
 import { LAYOUT_HEIGHT, LAYOUT_WIDTH } from "./keys";
 import { setupSettingsPanel } from "./settingspanel";
+import { setupReportPanel } from "./report";
 
 type Mode = "hidden" | "peek" | "palette";
 interface OverlayState {
@@ -515,6 +516,16 @@ void me.listen<{ app: string }>("progress-changed", (e) => enqueue(async () => {
   if (e.payload.app === activeApp) await refreshProgress();
 }));
 void invoke<OverlayState | null>("overlay_state").then((s) => s && enqueue(() => apply(s)));
+
+// Tray -> "Send my usage data…": shows the exact JSON that would be sent, then Copy or
+// Save to Desktop. Nothing is uploaded; the preview is the whole feature today.
+const reportPanel = setupReportPanel({
+  preview: () => invoke("report_preview"),
+  save: () => invoke<string>("report_save"),
+  copy: (text) => navigator.clipboard.writeText(text),
+  log: (msg) => void invoke("js_log", { msg }),
+});
+void me.listen("open-report", () => void reportPanel.open());
 
 let closing = false;
 /** Closing from inside the guide: un-blur and fade out, then hide (Rust-side closes are instant). */

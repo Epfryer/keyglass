@@ -186,44 +186,49 @@ body[data-dropdown="1"] #dropdown { display: flex; }
 }
 
 /* Help and settings panel ("?" in the guide): a modal card over the guide. */
-#kg-settings { position: fixed; inset: 0.625rem; z-index: 30; display: flex; align-items: center; justify-content: center; border-radius: 1rem; background: rgba(8, 8, 10, 0.72); }
-#kg-settings[hidden] { display: none; }
-#kg-settings .kg-card { width: min(36rem, calc(100vw - 3rem)); max-height: calc(100vh - 3rem); overflow-y: auto; box-sizing: border-box; padding: 1.125rem 1.5rem 1.25rem;
+:is(#kg-settings, #kg-report) { position: fixed; inset: 0.625rem; z-index: 30; display: flex; align-items: center; justify-content: center; border-radius: 1rem; background: rgba(8, 8, 10, 0.72); }
+:is(#kg-settings, #kg-report)[hidden] { display: none; }
+:is(#kg-settings, #kg-report) .kg-card { width: min(36rem, calc(100vw - 3rem)); max-height: calc(100vh - 3rem); overflow-y: auto; box-sizing: border-box; padding: 1.125rem 1.5rem 1.25rem;
   border-radius: 0.875rem; background: rgba(24, 24, 30, 0.99); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem; user-select: text; }
-#kg-settings .kg-card:focus { outline: none; }
-#kg-settings .kg-head { display: flex; align-items: center; gap: 0.75rem; }
-#kg-settings h2 { margin: 0; font-size: 1.125rem; font-weight: 600; flex: 1; }
-#kg-settings h3 { margin: 0 0 0.375rem; font-size: 0.9375rem; font-weight: 600; }
-#kg-settings p { margin: 0; }
-#kg-settings .kg-intro { opacity: 0.9; }
-#kg-settings .kg-x { background: none; border: 0; color: inherit; font-size: 1.375rem; line-height: 1; cursor: pointer; opacity: 0.8; padding: 0 0.25rem; }
-#kg-settings .kg-ways { margin: 0 0 0.375rem; padding-left: 1.125rem; display: flex; flex-direction: column; gap: 0.3125rem; }
-#kg-settings .kg-ways li.off { opacity: 0.75; }
-#kg-settings .kg-hint { font-size: 0.8125rem; opacity: 0.8; }
-#kg-settings fieldset { margin: 0; padding: 0.5rem 0.75rem 0.625rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; }
-#kg-settings legend { padding: 0 0.25rem; font-size: 0.9375rem; font-weight: 600; }
-#kg-settings label { cursor: pointer; }
-#kg-settings input { accent-color: #5aa0ff; width: 1rem; height: 1rem; vertical-align: -0.1875rem; }
-#kg-settings .kg-check { margin-bottom: 0.5rem; }
-#kg-settings .kg-check .kg-hint { margin-left: 1.5rem; }
-#kg-settings .kg-pack-list, #kg-settings .kg-pack-json { width: 100%; box-sizing: border-box; margin: 0.35rem 0; background: #17191d; color: inherit; border: 1px solid #50545e; border-radius: 6px; padding: 0.45rem; }
-#kg-settings .kg-pack-json { font: 0.8rem ui-monospace, monospace; resize: vertical; }
-#kg-settings .kg-user-packs { display: flex; flex-direction: column; gap: 0.65rem; }
-#kg-settings .kg-user-packs [hidden] { display: none !important; }
-#kg-settings .kg-user-packs label { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.4rem 0; }
-#kg-settings .kg-user-packs input, #kg-settings .kg-user-packs select, #kg-settings .kg-user-packs textarea { width: 100%; height: auto; min-height: 2rem; box-sizing: border-box; padding: 0.45rem; border: 1px solid #717784; border-radius: 0.35rem; background: #17191d; color: inherit; font: inherit; }
-#kg-settings .kg-user-packs textarea { min-height: 8rem; resize: vertical; font-family: ui-monospace, monospace; }
-#kg-settings .kg-user-packs fieldset { display: block; margin-bottom: 0.65rem; min-width: 0; }
-#kg-settings .kg-user-packs [role="status"] { overflow-wrap: anywhere; }
-@media (forced-colors: active) { #kg-settings .kg-user-packs input, #kg-settings .kg-user-packs select, #kg-settings .kg-user-packs textarea { background: Field; color: FieldText; border-color: FieldText; } }
-#kg-settings .kg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-#kg-settings .kg-btn { padding: 0.375rem 0.875rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: inherit; font: inherit; cursor: pointer; }
-#kg-settings .kg-btn:hover { background: rgba(255, 255, 255, 0.16); }
-#kg-settings .kg-done { align-self: flex-start; border-color: #5aa0ff; background: rgba(90, 160, 255, 0.25); }
-#kg-settings .kg-danger { border-color: #ff7a7a; background: rgba(255, 122, 122, 0.18); }
-#kg-settings .kg-confirm { margin-top: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255, 122, 122, 0.55); background: rgba(255, 122, 122, 0.08); display: flex; flex-direction: column; gap: 0.5rem; }
-#kg-settings .kg-confirm[hidden] { display: none; }
-#kg-settings .kg-status { min-height: 1.25rem; margin-top: 0.375rem; color: #9fe3b5; }
-@media (prefers-contrast: more) { #kg-settings .kg-card { background: #111 !important; } #kg-settings .kg-hint { opacity: 1; } }
-@media (forced-colors: active) { #kg-settings .kg-card, #kg-settings .kg-btn, #help { background: Canvas !important; color: CanvasText !important; border: 1px solid CanvasText !important; } }
+:is(#kg-settings, #kg-report) .kg-card:focus { outline: none; }
+:is(#kg-settings, #kg-report) .kg-head { display: flex; align-items: center; gap: 0.75rem; }
+:is(#kg-settings, #kg-report) h2 { margin: 0; font-size: 1.125rem; font-weight: 600; flex: 1; }
+:is(#kg-settings, #kg-report) h3 { margin: 0 0 0.375rem; font-size: 0.9375rem; font-weight: 600; }
+:is(#kg-settings, #kg-report) p { margin: 0; }
+:is(#kg-settings, #kg-report) .kg-intro { opacity: 0.9; }
+:is(#kg-settings, #kg-report) .kg-x { background: none; border: 0; color: inherit; font-size: 1.375rem; line-height: 1; cursor: pointer; opacity: 0.8; padding: 0 0.25rem; }
+:is(#kg-settings, #kg-report) .kg-ways { margin: 0 0 0.375rem; padding-left: 1.125rem; display: flex; flex-direction: column; gap: 0.3125rem; }
+:is(#kg-settings, #kg-report) .kg-ways li.off { opacity: 0.75; }
+:is(#kg-settings, #kg-report) .kg-hint { font-size: 0.8125rem; opacity: 0.8; }
+:is(#kg-settings, #kg-report) fieldset { margin: 0; padding: 0.5rem 0.75rem 0.625rem; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; }
+:is(#kg-settings, #kg-report) legend { padding: 0 0.25rem; font-size: 0.9375rem; font-weight: 600; }
+:is(#kg-settings, #kg-report) label { cursor: pointer; }
+:is(#kg-settings, #kg-report) input { accent-color: #5aa0ff; width: 1rem; height: 1rem; vertical-align: -0.1875rem; }
+:is(#kg-settings, #kg-report) .kg-check { margin-bottom: 0.5rem; }
+:is(#kg-settings, #kg-report) .kg-check .kg-hint { margin-left: 1.5rem; }
+:is(#kg-settings, #kg-report) .kg-pack-list, :is(#kg-settings, #kg-report) .kg-pack-json { width: 100%; box-sizing: border-box; margin: 0.35rem 0; background: #17191d; color: inherit; border: 1px solid #50545e; border-radius: 6px; padding: 0.45rem; }
+:is(#kg-settings, #kg-report) .kg-pack-json { font: 0.8rem ui-monospace, monospace; resize: vertical; }
+:is(#kg-settings, #kg-report) .kg-user-packs { display: flex; flex-direction: column; gap: 0.65rem; }
+:is(#kg-settings, #kg-report) .kg-user-packs [hidden] { display: none !important; }
+:is(#kg-settings, #kg-report) .kg-user-packs label { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.4rem 0; }
+:is(#kg-settings, #kg-report) .kg-user-packs input, :is(#kg-settings, #kg-report) .kg-user-packs select, :is(#kg-settings, #kg-report) .kg-user-packs textarea { width: 100%; height: auto; min-height: 2rem; box-sizing: border-box; padding: 0.45rem; border: 1px solid #717784; border-radius: 0.35rem; background: #17191d; color: inherit; font: inherit; }
+:is(#kg-settings, #kg-report) .kg-user-packs textarea { min-height: 8rem; resize: vertical; font-family: ui-monospace, monospace; }
+:is(#kg-settings, #kg-report) .kg-user-packs fieldset { display: block; margin-bottom: 0.65rem; min-width: 0; }
+:is(#kg-settings, #kg-report) .kg-user-packs [role="status"] { overflow-wrap: anywhere; }
+@media (forced-colors: active) { :is(#kg-settings, #kg-report) .kg-user-packs input, :is(#kg-settings, #kg-report) .kg-user-packs select, :is(#kg-settings, #kg-report) .kg-user-packs textarea { background: Field; color: FieldText; border-color: FieldText; } }
+:is(#kg-settings, #kg-report) .kg-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+:is(#kg-settings, #kg-report) .kg-btn { padding: 0.375rem 0.875rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: inherit; font: inherit; cursor: pointer; }
+:is(#kg-settings, #kg-report) .kg-btn:hover { background: rgba(255, 255, 255, 0.16); }
+:is(#kg-settings, #kg-report) .kg-done { align-self: flex-start; border-color: #5aa0ff; background: rgba(90, 160, 255, 0.25); }
+:is(#kg-settings, #kg-report) .kg-danger { border-color: #ff7a7a; background: rgba(255, 122, 122, 0.18); }
+:is(#kg-settings, #kg-report) .kg-confirm { margin-top: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255, 122, 122, 0.55); background: rgba(255, 122, 122, 0.08); display: flex; flex-direction: column; gap: 0.5rem; }
+:is(#kg-settings, #kg-report) .kg-confirm[hidden] { display: none; }
+:is(#kg-settings, #kg-report) .kg-status { min-height: 1.25rem; margin-top: 0.375rem; color: #9fe3b5; }
+@media (prefers-contrast: more) { :is(#kg-settings, #kg-report) .kg-card { background: #111 !important; } :is(#kg-settings, #kg-report) .kg-hint { opacity: 1; } }
+@media (forced-colors: active) { :is(#kg-settings, #kg-report) .kg-card, :is(#kg-settings, #kg-report) .kg-btn, #help { background: Canvas !important; color: CanvasText !important; border: 1px solid CanvasText !important; } }
+/* "Send my usage data" card: the JSON preview and its actions. */
+:is(#kg-settings, #kg-report) .kg-report-json { margin: 0; padding: 0.5rem 0.625rem; max-height: 40vh; overflow: auto;
+  background: #17191d; border: 1px solid #50545e; border-radius: 6px; font: 0.75rem ui-monospace, monospace; white-space: pre; }
+:is(#kg-settings, #kg-report) .kg-actions { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; }
+:is(#kg-settings, #kg-report) .kg-status { min-height: 1.2em; }

@@ -375,7 +375,8 @@ pub fn run() {
             get_essentials,
             get_ai_status,
             reset_progress,
-            report::report_preview
+            report::report_preview,
+            report::report_save
         ])
         .run(tauri::generate_context!())
         .expect("error while running KeyGlass");
