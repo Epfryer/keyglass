@@ -5,5 +5,5 @@
   { "key": "paint", "name": "Paint", "exes": ["mspaint.exe"], "sources": ["uia"] },
   { "key": "notepad", "name": "Notepad", "exes": ["notepad.exe"], "sources": ["uia"] },
   { "key": "explorer", "name": "File Explorer", "exes": ["explorer.exe"], "sources": ["uia"] },
-  { "key": "vscode", "name": "VS Code", "exes": ["code.exe"], "sources": ["pack"] }
+  { "key": "vscode", "name": "VS Code", "exes": ["code.exe"], "sources": [] }
 ]}
