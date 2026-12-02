@@ -122,7 +122,7 @@ impl RuleEngine {
     
     /// Load rules from a JSON file (packs/autofiler-rules.json format).
     pub fn load_from_json(path: &Path) -> Result<Self, serde_json::Error> {
-        let content = std::fs::read_to_string(path)?;
+        let content = std::fs::read_to_string(path).map_err(serde_json::Error::io)?;
         
         // Parse the full pack structure.
         #[derive(Deserialize)]
@@ -152,6 +152,7 @@ impl RuleEngine {
         Ok(Self {
             rules: pack.rules,
             destination_root: PathBuf::from(pack.folders.destination_root),
+            activity_log: Vec::new(),
         })
     }
     
@@ -171,7 +172,7 @@ impl RuleEngine {
                 continue;
             }
             
-            if self.matches_conditions(&rule.conditions, &extension, file_name) {
+            if self.matches_conditions(&rule.conditions, &extension, file_name, path) {
                 return Some(rule);
             }
         }
@@ -185,6 +186,7 @@ impl RuleEngine {
         conditions: &Conditions,
         extension: &str,
         file_name: &str,
+        path: &Path,
     ) -> bool {
         // Extension check (if specified).
         if !conditions.extension_matches.is_empty() {

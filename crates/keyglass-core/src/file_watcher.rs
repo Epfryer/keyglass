@@ -5,7 +5,7 @@
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::{Duration, SystemTime};
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 
@@ -45,7 +45,7 @@ impl FileWatcher {
     pub fn new(config: WatcherConfig) -> Self {
         Self {
             config,
-            event_tx: mpsc::channel().0,
+            event_tx: mpsc::channel(1024).0,
             handles: Vec::new(),
         }
     }
@@ -58,9 +58,10 @@ impl FileWatcher {
         for folder in &self.config.monitored_folders {
             let config_clone = self.config.clone();
             let tx_clone = tx.clone();
+            let folder = folder.clone();  // Clone to make it 'static
             
             let handle = tokio::spawn(async move {
-                Self::watch_folder(folder, config_clone, tx_clone).await;
+                Self::watch_folder(&folder, config_clone, tx_clone).await;
             });
             
             self.handles.push(handle);
@@ -106,7 +107,7 @@ impl FileWatcher {
     ) -> Result<Vec<WatchEvent>, std::io::Error> {
         let mut events = Vec::new();
         
-        if let Ok(entries) = tokio::fs::read_dir(folder).await {
+        if let Ok(entries) = std::fs::read_dir(folder) {
             for entry in entries {
                 let entry = entry?;
                 let path = entry.path();
@@ -125,7 +126,7 @@ impl FileWatcher {
                 }
                 
                 // Check file size for large files.
-                let metadata = tokio::fs::metadata(&path).await?;
+                let metadata = std::fs::metadata(&path)?;
                 let size_mb = metadata.len() as u64 / (1024 * 1024);
                 if size_mb > config.max_file_size_mb {
                     // Large file — wait for write completion.
@@ -157,7 +158,7 @@ impl FileWatcher {
 pub async fn scan_folder(folder: &Path) -> Result<Vec<FileEntry>, std::io::Error> {
     let mut entries = Vec::new();
     
-    if let Ok(dir_entries) = tokio::fs::read_dir(folder).await {
+    if let Ok(dir_entries) = std::fs::read_dir(folder) {
         for entry in dir_entries {
             let entry = entry?;
             let path = entry.path();
@@ -196,8 +197,8 @@ pub struct FileEntry {
     pub file_name: String,
     pub extension: String,
     pub size_bytes: u64,
-    pub created: Option<Instant>,
-    pub modified: Option<Instant>,
+    pub created: Option<std::time::SystemTime>,
+    pub modified: Option<std::time::SystemTime>,
 }
 
 impl FileEntry {
