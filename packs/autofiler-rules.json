@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "note": "Auto-Filer rules for KeyGlass. Extends packs format from shortcut packs to file organization rules.",
+  "rules": [
+    {
+      "id": "dl-images",
+      "name": "Images → Personal/Images",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tiff", ".tif"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Images",
+        "rename_pattern": "{date_created}_{original_name}",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-vector-images",
+      "name": "Vector images → Personal/Design Assets/Vectors",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".svg", ".ai", ".eps"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/Vectors",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-psd",
+      "name": "PSD → Personal/Design Assets/Photoshop",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".psd", ".psb"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/Photoshop",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-pdf-documents",
+      "name": "PDFs → Business/PDFs (default)",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".pdf"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "02 Business/PDFs",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-pdf-projects",
+      "name": "PDFs with project keywords → Projects/CAD",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".pdf"],
+        "source_folder": "Downloads",
+        "name_contains": ["plan", "drawing", "spec", "detail", "section", "elevation"]
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/CAD/PDFs",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-dwg",
+      "name": "DWG → Projects/CAD/DWG",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".dwg"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/CAD/DWG",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-dxf",
+      "name": "DXF → Projects/CAD/DXF",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".dxf"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/CAD/DXF",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-rhino",
+      "name": "Rhino files → Projects/3D Models/Rhino",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".3dm", ".rh"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/3D Models/Rhino",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-sketchup",
+      "name": "SketchUp → Projects/3D Models/SketchUp",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".skp"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/3D Models/SketchUp",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-indesign",
+      "name": "InDesign → Personal/Design Assets/InDesign",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".indd", ".indt"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/InDesign",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-word-docs",
+      "name": "Word docs → Business/Documents",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".docx", ".doc"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "02 Business/Documents",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-excel-sheets",
+      "name": "Excel sheets → Business/Spreadsheets",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".xlsx", ".xls"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "02 Business/Spreadsheets",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-powerpoint",
+      "name": "PowerPoint → Business/Presentations",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".pptx", ".ppt"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "02 Business/Presentations",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-zip-archives",
+      "name": "ZIP archives → Archive/Extracted (auto-extract)",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".zip"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "extract",
+        "destination": "01 Personal/Design Assets/Extracted",
+        "create_folders": true,
+        "send_to_recycle": true
+      }
+    },
+    {
+      "id": "dl-rar-archives",
+      "name": "RAR archives → Archive (auto-extract)",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".rar"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "extract",
+        "destination": "01 Personal/Design Assets/Extracted",
+        "create_folders": true,
+        "send_to_recycle": true
+      }
+    },
+    {
+      "id": "dl-photoshop-project",
+      "name": "PSB (large PSD) → Personal/Design Assets/Photoshop/Large",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".psb"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/Photoshop/Large",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-photoshop-xcf",
+      "name": "GIMP XCF → Personal/Design Assets/GIMP",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".xcf"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/GIMP",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-video",
+      "name": "Video files → Personal/Media/Videos",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".mp4", ".mov", ".avi", ".mkv", ".webm", ".m4v"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Media/Videos",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-audio",
+      "name": "Audio files → Personal/Media/Audio",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".mp3", ".wav", ".aac", ".flac", ".ogg", ".m4a"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Media/Audio",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-fonts",
+      "name": "Fonts → Personal/Design Assets/Fonts",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".ttf", ".otf", ".woff", ".woff2", ".eot"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "01 Personal/Design Assets/Fonts",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-text-files",
+      "name": "Text/markdown → Business/Documents",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".txt", ".md", ".csv"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "02 Business/Documents",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-code-files",
+      "name": "Code files → Projects/Dev/Source Code",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".js", ".ts", ".jsx", ".tsx", ".html", ".css", ".json", ".xml", ".py", ".rs"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "03 Projects & Apps/Dev/Source Code",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-installer-exe",
+      "name": "Installers → 99 Archive/Installers",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".exe"],
+        "source_folder": "Downloads",
+        "name_contains": ["setup", "install", "installer"]
+      },
+      "action": {
+        "type": "move",
+        "destination": "99 Archive/Installers",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-dmg-installer",
+      "name": "DMG files → 99 Archive/Installers",
+      "enabled": true,
+      "conditions": {
+        "extension_matches": [".dmg"],
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "99 Archive/Installers",
+        "create_folders": true
+      }
+    },
+    {
+      "id": "dl-unknown-default",
+      "name": "Unknown files → 00 Inbox (catch-all)",
+      "enabled": true,
+      "conditions": {
+        "source_folder": "Downloads"
+      },
+      "action": {
+        "type": "move",
+        "destination": "00 Inbox",
+        "create_folders": false
+      }
+    }
+  ],
+  "folders": {
+    "monitored": ["Downloads", "Desktop"],
+    "destination_root": "C:/Users/epf20/Documents/00_File System"
+  },
+  "settings": {
+    "auto_extract_archives": true,
+    "preview_before_move": false,
+    "max_file_size_mb": 512,
+    "scan_interval_ms": 1000,
+    "skip_temp_extensions": [".tmp", ".part", ".crdownload"],
+    "content_scan_threshold_kb": 8192,
+    "undo_retention_days": 30
+  }
+}

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeyGlass Auto-Filer Panel</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: var(--font, 'Inter', system-ui, sans-serif);
+    color: var(--foreground, #e8e8e8);
+    background: transparent;
+    width: 100%;
+    max-width: 960px;
+    padding: 24px;
+  }
+
+  .panel {
+    border: 1px solid var(--border, #3a3a3a);
+    border-radius: 12px;
+    background: var(--card, rgba(30, 30, 35, 0.8));
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border, #3a3a3a);
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .panel-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--foreground, #e8e8e8);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-header h2::before {
+    content: '⚡';
+    font-size: 18px;
+  }
+
+  .status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .status-badge.running {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+  }
+
+  .status-badge.stopped {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .status-badge:hover {
+    transform: scale(1.05);
+  }
+
+  .panel-body {
+    padding: 24px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border, #3a3a3a);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--accent, #6366f1);
+    background: rgba(99, 102, 241, 0.05);
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent, #6366f1);
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted-foreground, #9ca3af);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Rules section */
+  .rules-section {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted-foreground, #9ca3af);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .rules-grid {
+    display: grid;
+    gap: 8px;
+  }
+
+  .rule-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border, #3a3a3a);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .rule-item:hover {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: var(--accent, #6366f1);
+  }
+
+  .rule-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rule-icon {
+    font-size: 16px;
+    width: 24px;
+    text-align: center;
+  }
+
+  .rule-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--foreground, #e8e8e8);
+  }
+
+  .rule-match {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-top: 2px;
+  }
+
+  .rule-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent, #6366f1);
+    min-width: 30px;
+    text-align: right;
+  }
+
+  /* Activity log */
+  .activity-section {
+    border-top: 1px solid var(--border, #3a3a3a);
+    padding-top: 20px;
+  }
+
+  .activity-list {
+    max-height: 240px;
+    overflow-y: auto;
+    display: grid;
+    gap: 4px;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+
+  .activity-item:hover {
+    background: rgba(99, 102, 241, 0.06);
+  }
+
+  .activity-icon {
+    font-size: 14px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .activity-file {
+    color: var(--foreground, #e8e8e8);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .activity-arrow {
+    color: var(--accent, #6366f1);
+    margin: 0 4px;
+  }
+
+  .activity-dest {
+    color: var(--muted-foreground, #9ca3af);
+    white-space: nowrap;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border, #3a3a3a);
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--border, #3a3a3a);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--foreground, #e8e8e8);
+    font-family: inherit;
+  }
+
+  .btn:hover {
+    border-color: var(--accent, #6366f1);
+    background: rgba(99, 102, 241, 0.1);
+  }
+
+  .btn.primary {
+    background: var(--accent, #6366f1);
+    border-color: var(--accent, #6366f1);
+    color: white;
+  }
+
+  .btn.primary:hover {
+    background: #5b5fe9;
+  }
+
+  /* Scan progress */
+  .scan-progress {
+    margin-top: 16px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent, #6366f1);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-text {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    text-align: right;
+  }
+
+  /* Data-hermes-send for interactive elements */
+  [data-hermes-send] {
+    cursor: pointer;
+  }
+
+  [data-hermes-send]:hover {
+    opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Auto-Filer Panel</h2>
+    <span class="status-badge running" id="statusBadge" data-hermes-send="toggle-filer">● Running</span>
+  </div>
+
+  <div class="panel-body">
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="totalScanned">0</div>
+        <div class="stat-label">Total Scanned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="filesOrganized">0</div>
+        <div class="stat-label">Files Organized</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="rulesActive">25</div>
+        <div class="stat-label">Rules Active</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="spaceSaved">0 MB</div>
+        <div class="stat-label">Space Saved</div>
+      </div>
+    </div>
+
+    <!-- Rules -->
+    <div class="rules-section">
+      <div class="section-title">Organization Rules</div>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </div>
+
+    <!-- Activity Log -->
+    <div class="activity-section">
+      <div class="section-title">Recent Activity</div>
+      <div class="activity-list" id="activityList"></div>
+    </div>
+
+    <!-- Scan Progress -->
+    <div class="scan-progress" id="scanProgress" style="display: none;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="progress-text" id="progressText">Scanning...</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn primary" data-hermes-send="start-scan">▶ Start Scan</button>
+      <button class="btn" data-hermes-send="pause-filer">⏸ Pause</button>
+      <button class="btn" data-hermes-send="view-rules">📋 View Rules</button>
+      <button class="btn" data-hermes-send="undo-last">↩ Undo Last</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Auto-Filer Panel state and rendering
+const state = {
+  running: true,
+  totalScanned: 0,
+  filesOrganized: 0,
+  spaceSavedMB: 0,
+  rules: [
+    { id: 'dl-images', name: 'Images → Personal/Images', match: '.jpg .png .gif .webp', count: 316 },
+    { id: 'dl-vector-images', name: 'Vectors → Design Assets/Vectors', match: '.svg .ai .eps', count: 19 },
+    { id: 'dl-psd', name: 'PSD → Design Assets/Photoshop', match: '.psd .psb', count: 74 },
+    { id: 'dl-pdf-documents', name: 'PDFs → Business/PDFs', match: '.pdf (default)', count: 42 },
+    { id: 'dl-dwg', name: 'DWG → Projects/CAD/DWG', match: '.dwg', count: 11 },
+    { id: 'dl-rhino', name: 'Rhino → Projects/3D Models', match: '.3dm .rh', count: 5 },
+    { id: 'dl-zip-archives', name: 'ZIP → Archive (auto-extract)', match: '.zip', count: 40 },
+    { id: 'dl-video', name: 'Video → Personal/Media/Videos', match: '.mp4 .mov .avi', count: 17 },
+    { id: 'dl-audio', name: 'Audio → Personal/Media/Audio', match: '.mp3 .wav .aac', count: 55 },
+    { id: 'dl-fonts', name: 'Fonts → Design Assets/Fonts', match: '.ttf .otf .woff', count: 0 },
+    { id: 'dl-word-docs', name: 'Word → Business/Documents', match: '.docx .doc', count: 6 },
+    { id: 'dl-code-files', name: 'Code → Projects/Dev/Source Code', match: '.ts .js .rs .py', count: 0 },
+    { id: 'dl-installer-exe', name: 'Installers → Archive/Installers', match: '.exe (setup/install)', count: 84 },
+    { id: 'dl-unknown-default', name: 'Unknown → 00 Inbox (catch-all)', match: '(all others)', count: 0 },
+  ],
+  activity: [
+    { icon: '📁', file: 'floor-plan.pdf', dest: 'Business/PDFs/', time: 'just now' },
+    { icon: '🖼️', file: 'Cherry_Floor_Plans.jpg', dest: 'Personal/Images/', time: 'just now' },
+    { icon: '📦', file: 'keyglass-v3-setup.exe', dest: 'Archive/Installers/', time: '2m ago' },
+    { icon: '🎨', file: 'design-assets.psd', dest: 'Design Assets/Photoshop/', time: '3m ago' },
+    { icon: '📐', file: 'elevation.dwg', dest: 'Projects/CAD/DWG/', time: '4m ago' },
+  ]
+};
+
+// Render rules grid
+function renderRules() {
+  const grid = document.getElementById('rulesGrid');
+  grid.innerHTML = state.rules.map(rule => `
+    <div class="rule-item" data-hermes-send="toggle-rule:${rule.id}">
+      <div class="rule-info">
+        <span class="rule-icon">${getRuleIcon(rule.id)}</span>
+        <div>
+          <div class="rule-name">${rule.name}</div>
+          <div class="rule-match">${rule.match}</div>
+        </div>
+      </div>
+      <div class="rule-count">${rule.count}</div>
+    </div>
+  `).join('');
+}
+
+function getRuleIcon(id) {
+  const icons = {
+    'dl-images': '🖼️',
+    'dl-vector-images': '✏️',
+    'dl-psd': '🎨',
+    'dl-pdf-documents': '📄',
+    'dl-dwg': '📐',
+    'dl-rhino': '🧊',
+    'dl-zip-archives': '📦',
+    'dl-video': '🎬',
+    'dl-audio': '🎵',
+    'dl-fonts': '🔤',
+    'dl-word-docs': '📝',
+    'dl-code-files': '💻',
+    'dl-installer-exe': '⚙️',
+    'dl-unknown-default': '📋',
+  };
+  return icons[id] || '📁';
+}
+
+// Render activity log
+function renderActivity() {
+  const list = document.getElementById('activityList');
+  list.innerHTML = state.activity.map(entry => `
+    <div class="activity-item">
+      <span class="activity-icon">${entry.icon}</span>
+      <span class="activity-file">${entry.file}</span>
+      <span class="activity-arrow">→</span>
+      <span class="activity-dest">${entry.dest}</span>
+    </div>
+  `).join('');
+}
+
+// Update stats display
+function updateStats() {
+  document.getElementById('totalScanned').textContent = state.totalScanned.toLocaleString();
+  document.getElementById('filesOrganized').textContent = state.filesOrganized.toLocaleString();
+  document.getElementById('spaceSaved').textContent = `${state.spaceSavedMB} MB`;
+}
+
+// Simulate scan progress
+function startScan() {
+  const progressEl = document.getElementById('scanProgress');
+  const fillEl = document.getElementById('progressFill');
+  const textEl = document.getElementById('progressText');
+  
+  progressEl.style.display = 'block';
+  let pct = 0;
+  
+  const interval = setInterval(() => {
+    pct += Math.random() * 8 + 2;
+    if (pct >= 100) {
+      pct = 100;
+      clearInterval(interval);
+      textEl.textContent = 'Scan complete!';
+      setTimeout(() => { progressEl.style.display = 'none'; }, 3000);
+    } else {
+      const scanned = Math.floor(pct / 100 * 761);
+      textEl.textContent = `Scanning... ${scanned}/761 files`;
+    }
+    fillEl.style.width = `${pct}%`;
+  }, 300);
+}
+
+// Toggle filer status
+function toggleFiler() {
+  state.running = !state.running;
+  const badge = document.getElementById('statusBadge');
+  if (state.running) {
+    badge.className = 'status-badge running';
+    badge.textContent = '● Running';
+  } else {
+    badge.className = 'status-badge stopped';
+    badge.textContent = '○ Paused';
+  }
+}
+
+// Initialize
+renderRules();
+renderActivity();
+updateStats();
+
+// Listen for data-hermes-send clicks
+document.querySelectorAll('[data-hermes-send]').forEach(el => {
+  el.addEventListener('click', () => {
+    const action = el.getAttribute('data-hermes-send');
+    
+    if (action === 'toggle-filer') toggleFiler();
+    else if (action === 'start-scan') startScan();
+    else console.log('Auto-Filer action:', action);
+  });
+});
+
+// Expose for Hermes integration
+window.hermes = {
+  send: (prompt) => {
+    console.log('Hermes prompt received:', prompt);
+    if (prompt === 'start-scan') startScan();
+    else if (prompt === 'toggle-filer') toggleFiler();
+  }
+};
+
+// Initial stats update after a short delay
+setTimeout(() => {
+  state.totalScanned = 761;
+  state.filesOrganized = 0;
+  state.spaceSavedMB = 0;
+  updateStats();
+}, 500);
+</script>
+
+</body>
+</html>

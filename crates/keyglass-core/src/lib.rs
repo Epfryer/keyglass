@@ -1,5 +1,6 @@
 pub mod apps;
 pub mod discover;
+pub mod file_watcher;
 pub mod gesture;
 pub mod keymatch;
 pub mod learn;
@@ -7,6 +8,7 @@ pub mod pack;
 pub mod parsers;
 pub mod registry;
 pub mod library;
+pub mod rule_engine;
 pub mod search;
 pub mod store;
 pub mod typed;
